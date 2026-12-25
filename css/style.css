@@ -149,7 +149,6 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 
   .intro, .purpose { grid-template-columns: 1fr; gap: 32px; }
   .intro { padding-top: 56px; }
-  .intro h2 span { display: inline; }
   .intro-text p { line-height: 1.5; }
   .pillars { margin-inline: calc(50% - 50vw); min-height: 0; }
   .pillars li { aspect-ratio: 5 / 8; max-height: 420px; width: 100%; }
