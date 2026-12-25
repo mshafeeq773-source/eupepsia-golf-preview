@@ -54,7 +54,7 @@ h2 { font-size: max(30px, calc(46.9 * var(--u))); line-height: 1.09; color: var(
 .pillars { display: grid; grid-template-columns: repeat(3, 1fr); min-height: calc(452 * var(--u)); }
 .pillars li { position: relative; overflow: hidden; }
 .pillars img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.pillars li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(20 18 16 / .08), rgb(20 18 16 / .5)); }
+.pillars li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / .46) 55%, rgb(0 0 0 / 0)); }
 .pillars span { position: absolute; z-index: 1; inset: 50% 0 auto; transform: translateY(-50%); text-align: center; color: #fff; font-weight: 500; font-size: max(13px, calc(37.7 * var(--u))); text-transform: uppercase; }
 
 /* Purpose */
@@ -74,7 +74,8 @@ h2 { font-size: max(30px, calc(46.9 * var(--u))); line-height: 1.09; color: var(
 .spaces .slides { min-height: calc(767 * var(--u)); overflow: hidden; background: #333; }
 .spaces .slide { position: relative; }
 .spaces .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.panel { position: relative; width: 77.5%; height: 100%; padding: calc(76 * var(--u)) calc(74 * var(--u)); background: linear-gradient(90deg, rgb(42 40 40 / .84), rgb(66 66 64 / .74) 48%, rgb(205 211 212 / .4)); }
+.panel { position: relative; width: 77.5%; height: 100%; padding: calc(76 * var(--u)) calc(74 * var(--u)); background: linear-gradient(90deg, rgb(0 0 0 / .47), rgb(0 0 0 / 0)); text-shadow: 0 0 14px rgb(0 0 0 / .45); }
+/* The gradients on .panel and .pillars equal the design's white-to-black Multiply layers (54% and 53%): Multiply drops the white, so only the shade is left. */
 .panel h3 { font-size: max(28px, calc(46.9 * var(--u))); line-height: 1.13; margin-bottom: .5em; }
 .panel p { max-width: 27em; line-height: 1.22; }
 .panel p + p { margin-top: 1.2em; }
@@ -142,7 +143,7 @@ h2 { font-size: max(30px, calc(46.9 * var(--u))); line-height: 1.09; color: var(
   .spaces .slides { min-height: 0; background: #3a3836; }
   .slide:not(.is-on) { display: none; }
   .spaces .slide img { position: static; height: 300px; object-position: var(--focus, 50%) 50%; }
-  .panel { width: 100%; height: auto; padding: 28px max(20px, 50% - 340px) 36px; background: #3a3836; }
+  .panel { width: 100%; height: auto; padding: 28px max(20px, 50% - 340px) 36px; background: #3a3836; text-shadow: none; }
   .panel p { max-width: none; }
   .rail { top: 252px; bottom: auto; right: max(12px, 50% - 348px); left: max(20px, 50% - 340px); width: auto; flex-direction: row; gap: 4px; }
   .spaces .slide::after { content: ""; position: absolute; left: 0; right: 0; top: 200px; height: 100px; background: linear-gradient(rgb(58 56 54 / 0), #3a3836); }
