@@ -101,7 +101,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .arc .stop { fill: #fff; opacity: .4; }
 .arc .ball { fill: url(#ball); }
 .arc-narrow { display: none; }
-.journey-body { position: relative; z-index: 2; padding: calc(150 * var(--u)) 0 calc(130 * var(--u)); min-height: calc(1129 * var(--u)); }
+.journey-body { position: relative; z-index: 2; padding: calc(150 * var(--u)) 0 calc(235 * var(--u)); min-height: calc(1129 * var(--u)); }
 .journey h2 { color: #fff; margin-left: 36.1%; }
 .arrows { display: flex; justify-content: flex-end; gap: calc(56 * var(--u)); margin: calc(115 * var(--u)) -17px calc(28 * var(--u)) 0; }
 .arrows svg { width: 11px; }
@@ -116,8 +116,9 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .card li::before { content: "•"; position: absolute; left: 0; }
 
 /* Golf for life */
-.life { position: relative; margin-top: -1px; background: linear-gradient(var(--grass), #fff 80%); padding: calc(120 * var(--u)) 0 max(72px, calc(130 * var(--u))); }
-.life-card { display: grid; grid-template-columns: 890fr 630fr; background: #fff; }
+/* The card starts on the grass of the section above, close under the journey card. */
+.life { display: flow-root; position: relative; margin-top: -1px; background: linear-gradient(var(--grass), rgb(75 89 42) 10%, rgb(97 110 69) 21%, #fff 80%); padding: 0 0 max(72px, calc(130 * var(--u))); }
+.life-card { margin-top: calc(-85 * var(--u)); display: grid; grid-template-columns: 890fr 630fr; background: #fff; }
 .life-card > .pic { min-height: calc(764 * var(--u)); }
 .life-text { padding: calc(72 * var(--u)) calc(58 * var(--u)); align-self: center; }
 .life-text .eyebrow { color: var(--green); font-weight: 600; letter-spacing: .23em; }
@@ -176,8 +177,8 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .card .pic { aspect-ratio: 5 / 4; }
   .card > div + div { padding: 28px 24px 30px; }
 
-  .life { padding: 0 0 64px; background: linear-gradient(var(--grass), #fff 60%); }
-  .life-card { grid-template-columns: 1fr; }
+  .life { padding: 0 0 64px; background: linear-gradient(var(--grass), rgb(75 89 42) 7%, rgb(97 110 69) 15%, #fff 60%); }
+  .life-card { grid-template-columns: 1fr; margin-top: 14px; }
   .life-card > .pic { min-height: 0; aspect-ratio: 1 / 1; order: -1; }
   .life-card > .pic img { object-position: 50% 0; }
   .life-text { padding: 32px 24px 36px; }
@@ -224,12 +225,12 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .anim .cue::after { animation: drop 2.8s 2.6s ease-in-out infinite; }
 
   /* Waiting to scroll into view */
-  .anim [data-in]:not(.in):is(.intro-text, .purpose > div, .life-text) > *,
+  .anim [data-in]:not(.in):is(.intro-text, .purpose > div) > *,
   .anim h2[data-in]:not(.in), .anim .pillars:not(.in) li, .anim .pic[data-in]:not(.in) img, .anim .slides:not(.in) { opacity: 0; }
   .anim .spaces .slides:not(.in) { background: none; }
 
   /* Text rises, headings unveil, pictures open like a curtain and settle */
-  .anim .in:is(.intro-text, .purpose > div, .life-text) > * { animation: rise 1.1s calc(var(--n, 0) * 130ms) var(--soft) both; }
+  .anim .in:is(.intro-text, .purpose > div) > * { animation: rise 1.1s calc(var(--n, 0) * 130ms) var(--soft) both; }
   .anim .in > h2, .anim h2.in { animation: unveil 1.4s .15s var(--soft) both !important; }
   .anim .pillars.in li { animation: curtain 1.4s calc(var(--n, 0) * 190ms) var(--soft) backwards; }
   .anim .pillars.in img { animation: settle 2.4s calc(var(--n, 0) * 190ms) var(--soft) backwards; }
@@ -247,8 +248,9 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .anim .purpose:not(.grown) .pic img { transform: translateX(-20.3%); }
   .anim .purpose:not(.grown) > div:last-child { transform: translateX(calc(-260 * var(--u))); }
 
-  .anim .motto span { animation: none; }
-  .anim .in .motto span { animation: fade 1.2s calc(1.1s + var(--n, 0) * 450ms) ease both; }
+  /* Golf for life: not there at first, then the whole card dissolves in */
+  .anim [data-dissolve] { opacity: 0; transition: opacity 2s cubic-bezier(.4, 0, .3, 1); }
+  .anim [data-dissolve].in { opacity: 1; }
 
   /* Sliders: the new slide wipes over the old one, its picture keeps moving slowly, its text follows */
   .slides { isolation: isolate; }
