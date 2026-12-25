@@ -79,6 +79,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .spaces .slides { min-height: calc(767 * var(--u)); overflow: hidden; background: #333; }
 .spaces .slide { position: relative; }
 .spaces .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%); }
+@media (min-aspect-ratio: 1/1) { .spaces .slide .lab { --at: 22% 50%; } } /* keeps the golfer clear of the text on squarer screens */
 .panel { position: relative; width: 77.5%; height: 100%; padding: calc(76 * var(--u)) calc(74 * var(--u)); background: linear-gradient(90deg, rgb(0 0 0 / .47), rgb(0 0 0 / 0)); text-shadow: 0 0 14px rgb(0 0 0 / .45); }
 /* The gradients on .panel and .pillars equal the design's white-to-black Multiply layers (54% and 53%): Multiply drops the white, so only the shade is left. */
 .panel h3 { font-size: var(--t-head); line-height: 1.13; margin-bottom: .5em; }
@@ -114,6 +115,15 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .card .single { columns: 1; }
 .card li { position: relative; padding-left: 1em; margin-bottom: .22em; break-inside: avoid; }
 .card li::before { content: "•"; position: absolute; left: 0; }
+/* From laptop size up the card is about 12% narrower than the design. Its right edge and its foot stay where they were. */
+@media (min-width: 1200px) {
+  .journey-body { --in: min(30vw - 330px, 120 * var(--u)); }
+  .journey .slides { margin-left: calc(36.1% + var(--in)); }
+  .arrows { margin-top: calc(188 * var(--u)); }
+  .card { grid-template-columns: 272fr 579fr; min-height: calc(396 * var(--u)); }
+  .card > div + div { padding: calc(36 * var(--u)) calc(36 * var(--u)) calc(28 * var(--u)) calc(40 * var(--u)); }
+  .card p { margin: .6em 0 1em; }
+}
 
 /* Golf for life */
 /* The card starts on the grass of the section above, close under the journey card. */
