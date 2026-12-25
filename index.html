@@ -56,9 +56,10 @@
 
   <div class="sky">
     <section class="wrap spaces" data-slider tabindex="0" role="group" aria-roledescription="carousel" aria-label="The Golf Sanctuary spaces">
+      <div class="stage">
       <div class="slides" data-in>
         <article class="slide is-on">
-          <img src="assets/img/outdoor-2000.jpg" srcset="assets/img/outdoor-1000.jpg 1000w, assets/img/outdoor-2000.jpg 2000w" sizes="(max-width: 899px) 100vw, 80vw" alt="Fairways and an island green between wooded hills" loading="lazy">
+          <img src="assets/img/outdoor-2000.jpg" srcset="assets/img/outdoor-1000.jpg 1000w, assets/img/outdoor-2000.jpg 2000w, assets/img/outdoor-3200.jpg 3200w" sizes="(max-aspect-ratio: 19/10) 200vh, 100vw" alt="Fairways and an island green between wooded hills" loading="lazy">
           <div class="panel">
             <h3>Specialized Outdoor <span>Training Ground</span></h3>
             <p>There’s a moment before a golf shot when you can still see two or three ways to play it. You might fly the ball all the way to the flag. You might land it short and let the ground carry it the rest of the way. On an ordinary round, you choose one, take your swing, and walk on. Here you can drop another ball and find out what the other shot would have done.</p>
@@ -66,21 +67,21 @@
           </div>
         </article>
         <article class="slide">
-          <img src="assets/img/lab-2000.jpg" srcset="assets/img/lab-1000.jpg 1000w, assets/img/lab-2000.jpg 2000w" sizes="(max-width: 899px) 100vw, 80vw" alt="Driver lined up behind a ball at sunrise" loading="lazy">
+          <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/simulator-tall-900.jpg 900w, assets/img/simulator-tall-1600.jpg 1600w" sizes="max(100vw, 75vh)"><img src="assets/img/simulator-2000.jpg" srcset="assets/img/simulator-1000.jpg 1000w, assets/img/simulator-2000.jpg 2000w, assets/img/simulator-3200.jpg 3200w" sizes="max(100vw, 160vh)" alt="Golfer mid-swing in an indoor simulator bay" loading="lazy"></picture>
           <div class="panel">
-            <h3>Indoor <span>Golf Lab</span></h3>
+            <h3>Indoor Golf Lab</h3>
             <p>Discover, practice and develop year-round with advanced golf simulators, swing and biomechanics tracking, and an adjustable indoor putting green providing detailed analysis and immediate feedback.</p>
           </div>
         </article>
         <article class="slide">
-          <img style="--focus: 68%" src="assets/img/gym-2000.jpg" srcset="assets/img/gym-1000.jpg 1000w, assets/img/gym-2000.jpg 2000w" sizes="(max-width: 899px) 100vw, 80vw" alt="Man practicing a golf rotation on a cable machine beside a mountain view" loading="lazy">
+          <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/gym-room-tall-900.jpg 900w, assets/img/gym-room-tall-1600.jpg 1600w" sizes="max(100vw, 75vh)"><img src="assets/img/gym-room-2000.jpg" srcset="assets/img/gym-room-1000.jpg 1000w, assets/img/gym-room-2000.jpg 2000w, assets/img/gym-room-3200.jpg 3200w" sizes="max(100vw, 160vh)" alt="Softly lit gym with an OxeFit training machine, cable stations and free weights" loading="lazy"></picture>
           <div class="panel">
             <h3>Performance &amp; <span>Assessment Gym</span></h3>
             <p>A specialized environment for golf-specific assessment and personalized training focused on functional movement, mobility, strength, balance and power.</p>
           </div>
         </article>
         <article class="slide">
-          <img style="--focus: 88%" src="assets/img/recovery-2000.jpg" srcset="assets/img/recovery-1000.jpg 1000w, assets/img/recovery-2000.jpg 2000w" sizes="(max-width: 899px) 100vw, 80vw" alt="Red light therapy bed in a dark, quiet room" loading="lazy">
+          <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/recovery-1000.jpg 1000w, assets/img/recovery-2000.jpg 2000w" sizes="max(100vw, 200vh)"><img class="low" style="--focus: 82%; --at: 50% 93%" src="assets/img/red-light-2000.jpg" srcset="assets/img/red-light-1000.jpg 1000w, assets/img/red-light-2000.jpg 2000w, assets/img/red-light-3148.jpg 3148w" sizes="max(100vw, 160vh)" alt="Red light therapy bed in a dark, quiet room" loading="lazy"></picture>
           <div class="panel">
             <h3>Recovery <span>&amp; Wellness</span></h3>
             <p>Advanced wellness technologies and restorative therapies provide opportunities to recover from training, restore the body and support overall wellbeing.</p>
@@ -91,6 +92,7 @@
         <button type="button" data-prev aria-label="Previous space"><svg viewBox="0 0 34 18" aria-hidden="true"><path d="M1 17 17 1l16 16"/></svg></button>
         <div class="track" aria-hidden="true"><i></i></div>
         <button type="button" data-next aria-label="Next space"><svg viewBox="0 0 34 18" aria-hidden="true"><path d="M1 1l16 16L33 1"/></svg></button>
+      </div>
       </div>
       <p class="sr" aria-live="polite" data-status></p>
     </section>
@@ -141,11 +143,11 @@
           </div>
         </article>
         <article class="slide card">
-          <div class="pic"><img src="assets/img/recover-900.jpg" srcset="assets/img/recover-450.jpg 450w, assets/img/recover-900.jpg 900w" sizes="(max-width: 899px) 100vw, 25vw" alt="Red light therapy bed" loading="lazy"></div>
+          <div class="pic"><img src="assets/img/massage-900.jpg" srcset="assets/img/massage-450.jpg 450w, assets/img/massage-900.jpg 900w" sizes="(max-width: 899px) 100vw, 25vw" alt="Therapist massaging a guest’s shoulders" loading="lazy"></div>
           <div>
-            <h3>Recover <span>and Recharge</span></h3>
+            <h3>Recover and <span>Recharge</span></h3>
             <p>Restore and recharge through advanced wellness technologies and restorative therapies designed to support recovery, relaxation and active living.</p>
-            <ul><li>Massage &amp; Recovery Therapies</li><li>Red &amp; Near-Infrared Light Therapy</li><li>Salt Chalet</li></ul>
+            <ul class="single"><li>Massage &amp; Recovery Therapies</li><li>Red &amp; Near-Infrared Light Therapy</li><li>Salt Chalet</li></ul>
           </div>
         </article>
       </div>
