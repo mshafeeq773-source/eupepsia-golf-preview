@@ -50,7 +50,6 @@ h2 { font-size: max(30px, calc(46.9 * var(--u))); line-height: 1.09; color: var(
 
 /* Intro */
 .intro { display: grid; grid-template-columns: 457fr 972fr; gap: calc(91 * var(--u)); padding-top: calc(167 * var(--u)); align-items: stretch; }
-.intro-text { font-size: max(15px, calc(18 * var(--u))); line-height: 1.3; }
 .intro-text p + p { margin-top: 1.2em; }
 .pillars { display: grid; grid-template-columns: repeat(3, 1fr); min-height: calc(452 * var(--u)); }
 .pillars li { position: relative; overflow: hidden; }
@@ -130,7 +129,7 @@ h2 { font-size: max(30px, calc(46.9 * var(--u))); line-height: 1.09; color: var(
 
   .intro, .purpose { grid-template-columns: 1fr; gap: 32px; }
   .intro { padding-top: 56px; }
-  .intro-text { font-size: 16px; line-height: 1.5; }
+  .intro-text p { line-height: 1.5; }
   .pillars { margin-inline: calc(50% - 50vw); min-height: 0; }
   .pillars li { aspect-ratio: 5 / 8; max-height: 420px; width: 100%; }
   .pillars span { font-size: clamp(14px, 4.4vw, 28px); }
