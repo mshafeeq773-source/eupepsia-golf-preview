@@ -148,6 +148,16 @@
   }), { rootMargin: '0px 0px -14% 0px' });
   document.querySelectorAll('[data-in]').forEach(el => seen.observe(el));
 
+  /* The course picture opens to full width once most of it is on screen.
+     Watch the section, not the picture: its clip-path would count as hidden area. */
+  const purpose = document.querySelector('.purpose');
+  const grow = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    grow.disconnect();
+    purpose.classList.add('grown');
+  }, { rootMargin: '0px 0px -45% 0px' });
+  grow.observe(purpose);
+
   /* The first flight, when the arc itself is on screen. */
   const launch = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
