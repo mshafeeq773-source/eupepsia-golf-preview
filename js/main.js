@@ -294,16 +294,20 @@
   if (!anim) return;
 
   /* Number the parts that arrive one after another. */
-  document.querySelectorAll('.intro-text, .purpose > div:last-child, .life-text, .pillars, .motto, .card ul')
+  document.querySelectorAll('.intro-text, .purpose > div:last-child, .pillars, .card ul')
     .forEach(group => [...group.children].forEach((el, n) => el.style.setProperty('--n', n)));
 
   /* Start each block when it scrolls into view, once. */
-  const seen = new IntersectionObserver(entries => entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    seen.unobserve(e.target);
-    e.target.classList.add('in');
-  }), { rootMargin: '0px 0px -14% 0px' });
-  document.querySelectorAll('[data-in]').forEach(el => seen.observe(el));
+  const reveal = (selector, inset) => {
+    const seen = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      seen.unobserve(e.target);
+      e.target.classList.add('in');
+    }), { rootMargin: `0px 0px -${inset}% 0px` });
+    document.querySelectorAll(selector).forEach(el => seen.observe(el));
+  };
+  reveal('[data-in]', 14);
+  reveal('[data-dissolve]', 28);
 
   /* The course picture opens to full width once most of it is on screen.
      Watch the section, not the picture: its clip-path would count as hidden area. */
