@@ -87,8 +87,9 @@
     move(at);
     return { stops, at, move };
   });
-  let frame;
+  let frame, hole = 0;
   const fly = (i, ms = 1300) => {
+    hole = i;
     cancelAnimationFrame(frame);
     const from = arcs.map(a => a.at);
     const start = performance.now();
@@ -189,6 +190,67 @@
     };
   };
 
+  /* The journey, told by scrolling: the section holds while its cards change one by one.
+     Returns the function for the arrows, or nothing while the screen is too small to hold it. */
+  const tour = (root, slides, show) => {
+    const section = root.closest('.journey');
+    const title = root.querySelector('h2'), cards = root.querySelector('.slides');
+    const set = (k, v) => section.style.setProperty(k, v);
+    let top = 0, stay = 1, on = 0, held = false, width = 0, due = false, aim = null, aimTimer;
+
+    const layout = () => {
+      const H = innerHeight, small = innerWidth < 900;
+      /* A phone's address bar changes the height all the time: nothing to do then. */
+      if (small && width === innerWidth) return;
+      width = innerWidth;
+      section.classList.add('tour', 'sizing');
+      const fits = () => small
+        ? slides.every(s => s.scrollHeight <= s.clientHeight + 1)
+        : cards.offsetTop + cards.offsetHeight - title.offsetTop <= H - 40;
+      let k = 1;
+      set('--k', k);
+      const least = small ? .875 : .74;
+      while (!fits() && k > least) set('--k', k = Math.max(least, k - .025));
+      held = fits();
+      top = 0;
+      if (!small) {
+        /* Too short even so: let the heading go, but never the ball path. */
+        const from = root.offsetTop + title.offsetTop, to = root.offsetTop + cards.offsetTop + cards.offsetHeight;
+        top = Math.max(0, held ? from - (H - to + from) / 2 : to - H + 14);
+        held = top < Math.min(innerWidth, 2400) / 1920 * 205;
+      }
+      section.classList.remove('sizing');
+      section.classList.toggle('tour', held);
+      stay = H * .75;
+      set('--top', top);
+      set('--len', stay * slides.length);
+    };
+
+    const tick = () => {
+      due = false;
+      if (!held) return;
+      const x = -section.getBoundingClientRect().top - top;
+      const k = Math.min(slides.length - 1, Math.max(0, Math.floor(x / stay)));
+      if (k !== on) { on = k; show(k); }
+    };
+    const ask = () => { if (!due) { due = true; requestAnimationFrame(tick); } };
+
+    layout();
+    ask();
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', () => { layout(); ask(); });
+    document.fonts?.ready.then(() => { width = 0; layout(); ask(); });
+
+    return by => {
+      if (!held) return null;
+      aim = Math.min(slides.length - 1, Math.max(0, (aim ?? on) + by));
+      clearTimeout(aimTimer);
+      aimTimer = setTimeout(() => { aim = null; }, 900);
+      scrollTo({ top: scrollY + section.getBoundingClientRect().top + top + stay * (aim + .3), behavior: 'smooth' });
+      return aim;
+    };
+  };
+
   /* Sliders: buttons, arrow keys and swipe. */
   document.querySelectorAll('[data-slider]').forEach(root => {
     const slides = [...root.querySelectorAll('.slide')];
@@ -205,8 +267,12 @@
       root.style.setProperty('--i', i);
       if (root.closest('.journey')) fly(i);
     };
-    const travel = anim && root.matches('.spaces') && story(root, slides, go);
-    const step = by => { if (travel) return say(travel(by)); go(i + by); say(i); };
+    const travel = anim && (root.matches('.spaces') ? story : tour)(root, slides, go);
+    const step = by => {
+      const to = travel ? travel(by) : null;
+      if (to === null) go(i + by);
+      say(to ?? i);
+    };
     root.querySelector('[data-prev]').addEventListener('click', () => step(-1));
     root.querySelector('[data-next]').addEventListener('click', () => step(1));
     root.addEventListener('keydown', e => {
@@ -252,7 +318,7 @@
   const launch = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     launch.disconnect();
-    fly(0, 2600);
+    fly(hole, 2600);
   }, { rootMargin: '0px 0px -35% 0px' });
   launch.observe(document.querySelector('#journey-title'));
 
