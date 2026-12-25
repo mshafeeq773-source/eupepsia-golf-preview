@@ -10,7 +10,7 @@
   if (!calm.matches && !navigator.connection?.saveData) {
     const file = innerWidth / innerHeight <= .8 ? 'portrait' : innerWidth < 900 ? '540' : '1080';
     let paused = false;
-    video.src = `assets/video/hero-${file}.mp4`;
+    video.src = `assets/video/hero-3-${file}.mp4`;
     video.addEventListener('playing', () => { motion.hidden = false; }, { once: true });
     video.muted = true;
     video.play().catch(() => {});
