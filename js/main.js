@@ -101,11 +101,100 @@
     step(start);
   };
 
+  /* The spaces, told by scrolling: grow to full screen, one space after another, shrink back.
+     Returns the function the arrows, keys and swipe use to move by one space. */
+  const story = (root, slides, show) => {
+    const stage = root.querySelector('.stage');
+    const panels = slides.map(s => s.querySelector('.panel'));
+    const set = (el, k, v) => el.style.setProperty(k, v);
+    const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
+    let zoom, steps, starts, over, len, on = 0, due = false, last = 0, aim = null, aimTimer;
+    const now = { g: 0, p: 0, y: slides.map(() => 0) };
+
+    const layout = () => {
+      root.classList.add('story');
+      const W = stage.offsetWidth, H = stage.offsetHeight, small = W < 900;
+      const u = Math.min(W, 2400) / 1920;
+      const fx = small ? 14 : (W - document.querySelector('.purpose').offsetWidth) / 2;
+      set(root, '--fx', fx);
+      set(root, '--fy', 0);
+      set(root, '--pad', 0);
+      const tall = panels.map(p => p.lastElementChild.offsetTop + p.lastElementChild.offsetHeight - p.firstElementChild.offsetTop);
+      let fy = 36;
+      if (!small) {
+        const h = Math.min(H * .92, Math.max(767 * u, Math.max(...tall) + 152 * u));
+        fy = (H - h) / 2;
+        set(root, '--pad', clamp((h - Math.max(...tall)) / 2, 28, 76 * u));
+      }
+      set(root, '--fy', fy);
+      const bar = parseFloat(getComputedStyle(root).marginTop) - parseFloat(getComputedStyle(root).marginBottom);
+      over = panels.map((p, k) => {
+        const c = getComputedStyle(p);
+        return Math.max(0, Math.ceil(tall[k] - (p.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom))));
+      });
+      slides.forEach((s, k) => { if (!over[k]) { now.y[k] = 0; set(s, '--y', 0); set(s, '--t', 0); } });
+      set(root, '--z', Math.max(1 - 2 * fx / W, 1 - (2 * fy + bar) / H));
+      /* Scroll distances: a longer stay for a longer text. */
+      zoom = H * .6;
+      steps = tall.map((t, k) => H * .8 + Math.min(t, H) * .4 + over[k] * 1.25);
+      starts = steps.map((_, k) => zoom + steps.slice(0, k).reduce((a, b) => a + b, 0));
+      len = zoom * 2 + steps.reduce((a, b) => a + b, 0);
+      set(root, '--len', len);
+    };
+
+    const tick = time => {
+      due = false;
+      const pull = 1 - Math.exp(-Math.min(200, Math.max(8, time - last)) / 75);
+      last = time;
+      const x = clamp(-root.getBoundingClientRect().top, 0, len);
+      const open = clamp(Math.min(x, len - x) / zoom);
+      let k = slides.length - 1;
+      while (k && x < starts[k]) k--;
+      const part = clamp((x - starts[k]) / steps[k]);
+      if (k !== on) { on = k; show(k); root.classList.add('moved'); }
+      /* Ease towards the scroll position, so wheel steps do not show. */
+      let moving = false;
+      const ease = (from, to, tiny) => {
+        if (Math.abs(to - from) < tiny) return to;
+        moving = true;
+        return from + (to - from) * pull;
+      };
+      now.g = ease(now.g, open * open * (3 - 2 * open), .0005);
+      now.p = ease(now.p, .08 + .92 * (k + part) / slides.length, .0005);
+      set(root, '--g', now.g.toFixed(4));
+      set(root, '--p', now.p.toFixed(4));
+      slides.forEach((s, n) => {
+        if (!over[n]) return;
+        const t = n < k ? 1 : n > k ? 0 : clamp((part - .15) / .65);
+        now.y[n] = ease(now.y[n], t * over[n], .3);
+        set(s, '--y', now.y[n].toFixed(1));
+        set(s, '--t', clamp(now.y[n] / Math.min(over[n], 160)).toFixed(3));
+      });
+      if (moving) ask();
+    };
+    const ask = () => { if (!due) { due = true; requestAnimationFrame(tick); } };
+
+    layout();
+    ask();
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', () => { layout(); ask(); });
+    document.fonts?.ready.then(() => { layout(); ask(); });
+
+    return by => {
+      aim = clamp((aim ?? on) + by, 0, slides.length - 1);
+      clearTimeout(aimTimer);
+      aimTimer = setTimeout(() => { aim = null; }, 900);
+      scrollTo({ top: scrollY + root.getBoundingClientRect().top + starts[aim] + steps[aim] * .1, behavior: 'smooth' });
+      return aim;
+    };
+  };
+
   /* Sliders: buttons, arrow keys and swipe. */
   document.querySelectorAll('[data-slider]').forEach(root => {
     const slides = [...root.querySelectorAll('.slide')];
     const status = root.querySelector('[data-status]');
     let i = 0, timer;
+    const say = n => { status.textContent = `${n + 1} of ${slides.length}: ${slides[n].querySelector('h3').textContent}`; };
     const go = n => {
       const old = slides[i];
       root.classList.toggle('back', n < i);
@@ -114,14 +203,15 @@
       clearTimeout(timer);
       timer = setTimeout(() => old.classList.remove('was'), 1250);
       root.style.setProperty('--i', i);
-      status.textContent = `${i + 1} of ${slides.length}: ${slides[i].querySelector('h3').textContent}`;
       if (root.closest('.journey')) fly(i);
     };
-    root.querySelector('[data-prev]').addEventListener('click', () => go(i - 1));
-    root.querySelector('[data-next]').addEventListener('click', () => go(i + 1));
+    const travel = anim && root.matches('.spaces') && story(root, slides, go);
+    const step = by => { if (travel) return say(travel(by)); go(i + by); say(i); };
+    root.querySelector('[data-prev]').addEventListener('click', () => step(-1));
+    root.querySelector('[data-next]').addEventListener('click', () => step(1));
     root.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') go(i - 1);
-      if (e.key === 'ArrowRight') go(i + 1);
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
     });
     const area = root.querySelector('.slides');
     let x = null, y = 0;
@@ -130,7 +220,7 @@
       if (x === null) return;
       const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
       x = null;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) go(i + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
     }, { passive: true });
   });
 
