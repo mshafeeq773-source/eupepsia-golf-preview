@@ -88,6 +88,7 @@
     return { stops, at, move };
   });
   let frame, hole = 0;
+  /* The cards follow the same time and easing: --flight in css/style.css. */
   const fly = (i, ms = 1300) => {
     hole = i;
     cancelAnimationFrame(frame);
@@ -263,7 +264,7 @@
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => { s.classList.toggle('is-on', k === i); s.classList.toggle('was', s === old); });
       clearTimeout(timer);
-      timer = setTimeout(() => old.classList.remove('was'), 1250);
+      timer = setTimeout(() => old.classList.remove('was'), 1400);
       root.style.setProperty('--i', i);
       if (root.closest('.journey')) fly(i);
     };
