@@ -2,6 +2,11 @@
    --u is one design pixel, so calc(47 * var(--u)) is 47px in the design. */
 :root {
   --u: calc(min(100vw, 2400px) / 1920);
+  /* The only text sizes: headings, card titles, small labels, and everything you read. */
+  --t-head: max(28px, calc(38 * var(--u)));
+  --t-card: max(20px, calc(28 * var(--u)));
+  --t-label: max(14px, calc(22 * var(--u)));
+  --t-text: max(16px, calc(18 * var(--u)));
   --ink: #3d3935;
   --blue: #3db2e5;
   --green: #2f9b4e;
@@ -11,7 +16,7 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #fff; color: var(--ink); font: 300 max(16px, calc(21 * var(--u)))/1.35 Poppins, "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
+body { margin: 0; background: #fff; color: var(--ink); font: 300 var(--t-text)/1.4 Poppins, "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
 img, video, svg { display: block; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 h1, h2, h3 { font-weight: 400; text-wrap: balance; }
@@ -23,8 +28,8 @@ button svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: 
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .wrap { width: min(100% - 64px, max(1100px, calc(1520 * var(--u)))); margin-inline: auto; }
-h2 { font-size: max(30px, calc(46.9 * var(--u))); line-height: 1.09; color: var(--blue); }
-.eyebrow { font-size: max(17px, calc(31 * var(--u))); letter-spacing: .38em; text-transform: uppercase; line-height: 1.2; }
+h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
+.eyebrow { font-size: var(--t-label); letter-spacing: .38em; text-transform: uppercase; line-height: 1.2; }
 
 /* Hero */
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 520px; max-height: 1350px; overflow: hidden; color: #fff; text-align: center; background: #2c3812; }
@@ -33,7 +38,7 @@ h2 { font-size: max(30px, calc(46.9 * var(--u))); line-height: 1.09; color: var(
 @media (max-aspect-ratio: 4/5) { .hero video { background-image: url(../assets/img/hero-start-tall.jpg); } }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(30 32 24 / .34), rgb(30 32 24 / 0) 36%, rgb(24 30 10 / 0) 55%, rgb(24 30 10 / .62)); }
 .logo { position: absolute; z-index: 1; left: 50%; top: 10.6%; width: max(220px, calc(299 * var(--u))); height: auto; transform: translateX(-50%); }
-.hero h1 { position: absolute; z-index: 1; inset: auto 24px 14.5%; font-size: max(27px, calc(46.9 * var(--u))); line-height: 1.22; }
+.hero h1 { position: absolute; z-index: 1; inset: auto 24px 14.5%; font-size: var(--t-head); line-height: 1.22; }
 .motion { position: absolute; z-index: 2; right: 20px; bottom: 20px; opacity: .8; }
 .motion[hidden] { display: none; }
 .motion:hover { opacity: 1; }
@@ -55,7 +60,7 @@ h2 { font-size: max(30px, calc(46.9 * var(--u))); line-height: 1.09; color: var(
 .pillars li { position: relative; overflow: hidden; }
 .pillars img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pillars li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / .46) 55%, rgb(0 0 0 / 0)); }
-.pillars span { position: absolute; z-index: 1; inset: 50% 0 auto; transform: translateY(-50%); text-align: center; color: #fff; font-weight: 500; font-size: max(13px, calc(37.7 * var(--u))); text-transform: uppercase; }
+.pillars span { position: absolute; z-index: 1; inset: 50% 0 auto; transform: translateY(-50%); text-align: center; color: #fff; font-weight: 500; font-size: var(--t-card); text-transform: uppercase; }
 
 /* Purpose */
 .purpose { display: grid; grid-template-columns: 770fr 712fr; gap: calc(38 * var(--u)); padding-block: calc(83 * var(--u)); align-items: end; }
@@ -76,8 +81,8 @@ h2 { font-size: max(30px, calc(46.9 * var(--u))); line-height: 1.09; color: var(
 .spaces .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%); }
 .panel { position: relative; width: 77.5%; height: 100%; padding: calc(76 * var(--u)) calc(74 * var(--u)); background: linear-gradient(90deg, rgb(0 0 0 / .47), rgb(0 0 0 / 0)); text-shadow: 0 0 14px rgb(0 0 0 / .45); }
 /* The gradients on .panel and .pillars equal the design's white-to-black Multiply layers (54% and 53%): Multiply drops the white, so only the shade is left. */
-.panel h3 { font-size: max(28px, calc(46.9 * var(--u))); line-height: 1.13; margin-bottom: .5em; }
-.panel p { max-width: 27em; line-height: 1.22; }
+.panel h3 { font-size: var(--t-head); line-height: 1.13; margin-bottom: .5em; }
+.panel p { max-width: 31em; }
 .panel p + p { margin-top: 1.2em; }
 .rail { position: absolute; z-index: 2; right: calc(136 * var(--u) - 22px); top: 17%; bottom: 17%; width: 44px; display: flex; flex-direction: column; align-items: center; }
 .rail svg { width: max(22px, calc(34 * var(--u))); }
@@ -86,6 +91,7 @@ h2 { font-size: max(30px, calc(46.9 * var(--u))); line-height: 1.09; color: var(
 
 /* Journey */
 .journey { position: relative; background: var(--grass); color: #fff; overflow: hidden; }
+.hold { position: relative; }
 .scene { position: absolute; inset: 0; }
 .scene img { width: 100%; height: auto; margin-top: calc(-28 * var(--u)); }
 .scene::before { content: ""; position: absolute; inset: 0 0 auto; height: calc(391 * var(--u)); background: linear-gradient(var(--sky), rgb(87 148 200 / 0)); }
@@ -97,14 +103,14 @@ h2 { font-size: max(30px, calc(46.9 * var(--u))); line-height: 1.09; color: var(
 .arc-narrow { display: none; }
 .journey-body { position: relative; z-index: 2; padding: calc(150 * var(--u)) 0 calc(130 * var(--u)); min-height: calc(1129 * var(--u)); }
 .journey h2 { color: #fff; margin-left: 36.1%; }
-.arrows { display: flex; justify-content: flex-end; gap: calc(56 * var(--u)); margin: calc(80 * var(--u)) -17px calc(16 * var(--u)) 0; }
+.arrows { display: flex; justify-content: flex-end; gap: calc(56 * var(--u)); margin: calc(115 * var(--u)) -17px calc(28 * var(--u)) 0; }
 .arrows svg { width: 11px; }
 .journey .slides { margin-left: 36.1%; }
 .card { display: grid; grid-template-columns: 362fr 609fr; min-height: calc(470 * var(--u)); background: linear-gradient(#fff 76%, #dfe2d6); color: var(--ink); }
 .card > div + div { padding: calc(50 * var(--u)) calc(50 * var(--u)) max(24px, calc(40 * var(--u))); align-self: start; }
-.card h3 { font-size: max(21px, calc(35.6 * var(--u))); font-weight: 500; line-height: 1.2; letter-spacing: .05em; text-transform: uppercase; color: var(--blue); }
-.card p { margin: .8em 0 1.3em; line-height: 1.25; }
-.card ul { columns: 2; column-gap: 1.2em; color: var(--green); font-size: max(14px, calc(19.2 * var(--u))); line-height: 1.22; font-weight: 400; }
+.card h3 { font-size: var(--t-card); font-weight: 500; line-height: 1.2; letter-spacing: .05em; text-transform: uppercase; color: var(--blue); }
+.card p { margin: .8em 0 1.3em; }
+.card ul { columns: 2; column-gap: 1.2em; color: var(--green); font-weight: 400; }
 .card .single { columns: 1; }
 .card li { position: relative; padding-left: 1em; margin-bottom: .22em; break-inside: avoid; }
 .card li::before { content: "•"; position: absolute; left: 0; }
@@ -113,18 +119,18 @@ h2 { font-size: max(30px, calc(46.9 * var(--u))); line-height: 1.09; color: var(
 .life { position: relative; margin-top: -1px; background: linear-gradient(var(--grass), #fff 80%); padding: calc(120 * var(--u)) 0 max(72px, calc(130 * var(--u))); }
 .life-card { display: grid; grid-template-columns: 890fr 630fr; background: #fff; }
 .life-card > .pic { min-height: calc(764 * var(--u)); }
-.life-text { padding: calc(72 * var(--u)) calc(58 * var(--u)); align-self: center; line-height: 1.2; }
-.life-text .eyebrow { color: var(--green); font-weight: 600; font-size: max(16px, calc(28.8 * var(--u))); letter-spacing: .23em; }
-.life-text h2 { font-size: max(32px, calc(53.8 * var(--u))); line-height: 1.03; margin: .4em 0 .7em; }
+.life-text { padding: calc(72 * var(--u)) calc(58 * var(--u)); align-self: center; }
+.life-text .eyebrow { color: var(--green); font-weight: 600; letter-spacing: .23em; }
+.life-text h2 { margin: .4em 0 .7em; }
 .life-text p + p { margin-top: 1.1em; }
-.motto { color: var(--blue); font-weight: 500; font-size: max(16px, calc(23 * var(--u))); }
+.motto { color: var(--blue); font-weight: 500; }
 .motto span + span::before { content: "• "; }
 
 /* Tablets and phones */
 @media (max-width: 899px) {
   :root { --m: calc(min(100vw, 520px) / 390); }
   .wrap { width: min(100% - 40px, 680px); }
-  .eyebrow { font-size: 14px; letter-spacing: .3em; }
+  .eyebrow { letter-spacing: .3em; }
   .logo { top: 9%; }
   .hero h1 { bottom: 84px; }
   .hero h1 > span { display: inline; }
@@ -134,7 +140,7 @@ h2 { font-size: max(30px, calc(46.9 * var(--u))); line-height: 1.09; color: var(
   .intro-text p { line-height: 1.5; }
   .pillars { margin-inline: calc(50% - 50vw); min-height: 0; }
   .pillars li { aspect-ratio: 5 / 8; max-height: 420px; width: 100%; }
-  .pillars span { font-size: clamp(14px, 4.4vw, 28px); }
+  .pillars span { font-size: clamp(14px, 4.4vw, 20px); }
   .purpose { padding-block: 56px; }
   .purpose .pic { min-height: 0; height: auto; aspect-ratio: 6 / 5; margin-inline: calc(50% - 50vw); }
   .purpose p, .panel p, .card p, .life-text p { line-height: 1.5; }
@@ -169,7 +175,6 @@ h2 { font-size: max(30px, calc(46.9 * var(--u))); line-height: 1.09; color: var(
   .card { grid-template-columns: 1fr; grid-template-rows: auto 1fr; background: #fff; }
   .card .pic { aspect-ratio: 5 / 4; }
   .card > div + div { padding: 28px 24px 30px; }
-  .card ul { font-size: 15px; line-height: 1.35; }
 
   .life { padding: 0 0 64px; background: linear-gradient(var(--grass), #fff 60%); }
   .life-card { grid-template-columns: 1fr; }
@@ -259,7 +264,7 @@ h2 { font-size: max(30px, calc(46.9 * var(--u))); line-height: 1.09; color: var(
   .anim .slides.in .is-on li { animation: rise .8s calc(.75s + var(--n, 0) * 70ms) var(--soft) both; }
 
   /* Journey: the scene eases back while the flight path draws itself */
-  .anim .scene { transform-origin: 50% 0; scale: calc(1.05 + var(--d, 0) * .05); }
+  .anim .scene { transform-origin: 50% 0; scale: calc(1 + max(0, var(--d, 0)) * .06); }
   .arc .halo { fill: none; stroke: #fff; stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
   .anim .arc .halo { animation: halo 2.8s ease-out infinite; }
   .arc .trail { stroke-width: 4; stroke-linecap: round; }
@@ -289,7 +294,12 @@ h2 { font-size: max(30px, calc(46.9 * var(--u))); line-height: 1.09; color: var(
     padding: calc((var(--fy, 0) + var(--pad, 0)) * 1px) calc(var(--fx, 0) * 1px + 74 * var(--u)); background: linear-gradient(90deg, rgb(0 0 0 / .5) calc(var(--fx, 0) * 1px), rgb(0 0 0 / 0) 80%); }
   .story .panel > * { position: relative; flex-shrink: 0; transform: translateY(calc(var(--y, 0) * -1px)); }
   .story .rail { right: calc(var(--fx, 0) * 1px + 136 * var(--u) - 22px); top: 22%; bottom: calc(22% + var(--bar)); }
+  /* Text sits in the middle; one too tall for the screen starts at the top. */
+  .story .panel > :first-child { margin-top: auto; }
+  .story .panel > :last-child { margin-bottom: auto; }
   .story .rail { transition: opacity 1.2s; }
+  /* Scrolling moves the slides, so only the progress line shows. Visitors who ask for less motion keep the arrows. */
+  .story .rail button { display: none; }
   .story .slides:not(.in) + .rail { opacity: 0; }
   .story .track i { width: 3px; height: 100%; transform: scaleY(var(--p, 0)); transform-origin: 0 0; transition: none; }
   .anim .spaces.story .slides.in .slide.is-on { animation-name: wipe-down; }
@@ -302,9 +312,35 @@ h2 { font-size: max(30px, calc(46.9 * var(--u))); line-height: 1.09; color: var(
   /* A long text climbs over the picture, so the picture darkens as it does. */
   .spaces.story .slide::after { content: ""; height: auto; inset: 0; background: linear-gradient(rgb(0 0 0 / 0) 22%, rgb(0 0 0 / .66) 62%), rgb(0 0 0 / calc(var(--t, 0) * .42)); }
   .spaces.story .slide:not(:first-child)::after { background: linear-gradient(rgb(0 0 0 / 0) 30%, rgb(0 0 0 / .66) 62%), rgb(0 0 0 / calc(var(--t, 0) * .1)); }
-  .story .panel h3 { margin-top: auto; }
-  .story .rail { left: calc(var(--fx, 0) * 1px + 18px); right: calc(var(--fx, 0) * 1px + 6px); top: auto; bottom: calc(var(--fy, 0) * 1px + 8px + var(--bar)); }
+  .story .panel > :last-child { margin-bottom: 0; }
+  .story .rail { left: calc(var(--fx, 0) * 1px + 18px); right: calc(var(--fx, 0) * 1px + 18px); top: auto; bottom: calc(var(--fy, 0) * 1px + 30px + var(--bar)); }
+  .story .track { margin-right: 0; }
   .story .track i { width: 100%; height: 3px; transform: scaleX(var(--p, 0)); }
+}
+/* Journey told by scrolling (js/main.js adds "tour" when motion is on and the section fits the screen):
+   heading, ball path and card stay put while the cards change and the ball flies on.
+   --top: how far the section scrolls before it holds; --k: makes the card smaller on short screens. */
+@media screen {
+  .tour { overflow: clip; }
+  .tour::after { content: ""; display: block; height: calc(var(--len, 0) * 1px); }
+  .tour .hold { position: sticky; top: calc(var(--top, 0) * -1px); overflow: clip; }
+  .tour .slides { --u: calc(min(100vw, 2400px) / 1920 * var(--k, 1)); --t-card: max(20px, calc(28 * var(--u))); font-size: max(16px, calc(18 * var(--u))); }
+}
+@media screen and (max-width: 899px) {
+  .tour .hold { height: 100vh; height: 100lvh; }
+  .tour .scene { top: calc(60px - 100 * var(--m)); }
+  .tour .journey-body { height: 100vh; height: 100svh; display: flex; flex-direction: column; padding: 18px 0 14px; }
+  .tour h2 { flex: 0 0 calc(211 * var(--m) - 66px); }
+  .tour .arrows { flex: none; margin: 0 -14px 4px 0; }
+  .tour .slides { --t-card: calc(20px * var(--k, 1)); font-size: calc(16px * var(--k, 1)); flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  .tour .card { grid-template-rows: minmax(84px, 1fr) auto; min-height: 0; }
+  .tour .card .pic { aspect-ratio: auto; }
+  .tour .card .pic img { object-position: 50% var(--face, 25%); }
+  .tour .card > div + div { padding: 18px 20px 16px; }
+  .tour .card p { line-height: 1.4; margin: .6em 0 .8em; }
+  .tour .card ul { columns: 2; line-height: 1.3; }
+  .tour .card .single { columns: 1; }
+  .tour.sizing .slide { display: grid; }
 }
 /* On an upright phone the light bed sits low in its picture, so the picture stops short of the text. */
 @media screen and (max-width: 899px) and (max-aspect-ratio: 1/1) {
