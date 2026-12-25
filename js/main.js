@@ -82,25 +82,48 @@
       put(halo, len);
       trail.style.strokeDasharray = `${len} ${total}`;
     };
-    /* With motion on, the ball waits at the start of the arc until the section is in view. */
-    const at = anim ? 0 : stops[0];
-    move(at);
-    return { stops, at, move };
+    return { move, at: q => {
+      const n = Math.min(stops.length - 1, Math.max(0, Math.floor(q)));
+      if (q < 0) return move(stops[0] * Math.max(0, 1 + q));
+      move(stops[n] + ((stops[n + 1] ?? stops[n]) - stops[n]) * Math.min(1, q - n));
+    } };
   });
-  let frame, hole = 0;
-  /* The cards follow the same time and easing: --flight in css/style.css. */
-  const fly = (i, ms = 1300) => {
-    hole = i;
-    cancelAnimationFrame(frame);
-    const from = arcs.map(a => a.at);
-    const start = performance.now();
+  /* Glides to a number and can be sent elsewhere at any moment without a jump in place or speed.
+     The slides, the cards and the ball all move this way. pace 5.2 takes about 1.3 seconds. */
+  const PACE = 5.2;
+  const glide = (x, draw) => {
+    let v = 0, to = x, pace = PACE, last = 0, frame = 0;
     const step = now => {
-      const t = calm.matches ? 1 : Math.min(1, Math.max(0, (now - start) / ms));
-      const ease = 1 - Math.pow(1 - t, 4);
-      arcs.forEach((a, k) => { a.at = from[k] + (a.stops[i] - from[k]) * ease; a.move(a.at); });
-      if (t < 1) frame = requestAnimationFrame(step);
+      const dt = Math.min(.05, Math.max(.001, (now - last) / 1000)), d = x - to, n = (v + pace * d) * dt, e = Math.exp(-pace * dt);
+      last = now;
+      x = to + (d + n) * e;
+      v = (v - pace * n) * e;
+      const done = Math.abs(x - to) < .0008 && Math.abs(v) < .01;
+      if (done) { x = to; v = 0; }
+      draw(x);
+      frame = done ? 0 : requestAnimationFrame(step);
     };
-    step(start);
+    draw(x);
+    return (n, now = false, speed = PACE) => {
+      to = n;
+      pace = speed;
+      if (now || calm.matches) {
+        cancelAnimationFrame(frame);
+        frame = v = 0;
+        draw(x = n);
+      } else if (!frame) {
+        last = performance.now();
+        frame = requestAnimationFrame(step);
+      }
+    };
+  };
+
+  /* With motion on, the ball waits at the start of the arc (-1) until the section is in view. */
+  const ball = glide(anim ? -1 : 0, q => arcs.forEach(a => a.at(q)));
+  let hole = 0, launched = !anim;
+  const fly = (n, now) => {
+    hole = n;
+    if (launched) ball(n, now);
   };
 
   /* The spaces, told by scrolling: grow to full screen, one space after another, shrink back.
@@ -110,10 +133,20 @@
     const panels = slides.map(s => s.querySelector('.panel'));
     const set = (el, k, v) => el.style.setProperty(k, v);
     const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
-    let zoom, steps, starts, over, len, on = 0, due = false, last = 0, aim = null, aimTimer;
+    let zoom, steps, starts, over, len, on = 0, due = false, last = 0, was = null, aim = null, aimTimer;
     const now = { g: 0, p: 0, y: slides.map(() => 0) };
 
+    const place = () => clamp(-root.getBoundingClientRect().top, 0, len);
+    const slideAt = x => {
+      let k = slides.length - 1;
+      while (k && x < starts[k]) k--;
+      return k;
+    };
+
     const layout = () => {
+      /* When the window changes size, stay at the same point of the story. */
+      const x = len ? clamp(-(was ?? root.getBoundingClientRect().top), 0, len) : 0, k = len ? slideAt(x) : 0;
+      const old = x > 0 && x < len && { x, k, zoom, len, part: (x - starts[k]) / steps[k] };
       root.classList.add('story');
       const W = stage.offsetWidth, H = stage.offsetHeight, small = W < 900;
       const u = Math.min(W, 2400) / 1920;
@@ -142,18 +175,26 @@
       starts = steps.map((_, k) => zoom + steps.slice(0, k).reduce((a, b) => a + b, 0));
       len = zoom * 2 + steps.reduce((a, b) => a + b, 0);
       set(root, '--len', len);
+      if (old) {
+        const to = old.x < old.zoom ? old.x / old.zoom * zoom : old.x > old.len - old.zoom ? len - (old.len - old.x) / old.zoom * zoom : starts[old.k] + old.part * steps[old.k];
+        if (Math.abs(to - place()) > 2) scrollBy({ top: to - place(), behavior: 'instant' });
+        was = null;
+      }
     };
 
     const tick = time => {
       due = false;
-      const pull = 1 - Math.exp(-Math.min(200, Math.max(8, time - last)) / 75);
+      const top = root.getBoundingClientRect().top;
+      /* After a leap (page reloaded halfway, window resized) take the new place at once. */
+      const leap = was === null || Math.abs(top - was) > innerHeight * 2.5;
+      was = top;
+      const pull = leap ? 1 : 1 - Math.exp(-Math.min(200, Math.max(8, time - last)) / 75);
       last = time;
-      const x = clamp(-root.getBoundingClientRect().top, 0, len);
+      const x = clamp(-top, 0, len);
       const open = clamp(Math.min(x, len - x) / zoom);
-      let k = slides.length - 1;
-      while (k && x < starts[k]) k--;
+      const k = slideAt(x);
       const part = clamp((x - starts[k]) / steps[k]);
-      if (k !== on) { on = k; show(k); root.classList.add('moved'); }
+      if (k !== on) { on = k; show(k, leap); }
       /* Ease towards the scroll position, so wheel steps do not show. */
       let moving = false;
       const ease = (from, to, tiny) => {
@@ -165,7 +206,9 @@
       now.p = ease(now.p, .08 + .92 * (k + part) / slides.length, .0005);
       set(root, '--g', now.g.toFixed(4));
       set(root, '--p', now.p.toFixed(4));
+      const told = (now.p - .08) / .92 * slides.length;
       slides.forEach((s, n) => {
+        set(s, '--q', clamp(told - n).toFixed(4));
         if (!over[n]) return;
         const t = n < k ? 1 : n > k ? 0 : clamp((part - .15) / .65);
         now.y[n] = ease(now.y[n], t * over[n], .3);
@@ -197,14 +240,15 @@
     const section = root.closest('.journey');
     const title = root.querySelector('h2'), cards = root.querySelector('.slides');
     const set = (k, v) => section.style.setProperty(k, v);
-    let top = 0, stay = 1, on = 0, held = false, width = 0, due = false, aim = null, aimTimer;
+    let top = 0, stay = 1, on = 0, held = false, width = 0, due = false, was = null, aim = null, aimTimer;
 
     const layout = () => {
       const H = innerHeight, small = innerWidth < 900;
       /* A phone's address bar changes the height all the time: nothing to do then. */
       if (small && width === innerWidth) return;
+      const x = was ?? -section.getBoundingClientRect().top - top, old = held && x > 0 && x < stay * slides.length ? x / stay : null;
       width = innerWidth;
-      section.classList.add('tour', 'sizing');
+      section.classList.add('tour');
       const fits = () => small
         ? slides.every(s => s.scrollHeight <= s.clientHeight + 1)
         : cards.offsetTop + cards.offsetHeight - title.offsetTop <= H - 40;
@@ -220,19 +264,25 @@
         top = Math.max(0, held ? from - (H - to + from) / 2 : to - H + 14);
         held = top < Math.min(innerWidth, 2400) / 1920 * 205;
       }
-      section.classList.remove('sizing');
       section.classList.toggle('tour', held);
       stay = H * .75;
       set('--top', top);
       set('--len', stay * slides.length);
+      if (old !== null && held) {
+        const by = old * stay + section.getBoundingClientRect().top + top;
+        if (Math.abs(by) > 2) scrollBy({ top: by, behavior: 'instant' });
+        was = null;
+      }
     };
 
     const tick = () => {
       due = false;
       if (!held) return;
       const x = -section.getBoundingClientRect().top - top;
+      const leap = was === null || Math.abs(x - was) > innerHeight * 2.5;
+      was = x;
       const k = Math.min(slides.length - 1, Math.max(0, Math.floor(x / stay)));
-      if (k !== on) { on = k; show(k); }
+      if (k !== on) { on = k; show(k, leap); }
     };
     const ask = () => { if (!due) { due = true; requestAnimationFrame(tick); } };
 
@@ -256,18 +306,30 @@
   document.querySelectorAll('[data-slider]').forEach(root => {
     const slides = [...root.querySelectorAll('.slide')];
     const status = root.querySelector('[data-status]');
-    let i = 0, timer;
+    let i = 0;
+    /* The slides lie on top of each other. Each one is uncovered (--f, 0 to 1) over the one before it, and
+       covered again on the way back, so a quick or half-finished change never shows a jump. */
+    const turn = anim && glide(0, x => slides.forEach((s, n) => {
+      const f = n ? Math.min(1, Math.max(0, x - n + 1)) : 1;
+      const covered = n < slides.length - 1 && x >= n + 1;
+      s.style.setProperty('--f', f.toFixed(4));
+      s.style.visibility = f && !covered ? 'visible' : 'hidden';
+    }));
     const say = n => { status.textContent = `${n + 1} of ${slides.length}: ${slides[n].querySelector('h3').textContent}`; };
-    const go = n => {
-      const old = slides[i];
-      root.classList.toggle('back', n < i);
+    const go = (n, now) => {
       i = (n + slides.length) % slides.length;
-      slides.forEach((s, k) => { s.classList.toggle('is-on', k === i); s.classList.toggle('was', s === old); });
-      clearTimeout(timer);
-      timer = setTimeout(() => old.classList.remove('was'), 1400);
+      slides.forEach((s, k) => s.classList.toggle('is-on', k === i));
       root.style.setProperty('--i', i);
-      if (root.closest('.journey')) fly(i);
+      if (turn) turn(i, now);
+      if (root.closest('.journey')) fly(i, now);
     };
+    /* Have the pictures ready before their turn. */
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      near.disconnect();
+      slides.forEach(s => { const img = s.querySelector('img'); img.loading = 'eager'; img.decode?.().catch(() => {}); });
+    }, { rootMargin: '150% 0px' });
+    near.observe(root);
     const travel = anim && (root.matches('.spaces') ? story : tour)(root, slides, go);
     const step = by => {
       const to = travel ? travel(by) : null;
@@ -297,13 +359,14 @@
   document.querySelectorAll('.intro-text, .purpose > div:last-child, .pillars, .card ul')
     .forEach(group => [...group.children].forEach((el, n) => el.style.setProperty('--n', n)));
 
-  /* Start each block when it scrolls into view, once. */
+  /* Start each block when it scrolls into view, once. Blocks already passed count as seen. */
+  const ABOVE = '1000000px';
   const reveal = (selector, inset) => {
     const seen = new IntersectionObserver(entries => entries.forEach(e => {
       if (!e.isIntersecting) return;
       seen.unobserve(e.target);
       e.target.classList.add('in');
-    }), { rootMargin: `0px 0px -${inset}% 0px` });
+    }), { rootMargin: `${ABOVE} 0px -${inset}% 0px` });
     document.querySelectorAll(selector).forEach(el => seen.observe(el));
   };
   reveal('[data-in]', 14);
@@ -316,33 +379,39 @@
     if (!e.isIntersecting) return;
     grow.disconnect();
     purpose.classList.add('grown');
-  }, { rootMargin: '0px 0px -45% 0px' });
+  }, { rootMargin: `${ABOVE} 0px -45% 0px` });
   grow.observe(purpose);
 
   /* The first flight, when the arc itself is on screen. */
   const launch = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     launch.disconnect();
-    fly(hole, 2600);
-  }, { rootMargin: '0px 0px -35% 0px' });
+    launched = true;
+    ball(hole, false, 2.6);
+  }, { rootMargin: `${ABOVE} 0px -35% 0px` });
   launch.observe(document.querySelector('#journey-title'));
 
-  /* Drift tied to scrolling. */
-  const drifting = [...document.querySelectorAll('[data-drift]')];
-  let due = false;
-  const drift = () => {
+  /* Drift tied to scrolling. Browsers that can do it in css (see "drift" there) do it more smoothly themselves. */
+  const own = !CSS.supports('animation-timeline: view()');
+  const drifting = [...document.querySelectorAll('[data-drift]')].filter(el => own || el.matches('.scene')).map(el => ({ el, d: null }));
+  let due = false, last = 0;
+  const drift = now => {
     due = false;
-    const vh = innerHeight;
-    hero.style.setProperty('--s', Math.min(1, Math.max(0, scrollY / hero.offsetHeight)).toFixed(4));
-    drifting.forEach(el => {
-      const box = el.getBoundingClientRect();
-      if (box.bottom < -200 || box.top > vh + 200) return;
-      const d = (box.top + box.height / 2 - vh / 2) / ((vh + box.height) / 2);
-      el.style.setProperty('--d', Math.min(1, Math.max(-1, d)).toFixed(4));
+    const vh = innerHeight, pull = 1 - Math.exp(-Math.min(200, Math.max(8, now - last)) / 90);
+    last = now;
+    let moving = false;
+    if (own) hero.style.setProperty('--s', Math.min(1, Math.max(0, scrollY / hero.offsetHeight)).toFixed(4));
+    drifting.forEach(o => {
+      const top = o.el.parentElement.getBoundingClientRect().top + o.el.offsetTop, h = o.el.offsetHeight;
+      const to = Math.min(1, Math.max(-1, (top + h / 2 - vh / 2) / ((vh + h) / 2)));
+      if (o.d === null || Math.abs(to) === 1 || Math.abs(to - o.d) < .0008) o.d = to;
+      else { o.d += (to - o.d) * pull; moving = true; }
+      o.el.style.setProperty('--d', o.d.toFixed(4));
     });
+    if (moving) ask();
   };
   const ask = () => { if (!due) { due = true; requestAnimationFrame(drift); } };
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
-  drift();
+  drift(performance.now());
 })();
