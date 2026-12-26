@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
 <link rel="preload" as="image" href="assets/img/hero-3-start-1600.jpg" media="(min-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/img/hero-3-start-phone.jpg" media="(max-aspect-ratio: 1/1)">
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=15">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim')</script>
 </head>
 <body>
@@ -173,7 +173,43 @@
     </div>
   </section>
 
+  <section class="wrap stay">
+    <div class="pic" data-in data-drift><img src="assets/img/stay-room-1398.jpg" srcset="assets/img/stay-room-700.jpg 700w, assets/img/stay-room-1398.jpg 1398w" sizes="(max-width: 899px) 115vw, 44vw" alt="Quiet bedroom with an arched window looking onto the trees" loading="lazy"></div>
+    <div class="stay-text" data-in>
+      <p class="eyebrow">Stay Your Way</p>
+      <h2>Rest. Restore. Stay&nbsp;Awhile.</h2>
+      <p>Whether traveling alone, as a couple or with family and friends, choose from accommodations designed for different styles of stay - surrounded by the peaceful landscapes of the Blue Ridge&nbsp;Mountains.</p>
+    </div>
+  </section>
+
+  <section class="wrap rooms" aria-label="Accommodations">
+    <div class="rooms-card" data-slider tabindex="0" role="group" aria-roledescription="carousel" aria-label="Places to stay">
+      <div class="slides" data-in>
+        <article class="slide is-on">
+          <picture><source media="(max-width: 599px)" srcset="assets/img/clubhouse-tall-600.jpg 600w, assets/img/clubhouse-tall-1200.jpg 1200w" sizes="110vw"><img src="assets/img/clubhouse-2000.jpg" srcset="assets/img/clubhouse-1000.jpg 1000w, assets/img/clubhouse-2000.jpg 2000w, assets/img/clubhouse-3200.jpg 3200w" sizes="(max-width: 899px) 1200px, 80vw" alt="Round cream lodges with timber doors among tall trees beside the golf course" loading="lazy"></picture>
+          <div class="rooms-text">
+            <h3>Clubhouse Rooms</h3>
+            <p>Elegant rooms overlooking either the mountains or golf course, each featuring a king bed, ensuite bathroom and private&nbsp;balcony.</p>
+          </div>
+        </article>
+        <article class="slide">
+          <picture><source media="(max-width: 599px)" srcset="assets/img/dome-villas-tall-600.jpg 600w, assets/img/dome-villas-tall-1200.jpg 1200w" sizes="110vw"><img src="assets/img/dome-villas-2000.jpg" srcset="assets/img/dome-villas-1000.jpg 1000w, assets/img/dome-villas-2000.jpg 2000w, assets/img/dome-villas-3200.jpg 3200w" sizes="(max-width: 899px) 1200px, 80vw" alt="White domed building glowing at sunset below wooded mountains" loading="lazy"></picture>
+          <div class="rooms-text">
+            <h3>Dome Villas</h3>
+            <p>Spacious one-, two- and four-bedroom residences featuring living and dining areas, kitchenettes and private jacuzzis, offering comfort, privacy and sweeping mountain&nbsp;views.</p>
+          </div>
+        </article>
+      </div>
+      <div class="picker">
+        <button type="button" data-go="0" aria-current="true"><span data-label="Clubhouse Rooms">Clubhouse Rooms</span></button>
+        <i aria-hidden="true"></i>
+        <button type="button" data-go="1"><span data-label="Dome Villas">Dome Villas</span></button>
+      </div>
+      <p class="sr" aria-live="polite" data-status></p>
+    </div>
+  </section>
+
 </main>
-<script src="js/main.js?v=4" onerror="document.documentElement.classList.remove('anim')"></script>
+<script src="js/main.js?v=5" onerror="document.documentElement.classList.remove('anim')"></script>
 </body>
 </html>

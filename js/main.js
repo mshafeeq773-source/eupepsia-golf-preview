@@ -302,14 +302,41 @@
     };
   };
 
+  /* The places to stay: css holds the frame (sticky) while its section scrolls by, and the way
+     it has travelled inside the section says which picture is on. */
+  const rooms = (root, slides, show) => {
+    const section = root.parentElement;
+    let on = 0, due = false, first = true;
+    const start = () => section.getBoundingClientRect().top + parseFloat(getComputedStyle(section).paddingTop);
+    const range = () => parseFloat(getComputedStyle(section, '::after').height);
+    const tick = () => {
+      due = false;
+      const k = Math.min(slides.length - 1, Math.max(0, Math.floor((root.getBoundingClientRect().top - start()) / range() * slides.length)));
+      if (k !== on) { on = k; show(k, first); }
+      first = false;
+    };
+    const ask = () => { if (!due) { due = true; requestAnimationFrame(tick); } };
+    ask();
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    return by => {
+      const aim = Math.min(slides.length - 1, Math.max(0, on + by));
+      const top = start() - parseFloat(getComputedStyle(root).top) + range() * (aim + .4) / slides.length;
+      scrollTo({ top: scrollY + top, behavior: 'smooth' });
+      return aim;
+    };
+  };
+
   /* Sliders: buttons, arrow keys and swipe. */
   document.querySelectorAll('[data-slider]').forEach(root => {
     const slides = [...root.querySelectorAll('.slide')];
     const status = root.querySelector('[data-status]');
+    const picks = root.querySelectorAll('[data-go]');
     let i = 0;
     /* The slides lie on top of each other. Each one is uncovered (--f, 0 to 1) over the one before it, and
        covered again on the way back, so a quick or half-finished change never shows a jump. */
     const turn = anim && glide(0, x => slides.forEach((s, n) => {
+      if (!n) root.style.setProperty('--x', x.toFixed(4));
       const f = n ? Math.min(1, Math.max(0, x - n + 1)) : 1;
       const covered = n < slides.length - 1 && x >= n + 1;
       s.style.setProperty('--f', f.toFixed(4));
@@ -320,6 +347,7 @@
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => s.classList.toggle('is-on', k === i));
       root.style.setProperty('--i', i);
+      picks.forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
       if (turn) turn(i, now);
       if (root.closest('.journey')) fly(i, now);
     };
@@ -330,14 +358,15 @@
       slides.forEach(s => { const img = s.querySelector('img'); img.loading = 'eager'; img.decode?.().catch(() => {}); });
     }, { rootMargin: '150% 0px' });
     near.observe(root);
-    const travel = anim && (root.matches('.spaces') ? story : tour)(root, slides, go);
+    const travel = anim && (root.matches('.spaces') ? story : root.matches('.rooms-card') ? rooms : tour)(root, slides, go);
     const step = by => {
       const to = travel ? travel(by) : null;
       if (to === null) go(i + by);
       say(to ?? i);
     };
-    root.querySelector('[data-prev]').addEventListener('click', () => step(-1));
-    root.querySelector('[data-next]').addEventListener('click', () => step(1));
+    root.querySelector('[data-prev]')?.addEventListener('click', () => step(-1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => step(1));
+    picks.forEach((b, n) => b.addEventListener('click', () => step(n - i)));
     root.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft') step(-1);
       if (e.key === 'ArrowRight') step(1);
@@ -356,7 +385,7 @@
   if (!anim) return;
 
   /* Number the parts that arrive one after another. */
-  document.querySelectorAll('.intro-text, .purpose > div:last-child, .pillars, .card ul')
+  document.querySelectorAll('.intro-text, .stay-text, .purpose > div:last-child, .pillars, .card ul')
     .forEach(group => [...group.children].forEach((el, n) => el.style.setProperty('--n', n)));
 
   /* Start each block when it scrolls into view, once. Blocks already passed count as seen. */
