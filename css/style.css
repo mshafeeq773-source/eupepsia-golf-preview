@@ -133,10 +133,11 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 /* The card starts on the grass of the section above, close under the journey card. */
 .life { display: flow-root; position: relative; margin-top: -1px; background: linear-gradient(var(--grass), rgb(75 89 42) 10%, rgb(97 110 69) 21%, #fff 80%); padding: 0 0 max(72px, calc(130 * var(--u))); }
 .life-card { margin-top: calc(-85 * var(--u)); display: grid; grid-template-columns: 930fr 590fr; background: #fff; }
-.life-card > .pic { min-height: calc(600 * var(--u)); }
+.life-card > .pic { min-height: calc(480 * var(--u)); }
 .life-text { padding: calc(58 * var(--u)) calc(36 * var(--u)) calc(58 * var(--u)) calc(58 * var(--u)); align-self: center; line-height: 1.33; }
 .life-text .eyebrow { color: var(--green); font-weight: 600; letter-spacing: .23em; }
 .life-text h2 { margin: .35em 0 .6em; line-height: 1.08; }
+.life-text h2 span { display: inline; }
 .life-text p { text-wrap: pretty; }
 .life-text p + p { margin-top: .9em; }
 .life-text .motto { margin-top: 1.3em; color: var(--blue); font-size: max(14px, calc(16 * var(--u))); font-weight: 300; text-transform: uppercase; }
