@@ -56,6 +56,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 /* Intro */
 .intro { display: grid; grid-template-columns: 457fr 972fr; gap: calc(56 * var(--u)) calc(91 * var(--u)); padding-top: calc(140 * var(--u)); align-items: stretch; }
 .intro h2 { grid-column: 1 / -1; text-wrap: balance; }
+.intro h2 span { margin-top: .6em; font-size: calc(var(--t-text) * 1.1); line-height: 1.4; }
 .intro-text p + p { margin-top: 1.2em; }
 .pillars { display: grid; grid-template-columns: repeat(3, 1fr); min-height: calc(452 * var(--u)); }
 .pillars li { position: relative; overflow: hidden; }
