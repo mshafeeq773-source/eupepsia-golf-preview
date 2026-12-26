@@ -348,7 +348,7 @@
       slides.forEach((s, k) => s.classList.toggle('is-on', k === i));
       root.style.setProperty('--i', i);
       picks.forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
-      if (turn) turn(i, now);
+      if (turn) turn(i, now, root.matches('.rooms-card') ? 3.6 : PACE);
       if (root.closest('.journey')) fly(i, now);
     };
     /* Have the pictures ready before their turn. */
