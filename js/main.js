@@ -412,6 +412,18 @@
   }, { rootMargin: `${ABOVE} 0px -45% 0px` });
   grow.observe(purpose);
 
+  /* The free height beside a picture, for its text to travel through (see "ride" in css). */
+  const rides = [...document.querySelectorAll('.ride')].map(el => {
+    const text = el.lastElementChild, pic = el.querySelector('.pic');
+    const room = new ResizeObserver(() => {
+      const c = getComputedStyle(text);
+      el.style.setProperty('--room', Math.max(0, pic.offsetHeight - text.offsetHeight - parseFloat(c.marginTop) - parseFloat(c.marginBottom)));
+    });
+    room.observe(text);
+    room.observe(pic);
+    return { el, p: null };
+  });
+
   /* The first flight, when the arc itself is on screen. */
   const launch = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
@@ -431,6 +443,13 @@
     last = now;
     let moving = false;
     if (own) hero.style.setProperty('--s', Math.min(1, Math.max(0, scrollY / hero.offsetHeight)).toFixed(4));
+    if (own) rides.forEach(o => {
+      const b = o.el.getBoundingClientRect(), more = o.el.matches('.stay') ? 0 : Math.min(innerWidth, 2400) / 48;
+      const to = Math.min(1, Math.max(0, (vh - b.bottom + more) / (vh - b.height + 2 * more)));
+      if (o.p === null || Math.abs(to - o.p) < .0008) o.p = to;
+      else { o.p += (to - o.p) * pull; moving = true; }
+      o.el.style.setProperty('--ride', o.p.toFixed(4));
+    });
     drifting.forEach(o => {
       const top = o.el.parentElement.getBoundingClientRect().top + o.el.offsetTop, h = o.el.offsetHeight;
       const to = Math.min(1, Math.max(-1, (top + h / 2 - vh / 2) / ((vh + h) / 2)));
