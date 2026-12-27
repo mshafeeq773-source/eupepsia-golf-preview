@@ -82,11 +82,8 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .tale-text { display: grid; grid-template-columns: 1fr 1fr; gap: calc(74 * var(--u)); position: relative; padding: calc(60 * var(--u)) calc(74 * var(--u)) calc(66 * var(--u)); }
 .tale-text::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--mist); }
 .tale { isolation: isolate; }
-.shots { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; }
-.shots path { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
-.shots circle { fill: #fff; offset-distance: 100%; offset-rotate: 0deg; }
-.shots-tall { display: none; }
 .tale-text p + p { margin-top: 1.2em; }
+
 
 /* Purpose */
 .purpose { display: grid; grid-template-columns: 770fr 712fr; gap: calc(38 * var(--u)); padding-block: calc(83 * var(--u)); align-items: end; }
@@ -218,8 +215,6 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .tale .pic::after { content: none; }
   .tale-head { position: relative; left: 0; bottom: 0; width: auto; margin-inline: calc(50% - 50vw); padding: 32px calc(50vw - 50%) 0; color: inherit; text-shadow: none; }
   .tale-head::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--mist); }
-  .shots-wide { display: none; }
-  .shots-tall { display: block; }
   .tale-head h2 { color: var(--blue); }
   .tale-text { grid-template-columns: 1fr; gap: 1.2em; margin-inline: calc(50% - 50vw); padding: 1.2em calc(50vw - 50%) 36px; }
   .intro { padding-top: 56px; }
@@ -322,8 +317,6 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 @keyframes unveil { from { clip-path: inset(0 0 100%); translate: 0 .45em; } to { clip-path: inset(-10% -2%); } }
 @keyframes curtain { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
 @keyframes wipe-down { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
-@keyframes trace { to { stroke-dashoffset: 0; } }
-@keyframes flight { from { offset-distance: 0%; opacity: 1; } to { offset-distance: 100%; opacity: 1; } }
 @keyframes drift { from { translate: 0 calc(var(--amp, 6.5%) * -1); } to { translate: 0 var(--amp, 6.5%); } }
 @keyframes away-video { to { translate: 0 22%; scale: 1.08; } }
 @keyframes away-logo { to { translate: 0 120px; } }
@@ -361,7 +354,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .anim .pic.in img { animation: curtain 1.5s var(--soft) both; }
   .anim .pic[data-drift] img { height: 116%; top: -8%; translate: 0 calc(var(--d, 0) * var(--amp, 6.5%) * -1); }
   .anim .tale .pic { --amp: 2.5%; }
-  .anim .tale .pic :is(img, .shots) { height: 107%; top: -3.2%; } /* a smaller drift, so his feet stay in the frame */
+  .anim .tale .pic img { height: 107%; top: -3.2%; } /* a smaller drift, so his feet stay in the frame */
 
   /* Where the browser can tie movement to scrolling by itself, it stays in step with the page */
   @supports (animation-timeline: view()) {
@@ -372,18 +365,6 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
     .anim .pic[data-drift].in img { animation: curtain 1.5s var(--soft) both, drift 1s linear both; animation-timeline: auto, view(); }
   }
 
-  /* The two shots lie on the picture, so they drift with it. */
-  .anim .shots { translate: 0 calc(var(--d, 0) * var(--amp, 6.5%) * -1); }
-  @supports (animation-timeline: view()) {
-    .anim .shots { animation: drift linear both; animation-timeline: view(); }
-  }
-  /* The first ball flies to the flag, the second lands short and runs on. */
-  .anim .shots path { stroke-dasharray: 1 2; stroke-dashoffset: 1.02; }
-  .anim .shots circle { offset-distance: 0%; opacity: 0; }
-  .anim .in .shots path { animation: trace 2.6s var(--wait) cubic-bezier(.3, .1, .4, 1) forwards; }
-  .anim .in .shots circle { animation: flight 2.6s var(--wait) cubic-bezier(.3, .1, .4, 1) forwards; }
-  .shots { --wait: 1.5s; }
-  .shots :is(.run, .run-ball) { --wait: 4.3s; }
   .anim .tale .pic::after { opacity: 0; transition: opacity 1.2s .3s; }
   .anim .tale .pic.in::after { opacity: 1; }
   /* The box opens downwards out of the picture, then its two columns arrive. */
