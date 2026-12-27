@@ -16,6 +16,7 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; }
+html.anim { scroll-behavior: smooth; }
 body { margin: 0; background: #fff; color: var(--ink); font: 300 var(--t-text)/1.4 Poppins, "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
 img, video, svg { display: block; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
@@ -38,7 +39,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 @media (max-aspect-ratio: 1/1) { .hero video { background-image: url(../assets/img/hero-3-start-phone.jpg); } }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(30 32 24 / .5), rgb(30 32 24 / .3) 22%, rgb(30 32 24 / 0) 44%, rgb(24 30 10 / 0) 55%, rgb(24 30 10 / .62)); }
 .logo { position: absolute; z-index: 1; left: 50%; top: 10.6%; width: max(220px, calc(299 * var(--u))); height: auto; transform: translateX(-50%); }
-.hero h1 { position: absolute; z-index: 1; inset: auto 24px 14.5%; font-size: var(--t-head); line-height: 1.22; }
+.hero h1 { position: absolute; z-index: 1; inset: auto 24px calc(8.5% + 60px); font-size: var(--t-head); line-height: 1.22; }
 .hero h1 > .eyebrow { display: block; margin-bottom: .8em; padding-left: .38em; font-weight: 500; } /* the padding balances the letter spacing after the last letter */
 .motion { position: absolute; z-index: 2; right: 20px; bottom: 20px; opacity: .8; }
 .motion[hidden] { display: none; }
@@ -47,6 +48,8 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .i-play, .is-paused .i-pause { display: none; }
 .is-paused .i-play { display: block; }
 
+.discover { position: absolute; z-index: 1; left: 50%; bottom: 8.5%; translate: -50% 0; display: flex; align-items: center; min-height: 48px; padding-left: .2em; color: inherit; font-size: var(--t-text); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.discover:hover { text-decoration: underline; text-underline-offset: .4em; text-decoration-thickness: 1px; }
 .cue { position: absolute; z-index: 1; left: 50%; bottom: 0; width: 1px; height: 8.5%; overflow: hidden; background: rgb(255 255 255 / .35); }
 .cue::after { content: ""; position: absolute; inset: 0; background: #fff; translate: 0 -100%; }
 
@@ -66,11 +69,19 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .pillars li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / .46) 55%, rgb(0 0 0 / 0)); }
 .pillars span { position: absolute; z-index: 1; inset: 50% 0 auto; transform: translateY(-50%); text-align: center; color: #fff; font-weight: 500; font-size: var(--t-card); text-transform: uppercase; }
 
+/* The story behind the design: heading on the left, text on the right, in the columns of the intro */
+.tale { display: grid; grid-template-columns: 580fr 858fr; gap: calc(82 * var(--u)); padding-top: calc(120 * var(--u)); }
+.tale h2 { margin-top: .35em; }
+.tale > div:last-child { max-width: 46em; margin-top: calc(var(--t-text) * -.3); }
+.tale > div:last-child p { text-wrap: pretty; }
+.tale > div:last-child p + p { margin-top: 1.2em; }
+
 /* Purpose */
 .purpose { display: grid; grid-template-columns: 770fr 712fr; gap: calc(38 * var(--u)); padding-block: calc(83 * var(--u)); align-items: end; }
 .purpose .pic { height: 100%; min-height: calc(498 * var(--u)); }
 .intro h2, .purpose h2 { margin: .35em 0 .55em; }
-.purpose p:last-child { max-width: 37em; text-wrap: pretty; }
+.purpose h2 ~ p { max-width: 37em; text-wrap: pretty; }
+:is(.purpose, .stay) h2 ~ p + p { margin-top: 1.2em; }
 
 /* Spaces slider */
 .sky { background: linear-gradient(#fff 26%, var(--sky)); padding-bottom: calc(89 * var(--u)); }
@@ -107,11 +118,14 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .arc .stop { fill: #fff; opacity: .4; }
 .arc .ball { fill: url(#ball); }
 .arc-narrow { display: none; }
-.journey-body { position: relative; z-index: 2; padding: calc(150 * var(--u)) 0 calc(235 * var(--u)); min-height: calc(1129 * var(--u)); }
-.journey h2 { color: #fff; margin-left: 36.1%; }
-.arrows { display: flex; justify-content: flex-end; gap: calc(56 * var(--u)); margin: calc(115 * var(--u)) -17px calc(28 * var(--u)) 0; }
+.journey-body { position: relative; z-index: 2; padding: calc(60 * var(--u)) 0 calc(235 * var(--u)); min-height: calc(1129 * var(--u)); }
+.journey h2 { color: #fff; margin-top: .35em; }
+.journey-head, .journey-row { margin-left: 36.1%; }
+.journey-row { display: flex; align-items: flex-end; gap: calc(40 * var(--u)); margin-top: calc(240 * var(--u)); }
+.journey-lead { flex: 1; text-wrap: pretty; text-shadow: 0 0 14px rgb(20 42 60 / .45); }
+.arrows { display: flex; justify-content: flex-end; gap: calc(56 * var(--u)); margin-right: -17px; }
 .arrows svg { width: 11px; }
-.journey .slides { margin-left: 36.1%; border: 1.5px solid rgb(255 255 255 / .9); border-radius: 14px; }
+.journey .slides { margin: calc(28 * var(--u)) 0 0 36.1%; border: 1.5px solid rgb(255 255 255 / .9); border-radius: 14px; }
 /* A soft shade in the landscape, so the white text reads over the pale sky. */
 .journey-body::before { content: ""; position: absolute; z-index: -1; inset: calc(330 * var(--u)) calc(50% - 50vw) 0 0; pointer-events: none; background: linear-gradient(90deg, rgb(20 42 60 / 0) 12%, rgb(20 42 60 / .5) 46%);
   -webkit-mask: linear-gradient(transparent, #000 38% 72%, transparent); mask: linear-gradient(transparent, #000 38% 72%, transparent); }
@@ -124,9 +138,9 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .card li::before { content: "•"; position: absolute; left: 0; }
 /* From laptop size up the card is about 12% narrower than the design. Its right edge and its foot stay where they were. */
 @media (min-width: 1200px) {
-  .journey-body { --in: min(30vw - 330px, 120 * var(--u)); }
-  .journey .slides { margin-left: calc(36.1% + var(--in)); }
-  .arrows { margin-top: calc(244 * var(--u)); }
+  .journey-body { --in: min(30vw - 330px, 120 * var(--u)); padding-top: calc(125 * var(--u)); }
+  .journey .slides, .journey-row { margin-left: calc(36.1% + var(--in)); }
+  .journey-row { margin-top: calc(143 * var(--u) + 30px); }
   .card > div { padding: calc(34 * var(--u)) calc(26 * var(--u)) calc(30 * var(--u)) calc(40 * var(--u)); }
   .card p { margin: .6em 0 1em; }
 }
@@ -151,7 +165,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .stay .pic { aspect-ratio: 740 / 514; }
 .stay-text { margin-bottom: -.35em; }
 .stay h2 { margin: .35em 0 .55em; }
-.stay p:last-child { max-width: 32em; text-wrap: pretty; }
+.stay h2 ~ p { max-width: 32em; text-wrap: pretty; }
 
 /* Places to stay: two pictures in one frame. The labels at the top choose between them, and the dot on the
    line follows (--x, 0 to 1). With motion on, the frame holds in the middle of the screen while scrolling
@@ -180,11 +194,14 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .wrap { width: min(100% - 40px, 680px); }
   .eyebrow { letter-spacing: .3em; }
   .logo { top: 9%; }
-  .hero h1 { bottom: 84px; }
+  .hero h1 { bottom: calc(min(8.5%, 68px) + 54px); }
+  .discover { bottom: min(8.5%, 68px); }
   .cue { height: min(8.5%, 68px); }
   .hero h1 > span { display: inline; }
 
-  .intro, .purpose { grid-template-columns: 1fr; gap: 32px; }
+  .intro, .purpose, .tale { grid-template-columns: 1fr; gap: 32px; }
+  .tale { gap: 14px; padding-top: 56px; line-height: 1.5; }
+  .tale > div:last-child { margin-top: 0; }
   .intro { padding-top: 56px; }
   .intro-text { margin-block: 0; }
   .intro-text p { line-height: 1.5; }
@@ -212,8 +229,9 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .track i { left: 0; top: -1px; height: 3px; width: 25%; transform: translateX(calc(var(--i, 0) * 100%)); }
 
   .journey { --scene: calc(480 * var(--m)); }
-  .scene { inset: 60px 0 auto; height: var(--scene); }
-  .journey { background: linear-gradient(var(--sky) 62px, var(--grass) 62px); }
+  /* --lead: height of the text above the picture (js/main.js measures it) */
+  .scene { inset: calc(var(--lead, 290px) - 24px) 0 auto; height: var(--scene); }
+  .hold { background: linear-gradient(var(--sky) calc(var(--lead, 290px) - 22px), var(--grass) 0); }
   .scene img { width: auto; max-width: none; height: 100%; margin: 0 0 0 calc(-60 * var(--m)); }
   .scene::before { height: 40%; }
   .scene::after { top: auto; bottom: 0; height: 16%; background: linear-gradient(rgb(65 80 31 / 0), var(--grass)); }
@@ -221,8 +239,11 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .arc-narrow { display: block; width: calc(390 * var(--m)); }
   .arc path { stroke-width: 1.5; }
   .journey-body { padding: 24px 0 64px; min-height: 0; }
-  .journey h2, .journey .slides { margin-left: 0; }
-  .arrows { margin: calc(var(--scene) * .83 - 66px) -14px 6px 0; gap: 12px; }
+  .journey-head, .journey-row, .journey .slides { margin-left: 0; }
+  .journey-row { display: block; margin-top: 14px; }
+  .journey-lead { line-height: 1.5; text-shadow: none; }
+  .journey .slides { margin-top: 6px; }
+  .arrows { margin: calc(var(--scene) * .83 - 74px) -14px 0 0; gap: 12px; }
   .journey-body::before { content: none; }
   .card > div { padding: 28px 24px 30px; }
   .card h3 { font-size: min(var(--t-card), (100vw - 91px) / 15.6); letter-spacing: .01em; white-space: nowrap; } /* the longest one fits on one line */
@@ -268,7 +289,8 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 @media (max-height: 480px) and (orientation: landscape) {
   .hero { min-height: 300px; }
   .logo { top: 7%; width: 170px; }
-  .hero h1 { bottom: 24px; font-size: 22px; inset-inline: 64px; }
+  .hero h1 { bottom: 56px; font-size: 22px; inset-inline: 64px; }
+  .discover { bottom: 8px; }
   .cue { display: none; }
 }
 
@@ -284,7 +306,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 @keyframes away-video { to { translate: 0 22%; scale: 1.08; } }
 @keyframes away-logo { to { translate: 0 120px; } }
 @keyframes away-h1 { 66.7% { opacity: 0; } to { opacity: 0; translate: 0 -50px; } }
-@keyframes ride { from { translate: 0 0; } to { translate: 0 calc(var(--room, 0) * 1px); } }
+@keyframes ride { from { translate: 0 calc(var(--room, 0) * .5px); } to { translate: 0 calc(var(--room, 0) * 1px); } }
 @keyframes settle { from { scale: 1.18; } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes word { from { opacity: 0; translate: 0 .5em; filter: blur(8px); } }
@@ -299,16 +321,17 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .anim .hero h1.ready { opacity: calc(1 - var(--s, 0) * 1.5); translate: 0 calc(var(--s, 0) * -50px); }
   .hero h1 i { display: inline-block; font-style: normal; }
   .anim .hero h1 i { animation: word 1.1s calc(.7s + var(--n) * 85ms) var(--soft) both; }
-  .anim .cue { animation: fade 1.2s 2.4s both; }
+  .anim :is(.cue, .discover) { animation: fade 1.2s 2.4s both; }
   .anim .cue::after { animation: drop 2.8s 2.6s ease-in-out infinite; }
 
   /* Waiting to scroll into view */
-  .anim [data-in]:not(.in):is(.intro-text, .stay-text, .purpose > div) > *,
-  .anim h2[data-in]:not(.in), .anim .pillars:not(.in) li, .anim .pic[data-in]:not(.in) img, .anim .slides:not(.in) { opacity: 0; }
+  .anim [data-in]:not(.in):is(.intro-text, .stay-text, .purpose > div, .tale > div) > *,
+  .anim :is(h2, p)[data-in]:not(.in), .anim .pillars:not(.in) li, .anim .pic[data-in]:not(.in) img, .anim .slides:not(.in) { opacity: 0; }
   .anim .spaces .slides:not(.in) { background: none; }
 
   /* Text rises, headings unveil, pictures open like a curtain and settle */
-  .anim .in:is(.intro-text, .stay-text, .purpose > div) > * { animation: rise 1.1s calc(var(--n, 0) * 130ms) var(--soft) both; }
+  .anim .in:is(.intro-text, .stay-text, .purpose > div, .tale > div) > * { animation: rise 1.1s calc(var(--n, 0) * 130ms) var(--soft) both; }
+  .anim .journey p.in { animation: rise 1.1s var(--soft) both; }
   .anim .in > h2, .anim h2.in { animation: unveil 1.4s .15s var(--soft) both !important; }
   .anim .pillars.in li { animation: curtain 1.4s calc(var(--n, 0) * 190ms) var(--soft) backwards; }
   .anim .pillars.in img { animation: settle 2.4s calc(var(--n, 0) * 190ms) var(--soft) backwards; }
@@ -335,11 +358,11 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .anim .purpose:not(.grown) .pic img { transform: translateX(-20.3%); }
   .anim .purpose:not(.grown) > div:last-child { transform: translateX(calc(-260 * var(--u))); }
 
-  /* The text beside the course and the bedroom pictures travels down while the picture crosses the screen: level with its top edge at first,
-     then its centre, then its foot. --room is the free height in the column and --ride goes from 0 to 1 (js/main.js). */
+  /* The text beside the course and the bedroom pictures travels down while the picture crosses the screen: it starts at
+     the picture's centre and ends level with its foot. --room is the free height in the column and --ride goes from 0 to 1 (js/main.js). */
   @media (min-width: 900px) and (max-aspect-ratio: 23/10) {
     .anim .ride { align-items: start; view-timeline: --ride-view block; }
-    .anim .ride > div:last-child { margin-block: calc(var(--t-label) * -.25) -.35em; translate: 0 calc(var(--ride, 0) * var(--room, 0) * 1px); will-change: translate; }
+    .anim .ride > div:last-child { margin-block: calc(var(--t-label) * -.25) -.35em; translate: 0 calc((1 + var(--ride, 0)) * var(--room, 0) * .5px); will-change: translate; }
     @supports (animation-timeline: view()) {
       .anim .ride > div:last-child { animation: ride linear both; animation-timeline: --ride-view; animation-range: contain calc(0% - 40 * var(--u)) contain calc(100% + 40 * var(--u)); }
       .anim .stay.ride > div:last-child { animation-range: contain; }
@@ -442,11 +465,14 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 }
 @media screen and (max-width: 899px) {
   .tour { --m: calc(min(100vw, 66svh) / 390 * .8); } /* a smaller scene, so the golfer stands clear above the box */
-  .tour .hold { height: 100vh; height: 100lvh; }
-  .tour .scene { top: calc(60px - 100 * var(--m)); }
-  .tour .journey-body { height: 100vh; height: 100svh; display: flex; flex-direction: column; padding: 18px 0 14px; }
-  .tour h2 { flex: 0 0 calc(303 * var(--m)); }
-  .tour .arrows { flex: none; margin: 0 -14px 4px 0; }
+  /* The heading and its text scroll by first (--top), then the picture and the box hold. */
+  .tour .hold { height: calc(100vh + var(--top, 0) * 1px); height: calc(100lvh + var(--top, 0) * 1px); }
+  .tour .scene { top: calc(var(--top, 0) * 1px + 14px - 100 * var(--m)); }
+  .tour .hold { background: linear-gradient(var(--sky) calc(var(--top, 0) * 1px + 16px), var(--grass) 0); }
+  .tour .journey-body { height: calc(100vh + var(--top, 0) * 1px); height: calc(100svh + var(--top, 0) * 1px); display: flex; flex-direction: column; padding: 24px 0 14px; }
+  .tour :is(.journey-head, .journey-row) { flex: none; }
+  .tour .arrows { margin: calc(303 * var(--m) - 28px) -14px 0 0; }
+  .tour .slides { margin-top: 4px; }
   .tour .slides { --t-card: calc(20px * var(--k, 1)); font-size: calc(16px * var(--k, 1)); flex: 0 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); }
   .tour .card > div { padding: 18px 20px 16px; }
   .tour .card p { line-height: 1.4; margin: .6em 0 .8em; }
@@ -461,7 +487,9 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 /* Very small upright phones: keep the golfer clear of the logo and the headline. */
 @media (max-width: 899px) and (max-height: 620px) and (max-aspect-ratio: 4/5) {
   .logo { top: 6%; width: 176px; }
-  .hero h1 { bottom: 52px; font-size: 24px; }
+  .hero h1 { bottom: 92px; font-size: 24px; }
+  .discover { bottom: 44px; }
+  .cue { height: 44px; }
 }
 @media (hover: hover) {
   .anim .pillars li:hover img { transform: scale(1.06); }

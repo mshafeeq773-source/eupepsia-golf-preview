@@ -238,7 +238,7 @@
      Returns the function for the arrows, or nothing while the screen is too small to hold it. */
   const tour = (root, slides, show) => {
     const section = root.closest('.journey');
-    const title = root.querySelector('h2'), cards = root.querySelector('.slides');
+    const title = root.querySelector('.journey-head'), lead = root.querySelector('.journey-lead'), cards = root.querySelector('.slides');
     const set = (k, v) => section.style.setProperty(k, v);
     let top = 0, stay = 1, on = 0, held = false, width = 0, due = false, was = null, aim = null, aimTimer;
 
@@ -252,12 +252,15 @@
       const fits = () => small
         ? slides.every(s => s.firstElementChild.scrollHeight <= s.clientHeight + 1)
         : cards.offsetTop + cards.offsetHeight - title.offsetTop <= H - 40;
+      /* Phones: the heading and its text scroll by, then the picture holds. */
+      const above = Math.round(lead.getBoundingClientRect().bottom - root.getBoundingClientRect().top);
+      if (small) set('--top', above);
       let k = 1;
       set('--k', k);
       const least = small ? .875 : .74;
       while (!fits() && k > least) set('--k', k = Math.max(least, k - .025));
       held = fits();
-      top = 0;
+      top = small && held ? above : 0;
       if (!small) {
         /* Too short even so: let the heading go, but never the ball path. */
         const from = root.offsetTop + title.offsetTop, to = root.offsetTop + cards.offsetTop + cards.offsetHeight;
@@ -327,6 +330,10 @@
     };
   };
 
+  /* On phones the journey picture starts below the text above it (--lead in css). */
+  const lead = document.querySelector('.journey-lead'), journey = lead.closest('.journey');
+  new ResizeObserver(() => journey.style.setProperty('--lead', `${Math.round(lead.getBoundingClientRect().bottom - journey.getBoundingClientRect().top)}px`)).observe(lead);
+
   /* Sliders: buttons, arrow keys and swipe. */
   document.querySelectorAll('[data-slider]').forEach(root => {
     const slides = [...root.querySelectorAll('.slide')];
@@ -386,7 +393,7 @@
   if (!anim) return;
 
   /* Number the parts that arrive one after another. */
-  document.querySelectorAll('.intro-text, .stay-text, .purpose > div:last-child, .pillars, .card ul')
+  document.querySelectorAll('.intro-text, .stay-text, .tale > div, .purpose > div:last-child, .pillars, .card ul')
     .forEach(group => [...group.children].forEach((el, n) => el.style.setProperty('--n', n)));
 
   /* Start each block when it scrolls into view, once. Blocks already passed count as seen. */
@@ -431,7 +438,7 @@
     launched = true;
     ball(hole, false, 2.6);
   }, { rootMargin: `${ABOVE} 0px -35% 0px` });
-  launch.observe(document.querySelector('#journey-title'));
+  launch.observe(document.querySelector('.journey-lead'));
 
   /* Drift tied to scrolling. Browsers that can do it in css (see "drift" there) do it more smoothly themselves. */
   const own = !CSS.supports('animation-timeline: view()');
