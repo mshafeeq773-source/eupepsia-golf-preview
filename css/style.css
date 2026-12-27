@@ -129,10 +129,10 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .arc-narrow { display: none; }
 .journey-body { position: relative; z-index: 2; padding: calc(60 * var(--u)) 0 calc(235 * var(--u)); min-height: calc(1129 * var(--u)); }
 .journey h2 { color: #fff; margin-top: .35em; }
-.journey-head, .journey-row { margin-left: 36.1%; }
-.journey-row { display: flex; align-items: flex-end; gap: calc(40 * var(--u)); margin-top: calc(240 * var(--u)); }
-.journey-lead { flex: 1; text-wrap: pretty; text-shadow: 0 0 14px rgb(20 42 60 / .45); }
-.arrows { display: flex; justify-content: flex-end; gap: calc(56 * var(--u)); margin-right: -17px; }
+.journey-head, .journey-lead { margin-left: 36.1%; }
+.journey-lead { margin-top: calc(272 * var(--u)); text-wrap: pretty; text-shadow: 0 0 14px rgb(20 42 60 / .45); }
+/* Only shown where the cards cannot follow the scrolling (see .tour). */
+.arrows { display: flex; justify-content: center; gap: calc(56 * var(--u)); margin: 14px 0 0 36.1%; }
 .arrows svg { width: 11px; }
 .journey .slides { margin: calc(28 * var(--u)) 0 0 36.1%; border: 1.5px solid rgb(255 255 255 / .9); border-radius: 14px; }
 /* A soft shade in the landscape, so the white text reads over the pale sky. */
@@ -148,8 +148,8 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 /* From laptop size up the card is about 12% narrower than the design. Its right edge and its foot stay where they were. */
 @media (min-width: 1200px) {
   .journey-body { --in: min(30vw - 330px, 120 * var(--u)); padding-top: calc(125 * var(--u)); }
-  .journey .slides, .journey-row { margin-left: calc(36.1% + var(--in)); }
-  .journey-row { margin-top: calc(143 * var(--u) + 30px); }
+  .journey .slides, .journey-lead, .arrows { margin-left: calc(36.1% + var(--in)); }
+  .journey-lead { margin-top: calc(143 * var(--u) + 50px); }
   .card > div { padding: calc(34 * var(--u)) calc(26 * var(--u)) calc(30 * var(--u)) calc(40 * var(--u)); }
   .card p { margin: .6em 0 1em; }
 }
@@ -254,11 +254,10 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .arc-narrow { display: block; width: calc(390 * var(--m)); }
   .arc path { stroke-width: 1.5; }
   .journey-body { padding: 24px 0 64px; min-height: 0; }
-  .journey-head, .journey-row, .journey .slides { margin-left: 0; }
-  .journey-row { display: block; margin-top: 14px; }
-  .journey-lead { line-height: 1.5; text-shadow: none; }
-  .journey .slides { margin-top: 6px; }
-  .arrows { margin: calc(var(--scene) * .83 - 74px) -14px 0 0; gap: 12px; }
+  .journey-head, .journey-lead, .journey .slides { margin-left: 0; }
+  .journey-lead { margin-top: 14px; line-height: 1.5; text-shadow: none; }
+  .journey .slides { margin-top: calc(var(--scene) * .83 - 24px); }
+  .arrows { margin: 8px 0 0; gap: 24px; }
   .journey-body::before { content: none; }
   .card > div { padding: 28px 24px 30px; }
   .card h3 { font-size: min(var(--t-card), (100vw - 91px) / 15.6); letter-spacing: .01em; white-space: nowrap; } /* the longest one fits on one line */
@@ -483,6 +482,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
    --top: how far the section scrolls before it holds; --k: makes the card smaller on short screens. */
 @media screen {
   .tour { overflow: clip; }
+  .tour .arrows { display: none; }
   .tour::after { content: ""; display: block; height: calc(var(--len, 0) * 1px); }
   .tour .hold { position: sticky; top: calc(var(--top, 0) * -1px); overflow: clip; }
   .tour .slides { --u: calc(min(100vw, 2400px) / 1920 * var(--k, 1)); --t-card: max(20px, calc(28 * var(--u))); font-size: max(16px, calc(18 * var(--u))); }
@@ -494,9 +494,8 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .tour .scene { top: calc(var(--top, 0) * 1px + 14px - 100 * var(--m)); }
   .tour .hold { background: linear-gradient(var(--sky) calc(var(--top, 0) * 1px + 16px), var(--grass) 0); }
   .tour .journey-body { height: calc(100vh + var(--top, 0) * 1px); height: calc(100svh + var(--top, 0) * 1px); display: flex; flex-direction: column; padding: 24px 0 14px; }
-  .tour :is(.journey-head, .journey-row) { flex: none; }
-  .tour .arrows { margin: calc(303 * var(--m) - 28px) -14px 0 0; }
-  .tour .slides { margin-top: 4px; }
+  .tour :is(.journey-head, .journey-lead) { flex: none; }
+  .tour .slides { margin-top: calc(303 * var(--m) + 20px); }
   .tour .slides { --t-card: calc(20px * var(--k, 1)); font-size: calc(16px * var(--k, 1)); flex: 0 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); }
   .tour .card > div { padding: 18px 20px 16px; }
   .tour .card p { line-height: 1.4; margin: .6em 0 .8em; }
