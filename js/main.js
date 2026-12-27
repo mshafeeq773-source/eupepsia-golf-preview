@@ -393,7 +393,7 @@
   if (!anim) return;
 
   /* Number the parts that arrive one after another. */
-  document.querySelectorAll('.intro-text, .stay-text, .tale > div, .purpose > div:last-child, .pillars, .card ul')
+  document.querySelectorAll('.intro-text, .stay-text, .tale-head, .tale-text, .purpose > div:last-child, .pillars, .card ul')
     .forEach(group => [...group.children].forEach((el, n) => el.style.setProperty('--n', n)));
 
   /* Start each block when it scrolls into view, once. Blocks already passed count as seen. */
