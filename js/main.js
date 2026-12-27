@@ -121,9 +121,9 @@
   /* With motion on, the ball waits at the start of the arc (-1) until the section is in view. */
   const ball = glide(anim ? -1 : 0, q => arcs.forEach(a => a.at(q)));
   let hole = 0, launched = !anim;
-  const fly = (n, now) => {
+  const fly = (n, now, pace) => {
     hole = n;
-    if (launched) ball(n, now);
+    if (launched) ball(n, now, pace);
   };
 
   /* The spaces, told by scrolling: grow to full screen, one space after another, shrink back.
@@ -250,7 +250,7 @@
       width = innerWidth;
       section.classList.add('tour');
       const fits = () => small
-        ? slides.every(s => s.scrollHeight <= s.clientHeight + 1)
+        ? slides.every(s => s.firstElementChild.scrollHeight <= s.clientHeight + 1)
         : cards.offsetTop + cards.offsetHeight - title.offsetTop <= H - 40;
       let k = 1;
       set('--k', k);
@@ -340,6 +340,7 @@
       const f = n ? Math.min(1, Math.max(0, x - n + 1)) : 1;
       const covered = n < slides.length - 1 && x >= n + 1;
       s.style.setProperty('--f', f.toFixed(4));
+      s.style.setProperty('--away', Math.min(1, Math.max(-1, (x - n) / .4)).toFixed(4)); /* a text is gone before the next one starts */
       s.style.visibility = f && !covered ? 'visible' : 'hidden';
     }));
     const say = n => { status.textContent = `${n + 1} of ${slides.length}: ${slides[n].querySelector('h3').textContent}`; };
@@ -348,14 +349,14 @@
       slides.forEach((s, k) => s.classList.toggle('is-on', k === i));
       root.style.setProperty('--i', i);
       picks.forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
-      if (turn) turn(i, now, root.matches('.rooms-card') ? 3.6 : PACE);
-      if (root.closest('.journey')) fly(i, now);
+      if (turn) turn(i, now, root.matches('.spaces') ? PACE : 3.6);
+      if (root.closest('.journey')) fly(i, now, 3.6);
     };
     /* Have the pictures ready before their turn. */
     const near = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       near.disconnect();
-      slides.forEach(s => { const img = s.querySelector('img'); img.loading = 'eager'; img.decode?.().catch(() => {}); });
+      slides.forEach(s => { const img = s.querySelector('img'); if (!img) return; img.loading = 'eager'; img.decode?.().catch(() => {}); });
     }, { rootMargin: '150% 0px' });
     near.observe(root);
     const travel = anim && (root.matches('.spaces') ? story : root.matches('.rooms-card') ? rooms : tour)(root, slides, go);

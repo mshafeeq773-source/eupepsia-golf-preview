@@ -111,12 +111,14 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .journey h2 { color: #fff; margin-left: 36.1%; }
 .arrows { display: flex; justify-content: flex-end; gap: calc(56 * var(--u)); margin: calc(115 * var(--u)) -17px calc(28 * var(--u)) 0; }
 .arrows svg { width: 11px; }
-.journey .slides { margin-left: 36.1%; }
-.card { display: grid; grid-template-columns: 362fr 609fr; min-height: calc(470 * var(--u)); background: linear-gradient(#fff 76%, #dfe2d6); color: var(--ink); }
-.card > div + div { padding: calc(50 * var(--u)) calc(50 * var(--u)) max(24px, calc(40 * var(--u))); align-self: start; }
-.card h3 { font-size: var(--t-card); font-weight: 500; line-height: 1.2; letter-spacing: .05em; text-transform: uppercase; color: var(--blue); }
+.journey .slides { margin-left: 36.1%; border: 1.5px solid rgb(255 255 255 / .9); border-radius: 14px; }
+/* A soft shade in the landscape, so the white text reads over the pale sky. */
+.journey-body::before { content: ""; position: absolute; z-index: -1; inset: calc(330 * var(--u)) calc(50% - 50vw) 0 0; pointer-events: none; background: linear-gradient(90deg, rgb(20 42 60 / 0) 12%, rgb(20 42 60 / .5) 46%);
+  -webkit-mask: linear-gradient(transparent, #000 38% 72%, transparent); mask: linear-gradient(transparent, #000 38% 72%, transparent); }
+.card > div { padding: calc(50 * var(--u)) calc(50 * var(--u)) max(24px, calc(40 * var(--u))); text-shadow: 0 0 14px rgb(0 0 0 / .4); }
+.card h3 { font-size: var(--t-card); font-weight: 500; line-height: 1.2; letter-spacing: .05em; text-transform: uppercase; }
 .card p { margin: .8em 0 1.3em; }
-.card ul { columns: 2; column-gap: 1.2em; color: var(--green); font-weight: 400; }
+.card ul { columns: 2; column-gap: 1.2em; font-weight: 400; }
 .card .single { columns: 1; }
 .card li { position: relative; padding-left: 1em; margin-bottom: .22em; break-inside: avoid; }
 .card li::before { content: "•"; position: absolute; left: 0; }
@@ -124,9 +126,8 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 @media (min-width: 1200px) {
   .journey-body { --in: min(30vw - 330px, 120 * var(--u)); }
   .journey .slides { margin-left: calc(36.1% + var(--in)); }
-  .arrows { margin-top: calc(188 * var(--u)); }
-  .card { grid-template-columns: 272fr 579fr; min-height: calc(396 * var(--u)); }
-  .card > div + div { padding: calc(36 * var(--u)) calc(36 * var(--u)) calc(28 * var(--u)) calc(40 * var(--u)); }
+  .arrows { margin-top: calc(214 * var(--u)); }
+  .card > div { padding: calc(36 * var(--u)) calc(36 * var(--u)) calc(28 * var(--u)) calc(40 * var(--u)); }
   .card p { margin: .6em 0 1em; }
 }
 
@@ -222,9 +223,8 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .journey-body { padding: 24px 0 64px; min-height: 0; }
   .journey h2, .journey .slides { margin-left: 0; }
   .arrows { margin: calc(var(--scene) * .83 - 66px) -14px 6px 0; gap: 12px; }
-  .card { grid-template-columns: 1fr; grid-template-rows: auto 1fr; background: #fff; }
-  .card .pic { aspect-ratio: 5 / 4; }
-  .card > div + div { padding: 28px 24px 30px; }
+  .journey-body::before { content: none; }
+  .card > div { padding: 28px 24px 30px; }
 
   .life { padding: 0 0 64px; background: linear-gradient(var(--grass), rgb(75 89 42) 7%, rgb(97 110 69) 15%, #fff 60%); }
   .life-card { grid-template-columns: 1fr; margin-top: 14px; }
@@ -279,7 +279,6 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 @keyframes unveil { from { clip-path: inset(0 0 100%); translate: 0 .45em; } to { clip-path: inset(-10% -2%); } }
 @keyframes curtain { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
 @keyframes wipe-down { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
-@keyframes wipe-right { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes drift { from { translate: 0 -6.5%; } to { translate: 0 6.5%; } }
 @keyframes away-video { to { translate: 0 22%; scale: 1.08; } }
 @keyframes away-logo { to { translate: 0 120px; } }
@@ -344,14 +343,16 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .anim .slides { transition: opacity .9s ease; overflow-anchor: none; }
   .anim .slide { opacity: 1; transition: none; }
   .anim .slide:not(:first-child) { clip-path: inset(calc((1 - var(--f, 0)) * 100%) 0 0); }
-  .anim .journey .slide:not(:first-child) { clip-path: inset(0 calc((1 - var(--f, 0)) * 100%) 0 0); }
+  /* The outlined box stays; only the texts change, one after the other. */
+  .anim .journey .slide:not(:first-child) { clip-path: none; }
+  .anim .card > div { opacity: calc(1 - max(var(--away, 0), var(--away, 0) * -1)); translate: 0 calc(var(--away, 0) * -14px); }
   .anim .slide img { scale: calc(1 + (1 - var(--f, 1)) * .08 + var(--q, 0) * .06); }
   .anim .panel > * { opacity: calc(var(--f, 1) * 1.7 - .7); translate: 0 calc((1 - var(--f, 1)) * 60px); }
-  .anim .card :is(h3, p, ul) { translate: calc((1 - var(--f, 1)) * -48px) 0; }
   /* The first one arrives with its section */
   .anim .slides.in .slide:first-child { animation: wipe-down 1.4s var(--soft) backwards; }
   .anim .slides.in .slide:first-child .panel > * { animation: rise 1.1s .4s var(--soft) backwards; }
-  .anim .journey .slides.in .slide:first-child { animation: wipe-right 1.6s var(--soft) backwards; }
+  .anim .journey .slides.in .slide:first-child { animation: none; }
+  .anim .journey .slides.in .slide:first-child :is(h3, p, ul) { animation: rise 1.1s .4s var(--soft) backwards; }
 
   /* Places to stay: the frame holds while this extra height scrolls by */
   .anim .rooms-card { position: sticky; top: calc((100svh - var(--h)) / 2); }
@@ -427,16 +428,14 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .tour .slides { --u: calc(min(100vw, 2400px) / 1920 * var(--k, 1)); --t-card: max(20px, calc(28 * var(--u))); font-size: max(16px, calc(18 * var(--u))); }
 }
 @media screen and (max-width: 899px) {
+  .tour { --m: calc(min(100vw, 66svh) / 390 * .8); } /* a smaller scene, so the golfer stands clear above the box */
   .tour .hold { height: 100vh; height: 100lvh; }
   .tour .scene { top: calc(60px - 100 * var(--m)); }
   .tour .journey-body { height: 100vh; height: 100svh; display: flex; flex-direction: column; padding: 18px 0 14px; }
-  .tour h2 { flex: 0 0 calc(211 * var(--m) - 66px); }
+  .tour h2 { flex: 0 0 calc(303 * var(--m)); }
   .tour .arrows { flex: none; margin: 0 -14px 4px 0; }
-  .tour .slides { --t-card: calc(20px * var(--k, 1)); font-size: calc(16px * var(--k, 1)); flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
-  .tour .card { grid-template-rows: minmax(84px, 1fr) auto; min-height: 0; }
-  .tour .card .pic { aspect-ratio: auto; }
-  .tour .card .pic img { object-position: 50% var(--face, 25%); }
-  .tour .card > div + div { padding: 18px 20px 16px; }
+  .tour .slides { --t-card: calc(20px * var(--k, 1)); font-size: calc(16px * var(--k, 1)); flex: 0 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  .tour .card > div { padding: 18px 20px 16px; }
   .tour .card p { line-height: 1.4; margin: .6em 0 .8em; }
   .tour .card ul { columns: 2; line-height: 1.3; }
   .tour .card .single { columns: 1; }
