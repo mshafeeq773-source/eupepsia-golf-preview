@@ -117,7 +117,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   -webkit-mask: linear-gradient(transparent, #000 38% 72%, transparent); mask: linear-gradient(transparent, #000 38% 72%, transparent); }
 .card > div { padding: calc(50 * var(--u)) calc(50 * var(--u)) max(24px, calc(40 * var(--u))); text-shadow: 0 0 14px rgb(0 0 0 / .4); }
 .card h3 { font-size: var(--t-card); font-weight: 500; line-height: 1.2; letter-spacing: .05em; text-transform: uppercase; }
-.card p { margin: .8em 0 1.3em; }
+.card p { margin: .8em 0 1.3em; text-wrap: pretty; }
 .card ul { columns: 2; column-gap: 1.2em; font-weight: 400; }
 .card .single { columns: 1; }
 .card li { position: relative; padding-left: 1em; margin-bottom: .22em; break-inside: avoid; }
@@ -126,8 +126,8 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 @media (min-width: 1200px) {
   .journey-body { --in: min(30vw - 330px, 120 * var(--u)); }
   .journey .slides { margin-left: calc(36.1% + var(--in)); }
-  .arrows { margin-top: calc(214 * var(--u)); }
-  .card > div { padding: calc(36 * var(--u)) calc(36 * var(--u)) calc(28 * var(--u)) calc(40 * var(--u)); }
+  .arrows { margin-top: calc(244 * var(--u)); }
+  .card > div { padding: calc(34 * var(--u)) calc(26 * var(--u)) calc(30 * var(--u)) calc(40 * var(--u)); }
   .card p { margin: .6em 0 1em; }
 }
 
@@ -225,6 +225,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .arrows { margin: calc(var(--scene) * .83 - 66px) -14px 6px 0; gap: 12px; }
   .journey-body::before { content: none; }
   .card > div { padding: 28px 24px 30px; }
+  .card h3 { font-size: min(var(--t-card), (100vw - 91px) / 15.6); letter-spacing: .01em; white-space: nowrap; } /* the longest one fits on one line */
 
   .life { padding: 0 0 64px; background: linear-gradient(var(--grass), rgb(75 89 42) 7%, rgb(97 110 69) 15%, #fff 60%); }
   .life-card { grid-template-columns: 1fr; margin-top: 14px; }
