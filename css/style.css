@@ -156,7 +156,8 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 
 /* Golf for life */
 /* The card starts on the grass of the section above, close under the journey card. */
-.life { display: flow-root; position: relative; margin-top: -1px; background: linear-gradient(var(--grass), rgb(75 89 42) 10%, rgb(97 110 69) 21%, #fff 80%); padding: 0 0 max(72px, calc(130 * var(--u))); }
+/* Green to white in even steps, eased at both ends, so no edge shows where it starts or where it reaches white. */
+.life { display: flow-root; position: relative; margin-top: -1px; background: linear-gradient(var(--grass), rgb(66 81 33), rgb(70 84 37), rgb(75 90 44), rgb(82 97 53), rgb(91 105 63), rgb(102 115 75), rgb(113 126 89), rgb(126 138 103), rgb(140 151 119), rgb(154 164 135), rgb(168 178 152), rgb(182 191 168), rgb(196 203 184), rgb(210 215 200), rgb(222 226 214), rgb(233 236 227), rgb(242 244 238), rgb(249 250 247), rgb(253 254 253), #fff); padding: 0 0 max(72px, calc(130 * var(--u))); }
 .life-card { margin-top: calc(-85 * var(--u)); display: grid; grid-template-columns: 930fr 590fr; background: #fff; }
 .life-card > .pic { min-height: calc(480 * var(--u)); }
 .life-text { padding: calc(58 * var(--u)) calc(36 * var(--u)) calc(58 * var(--u)) calc(58 * var(--u)); align-self: center; line-height: 1.33; }
@@ -315,7 +316,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .card > div { padding: 28px 24px 30px; }
   .card h3 { font-size: min(var(--t-card), (100vw - 91px) / 15.6); letter-spacing: .01em; white-space: nowrap; } /* the longest one fits on one line */
 
-  .life { padding: 0 0 64px; background: linear-gradient(var(--grass), rgb(75 89 42) 7%, rgb(97 110 69) 15%, #fff 60%); }
+  .life { padding: 0 0 64px; }
   .life-card { grid-template-columns: 1fr; margin-top: 14px; }
   .life-card > .pic { min-height: 0; aspect-ratio: 1 / 1; order: -1; }
   .life-card > .pic img { object-position: 50% 0; }
