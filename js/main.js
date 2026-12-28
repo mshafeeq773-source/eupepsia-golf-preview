@@ -350,25 +350,80 @@
     };
   };
 
-  /* The places to stay: two halves of one frame. Choosing one opens it over the whole frame; "Show both", Escape or a
-     click on the open picture brings the two halves back. */
+  /* The places to stay: two pictures side by side. The chosen one grows from its place until it fills the screen; the close
+     button, Escape or a click on the picture takes it back. */
   const duo = document.querySelector('.duo'), halves = [...duo.querySelectorAll('.half')], both = duo.querySelector('.both');
-  const unfold = half => {
-    const was = halves.find(h => h.classList.contains('is-open'));
-    if (half) halves.forEach(h => h.classList.toggle('is-top', h === half)); /* stays on top while it closes again */
-    halves.forEach(h => {
-      h.classList.toggle('is-open', h === half);
-      h.querySelector('.open').setAttribute('aria-expanded', h === half);
-    });
-    duo.classList.toggle('has-open', !!half);
-    (half ? both : was?.querySelector('.open'))?.focus({ preventScroll: true });
+  let moving = false;
+  /* The box of a half, and the place of its whole picture, cut-off parts included. */
+  const measure = half => {
+    const img = half.querySelector('img'), b = img.getBoundingClientRect();
+    const at = getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+    const k = Math.max(b.width / img.naturalWidth, b.height / img.naturalHeight);
+    const w = img.naturalWidth * k, h = img.naturalHeight * k;
+    return { box: half.getBoundingClientRect(), x: b.left + (b.width - w) * at[0], y: b.top + (b.height - h) * at[1], w, h };
+  };
+  const carry = async (half, small, back) => {
+    const img = half.querySelector('img'), full = measure(half), { box } = small;
+    const from = [box.top, full.box.right - box.right, full.box.bottom - box.bottom, box.left].map(v => `${v}px`).join(' ');
+    half.style.setProperty('--from', from);
+    if (!anim || !img.naturalWidth) return;
+    /* For the journey the picture is laid out whole, so it only has to be moved and scaled. */
+    Object.assign(img.style, { inset: 'auto', left: `${full.x}px`, top: `${full.y}px`, width: `${full.w}px`, height: `${full.h}px`, maxWidth: 'none' });
+    const how = { duration: 1000, easing: 'cubic-bezier(.5, 0, .15, 1)', direction: back ? 'reverse' : 'normal', fill: 'both' };
+    if (back) how.easing = 'cubic-bezier(.85, 0, .5, 1)'; /* the same curve, seen backwards */
+    const runs = [
+      half.animate({ clipPath: [`inset(${from})`, 'inset(0px)'] }, how),
+      img.animate({ transform: [`translate(${small.x - full.x}px, ${small.y - full.y}px) scale(${small.w / full.w})`, 'none'] }, how),
+    ];
+    await Promise.all(runs.map(r => r.finished)).catch(() => {});
+    return () => { runs.forEach(r => r.cancel()); img.removeAttribute('style'); };
+  };
+  const unfold = async half => {
+    if (moving) return;
+    moving = true;
+    const small = measure(half);
+    root.style.paddingRight = innerWidth - root.clientWidth + 'px';
+    root.classList.add('locked');
+    half.classList.add('is-full');
+    const run = carry(half, small);
+    half.offsetWidth; /* so the shades and texts fade from where they are */
+    half.classList.add('is-open');
+    duo.classList.add('has-open');
+    half.querySelector('.open').setAttribute('aria-expanded', 'true');
+    both.focus({ preventScroll: true });
+    (await run)?.();
+    moving = false;
+  };
+  const fold = async () => {
+    const half = halves.find(h => h.classList.contains('is-open'));
+    if (moving || !half) return;
+    moving = true;
+    half.classList.remove('is-full');
+    const small = measure(half); /* the window may have changed since */
+    half.classList.add('is-full');
+    const run = carry(half, small, true);
+    half.classList.remove('is-open');
+    duo.classList.remove('has-open');
+    const end = await run;
+    half.classList.remove('is-full');
+    end?.();
+    root.classList.remove('locked');
+    root.style.paddingRight = '';
+    const button = half.querySelector('.open');
+    button.setAttribute('aria-expanded', 'false');
+    button.focus({ preventScroll: true });
+    moving = false;
   };
   halves.forEach(h => h.addEventListener('click', e => {
     if (e.target.closest('.open')) unfold(h);
-    else if (h.classList.contains('is-open') && !e.target.closest('.rooms-text')) unfold(null);
+    else if (!e.target.closest('.rooms-text')) fold();
   }));
-  both.addEventListener('click', () => unfold(null));
-  duo.addEventListener('keydown', e => { if (e.key === 'Escape' && duo.classList.contains('has-open')) unfold(null); });
+  both.addEventListener('click', fold);
+  addEventListener('keydown', e => {
+    if (!duo.classList.contains('has-open')) return;
+    if (e.key === 'Escape') fold();
+    if (e.key === 'Tab') { e.preventDefault(); both.focus(); } /* the only control on the full screen */
+  });
 
   /* On phones the journey picture starts below the text above it (--lead in css). */
   const lead = document.querySelector('.journey-lead'), journey = lead.closest('.journey');
