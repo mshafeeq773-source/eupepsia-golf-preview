@@ -233,10 +233,10 @@ html.anim .menu.is-open li { translate: 0 0; }
 /* Places to stay: one frame cut exactly down the middle, a picture in each half. Choosing a half opens it over the
    whole frame ("duo" in js/main.js). Both pictures always lie at full size: only the cut and the picture's place move. */
 .rooms { --h: min(100svh - 64px, 768 * var(--u)); padding-block: max(56px, calc(119 * var(--u))) max(72px, calc(130 * var(--u))); color: #fff; }
-.duo { --move: 0s; position: relative; height: var(--h); overflow: hidden; }
+.duo { --move: 0s; --gap: max(8px, calc(14 * var(--u))); position: relative; height: var(--h); overflow: hidden; }
 .half { position: absolute; inset: 0; clip-path: var(--cut); transition: clip-path var(--move); }
-.first { --cut: inset(0 50% 0 0); --shift: -42% 0; }
-.second { --cut: inset(0 0 0 50%); --shift: 6% 0; }
+.first { --cut: inset(0 calc(50% + var(--gap) / 2) 0 0); --shift: -42% 0; }
+.second { --cut: inset(0 0 0 calc(50% + var(--gap) / 2)); --shift: 6% 0; }
 .half.is-top { z-index: 1; }
 .half.is-open { --cut: inset(0); --shift: 0 0; }
 .half picture { position: absolute; inset: 0; background: #1b1f12; translate: var(--shift); transition: translate var(--move); }
@@ -431,8 +431,8 @@ html.anim .menu.is-open li { translate: 0 0; }
 }
 /* Phones: the halves lie above each other. An open picture sits at the top of the frame and fades into the dark behind the text. */
 @media (max-width: 599px) {
-  .first { --cut: inset(0 0 50% 0); --shift: 0 -15%; }
-  .second { --cut: inset(50% 0 0 0); --shift: 0 39%; }
+  .first { --cut: inset(0 0 calc(50% + var(--gap) / 2) 0); --shift: 0 -15%; }
+  .second { --cut: inset(calc(50% + var(--gap) / 2) 0 0 0); --shift: 0 39%; }
   .half img { height: 72%; }
   .half::after { background: linear-gradient(rgb(0 0 0 / .5), rgb(0 0 0 / 0) 26%, rgb(27 31 18 / 0) 44%, #1b1f12 71%); }
   .first::before { bottom: 50%; }
