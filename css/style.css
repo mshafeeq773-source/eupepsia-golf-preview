@@ -435,8 +435,8 @@ html.anim .menu.is-open li { translate: 0 0; }
   .has-cookies .hero .motion { margin-bottom: 76px; }
   .has-cookies .cue { margin-bottom: 72px; height: 34px; }
   @media (max-width: 599px) {
-    .has-cookies :is(.hero h1, .discover) { margin-bottom: 92px; }
-    .has-cookies .cue { margin-bottom: 102px; height: 34px; }
+    .has-cookies :is(.hero h1, .discover, .hero .cue) { margin-bottom: 92px; }
+    .has-cookies .hero .cue { margin-bottom: 102px; height: 34px; }
   }
   .has-cookies .closing { padding-bottom: 110px; }
 }
