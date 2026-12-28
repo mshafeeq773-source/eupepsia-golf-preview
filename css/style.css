@@ -44,7 +44,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(30 32 24 / .5), rgb(30 32 24 / .3) 22%, rgb(30 32 24 / 0) 44%, rgb(24 30 10 / 0) 55%, rgb(24 30 10 / .62)); }
 .logo { position: absolute; z-index: 1; left: 50%; top: calc(62 * var(--u)); width: max(190px, calc(260 * var(--u))); height: auto; transform: translateX(-50%); }
 .hero h1 { position: absolute; z-index: 1; inset: auto 24px calc(8.5% + 49 * var(--u)); font-size: max(24px, calc(32.6 * var(--u))); font-weight: 200; line-height: 1.2; }
-.hero h1 > .eyebrow { display: block; margin-bottom: 1.15em; padding-left: .19em; font-size: max(16px, calc(23.8 * var(--u))); font-weight: 600; letter-spacing: .19em; } /* the padding balances the letter spacing after the last letter */
+.hero h1 > .eyebrow { display: block; margin-bottom: 1.15em; padding-left: .19em; font-size: max(16px, calc(23.8 * var(--u))); font-weight: 300; letter-spacing: .19em; } /* the padding balances the letter spacing after the last letter */
 .motion { position: absolute; z-index: 2; right: 20px; bottom: 20px; opacity: .8; }
 .motion[hidden] { display: none; }
 .motion:hover { opacity: 1; }
