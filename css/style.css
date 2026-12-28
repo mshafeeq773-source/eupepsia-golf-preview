@@ -58,14 +58,14 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .discover:hover { text-decoration: underline; text-underline-offset: .4em; text-decoration-thickness: 1px; }
 
 /* The row at the top of the banner: menu on the left, phone number and booking on the right, level with each other */
-.burger, .contact, .close { --row: max(24px, calc(100 * var(--u) - 22px)); position: absolute; z-index: 2; top: var(--row); min-height: 44px; }
+.burger, .contact, .close { --row: calc(62 * var(--u) + max(190px, 260 * var(--u)) * .245 - 22px); /* on the middle line of the logo */ position: absolute; z-index: 2; top: var(--row); min-height: 44px; }
 .burger, .close { left: max(24px, calc(95 * var(--u))); display: flex; align-items: center; justify-content: flex-start; gap: max(12px, calc(16 * var(--u))); font-size: max(14px, calc(16 * var(--u))); font-weight: 200; letter-spacing: .17em; text-transform: uppercase; }
 .burger svg, .close svg { flex: none; overflow: visible; stroke-width: 1.8; stroke-linecap: butt; }
 .burger svg { width: max(28px, calc(32 * var(--u))); }
 .close svg { width: max(20px, calc(22 * var(--u))); margin-left: calc(5 * var(--u)); }
 .close svg path { vector-effect: non-scaling-stroke; }
 .contact, .menu { font-weight: 300; }
-.contact { right: max(24px, calc(95 * var(--u))); display: flex; align-items: center; gap: max(20px, calc(45 * var(--u))); font-size: max(14px, calc(18 * var(--u))); letter-spacing: .13em; white-space: nowrap; }
+.contact { right: max(24px, calc(95 * var(--u))); display: flex; align-items: center; gap: max(20px, calc(45 * var(--u))); font-size: max(14px, calc(16 * var(--u))); letter-spacing: .13em; white-space: nowrap; }
 .contact a, .menu a { color: inherit; text-decoration: none; }
 .book { display: flex; align-items: center; min-height: max(36px, calc(38 * var(--u))); padding: 0 calc(1em - .13em) 0 1em; border: 1px solid rgb(255 255 255 / .9); border-radius: 7px; text-transform: uppercase; transition: background .3s, color .3s; }
 .contact .book:hover { background: #fff; color: var(--ink); }
