@@ -26,6 +26,49 @@
     }).observe(hero);
   }
 
+  /* Menu. A dialog, so the keyboard stays inside it and Escape closes it. */
+  const menu = document.querySelector('.menu'), root = document.documentElement;
+  [...menu.querySelectorAll('li, .tel')].forEach((el, n) => el.style.setProperty('--n', n));
+  const closeMenu = () => {
+    if (!menu.classList.contains('is-open')) return;
+    menu.classList.remove('is-open');
+    root.classList.remove('locked');
+    root.style.paddingRight = '';
+    setTimeout(() => { if (!menu.classList.contains('is-open')) menu.close(); }, anim ? 600 : 0);
+  };
+  hero.querySelector('.burger').addEventListener('click', () => {
+    if (!menu.open) menu.showModal();
+    root.style.paddingRight = innerWidth - root.clientWidth + 'px'; /* keeps the page still where scrollbars take up room */
+    root.classList.add('locked');
+    menu.offsetWidth; /* so the glass slides in from its starting place */
+    menu.classList.add('is-open');
+  });
+  menu.querySelector('.close').addEventListener('click', closeMenu);
+  menu.addEventListener('cancel', e => { e.preventDefault(); closeMenu(); });
+  menu.addEventListener('close', () => { menu.classList.remove('is-open'); root.classList.remove('locked'); root.style.paddingRight = ''; });
+  menu.addEventListener('click', e => {
+    if (e.target === menu && e.clientX > menu.getBoundingClientRect().right) closeMenu();
+    if (e.target.closest('nav a')) closeMenu(); /* the link itself then takes the page to its section */
+  });
+
+  /* Cookie notice: shown until the visitor answers it, and remembered on this device. */
+  const cookies = document.querySelector('.cookies');
+  let seen = false;
+  try { seen = localStorage.getItem('cookies-understood') === 'yes'; } catch {}
+  if (!seen) {
+    cookies.classList.add('arriving');
+    cookies.hidden = false;
+    root.classList.add('has-cookies');
+    setTimeout(() => cookies.classList.remove('arriving'), anim ? 1800 : 0);
+    new IntersectionObserver(([e]) => cookies.classList.toggle('off-banner', !e.isIntersecting), { rootMargin: '-85% 0px 0px' }).observe(hero);
+    cookies.querySelector('button').addEventListener('click', () => {
+      try { localStorage.setItem('cookies-understood', 'yes'); } catch {}
+      cookies.classList.add('leaving');
+      root.classList.remove('has-cookies');
+      setTimeout(() => { cookies.hidden = true; }, 500);
+    });
+  }
+
   /* Hero heading: one element per word, so the words can arrive in turn. */
   const h1 = hero.querySelector('h1');
   if (anim) {

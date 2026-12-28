@@ -39,9 +39,9 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .hero video { background: url(../assets/img/hero-3-start-1600.jpg) center / cover; }
 @media (max-aspect-ratio: 1/1) { .hero video { background-image: url(../assets/img/hero-3-start-phone.jpg); } }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(30 32 24 / .5), rgb(30 32 24 / .3) 22%, rgb(30 32 24 / 0) 44%, rgb(24 30 10 / 0) 55%, rgb(24 30 10 / .62)); }
-.logo { position: absolute; z-index: 1; left: 50%; top: 10.6%; width: max(220px, calc(299 * var(--u))); height: auto; transform: translateX(-50%); }
-.hero h1 { position: absolute; z-index: 1; inset: auto 24px calc(8.5% + 60px); font-size: var(--t-head); line-height: 1.22; }
-.hero h1 > .eyebrow { display: block; margin-bottom: .8em; padding-left: .38em; font-weight: 500; } /* the padding balances the letter spacing after the last letter */
+.logo { position: absolute; z-index: 1; left: 50%; top: calc(62 * var(--u)); width: max(190px, calc(260 * var(--u))); height: auto; transform: translateX(-50%); }
+.hero h1 { position: absolute; z-index: 1; inset: auto 24px calc(8.5% + 49 * var(--u)); font-size: max(24px, calc(32.6 * var(--u))); font-weight: 300; line-height: 1.2; }
+.hero h1 > .eyebrow { display: block; margin-bottom: 1.15em; padding-left: .19em; font-size: max(16px, calc(23.8 * var(--u))); font-weight: 600; letter-spacing: .19em; } /* the padding balances the letter spacing after the last letter */
 .motion { position: absolute; z-index: 2; right: 20px; bottom: 20px; opacity: .8; }
 .motion[hidden] { display: none; }
 .motion:hover { opacity: 1; }
@@ -49,10 +49,48 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .i-play, .is-paused .i-pause { display: none; }
 .is-paused .i-play { display: block; }
 
-.discover { position: absolute; z-index: 1; left: 50%; bottom: 8.5%; translate: -50% 0; display: flex; align-items: center; min-height: 48px; padding-left: .2em; color: inherit; font-size: var(--t-text); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.discover { position: absolute; z-index: 1; left: 50%; bottom: 8.5%; translate: -50% 50%; display: flex; align-items: center; min-height: 48px; padding-left: .16em; color: inherit; font-size: max(15px, calc(18.5 * var(--u))); font-weight: 200; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
 .discover:hover { text-decoration: underline; text-underline-offset: .4em; text-decoration-thickness: 1px; }
-.cue { position: absolute; z-index: 1; left: 50%; bottom: 0; width: 1px; height: 8.5%; overflow: hidden; background: rgb(255 255 255 / .35); }
-.cue::after { content: ""; position: absolute; inset: 0; background: #fff; translate: 0 -100%; }
+
+/* The row at the top of the banner: menu on the left, phone number and booking on the right, level with each other */
+.burger, .contact, .close { --row: max(24px, calc(100 * var(--u) - 22px)); position: absolute; z-index: 2; top: var(--row); min-height: 44px; }
+.burger, .close { left: max(24px, calc(95 * var(--u))); display: flex; align-items: center; justify-content: flex-start; gap: max(12px, calc(16 * var(--u))); font-size: max(14px, calc(16 * var(--u))); font-weight: 200; letter-spacing: .17em; text-transform: uppercase; }
+.burger svg, .close svg { flex: none; overflow: visible; stroke-width: 1.8; stroke-linecap: butt; }
+.burger svg { width: max(28px, calc(32 * var(--u))); }
+.close svg { width: max(20px, calc(22 * var(--u))); margin-left: calc(5 * var(--u)); }
+.close svg path { vector-effect: non-scaling-stroke; }
+.contact { right: max(24px, calc(95 * var(--u))); display: flex; align-items: center; gap: max(20px, calc(45 * var(--u))); font-size: max(14px, calc(18 * var(--u))); letter-spacing: .13em; white-space: nowrap; }
+.contact a, .menu a { color: inherit; text-decoration: none; }
+.book { display: flex; align-items: center; min-height: max(36px, calc(38 * var(--u))); padding: 0 calc(1em - .13em) 0 1em; border: 1px solid rgb(255 255 255 / .9); border-radius: 7px; text-transform: uppercase; transition: background .3s, color .3s; }
+.contact .book:hover { background: #fff; color: var(--ink); }
+.tel:hover, .menu li a:hover { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
+
+/* The menu: a pane of slightly dark frosted glass over the left third. The banner's video keeps playing, blurred, behind it. */
+.menu { position: fixed; inset: 0 auto 0 0; width: max(360px, calc(626 * var(--u))); max-width: 100%; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: auto; overscroll-behavior: contain; color: #fff;
+  background: linear-gradient(110deg, rgb(255 255 255 / .1), rgb(255 255 255 / 0) 40%), rgb(26 28 22 / .46); -webkit-backdrop-filter: blur(22px) saturate(1.25); backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow: inset -1px 0 rgb(255 255 255 / .22), 0 0 60px rgb(8 12 6 / .25); }
+.menu::backdrop { background: none; }
+.menu:focus { outline: none; }
+.menu nav { padding: max(104px, min(24.4svh - 1.3em, calc(252 * var(--u)))) 24px 24px max(24px, calc(95 * var(--u))); font-size: max(20px, calc(24 * var(--u))); }
+.menu li a { display: inline-flex; align-items: center; min-height: clamp(44px, 6svh, calc(64.8 * var(--u))); }
+.menu > .tel { display: none; }
+html.locked { overflow: hidden; }
+html.anim .menu { translate: -100% 0; transition: translate .6s var(--soft); }
+html.anim .menu.is-open { translate: 0 0; }
+html.anim .menu :is(li, .close, .tel) { opacity: 0; }
+html.anim .menu.is-open :is(li, .close, .tel) { opacity: 1; transition: opacity .5s calc(.15s + var(--n, 0) * 45ms), translate .7s calc(.15s + var(--n, 0) * 45ms) var(--soft); }
+html.anim .menu li { translate: -18px 0; }
+html.anim .menu.is-open li { translate: 0 0; }
+
+/* The cookie notice: the same clear glass as the journey box. It stays until it is answered, and turns darker over the page's
+   white parts so its text stays readable. */
+.cookies { position: fixed; z-index: 5; right: max(24px, calc(95 * var(--u))); bottom: max(68px, calc(76 * var(--u))); width: max(216px, calc(235 * var(--u))); padding: max(16px, calc(17 * var(--u))) max(18px, calc(20 * var(--u))) max(18px, calc(21 * var(--u))); border: 1.5px solid transparent; border-radius: 18px; color: #fff; font-size: max(15px, calc(17 * var(--u))); font-weight: 300; line-height: 1.25; text-shadow: 0 0 10px rgb(0 0 0 / .35); transition: opacity .4s, translate .5s, background-color .5s; }
+.cookies[hidden] { display: none; }
+.cookies button { position: relative; display: inline-block; min-height: 30px; margin-top: 12px; padding: 0 11px; border-radius: 5px; background: #fff; color: #343d0f; font-size: max(14px, calc(15.2 * var(--u))); font-weight: 400; line-height: 30px; }
+.cookies button::before { content: ""; position: absolute; inset: -8px; } /* a comfortable target for a finger */
+.cookies button:hover { background: #eef0e6; }
+.cookies.off-banner { background-color: rgb(34 42 28 / .74); }
+.cookies.leaving, .anim .cookies.arriving { opacity: 0; translate: 0 16px; }
 
 /* Picture frames: the picture is cropped by its frame, so it can drift inside it. */
 .pic { position: relative; overflow: hidden; overflow: clip; }
@@ -137,10 +175,10 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .journey .slides { position: relative; margin: calc(28 * var(--u)) 0 0 36.1%; border: 1.5px solid transparent; border-radius: 20px; }
 /* The box is a pane of clear glass, lightly frosted: the hills stay recognizable through it. A sheen crosses it from corner to
    corner, and its rim catches the light at the top left and bottom right. The faint dark tint keeps the white text readable. */
-.journey .slides { background: linear-gradient(125deg, rgb(255 255 255 / .2), rgb(255 255 255 / .05) 34%, rgb(255 255 255 / .02) 66%, rgb(255 255 255 / .12)) border-box, rgb(18 38 48 / .2) border-box;
+.journey .slides, .cookies { background: linear-gradient(125deg, rgb(255 255 255 / .2), rgb(255 255 255 / .05) 34%, rgb(255 255 255 / .02) 66%, rgb(255 255 255 / .12)) border-box, rgb(18 38 48 / .2) border-box;
   -webkit-backdrop-filter: blur(5px) saturate(1.3); backdrop-filter: blur(5px) saturate(1.3);
   box-shadow: 0 18px 50px rgb(8 22 28 / .24), inset 0 0 28px rgb(255 255 255 / .1), inset 0 1px 1px rgb(255 255 255 / .22); }
-.journey .slides::after { content: ""; position: absolute; z-index: 1; inset: -1.5px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+:is(.journey .slides, .cookies)::after { content: ""; position: absolute; z-index: 1; inset: -1.5px; border-radius: inherit; padding: 1.5px; pointer-events: none;
   background: linear-gradient(125deg, #fff, rgb(255 255 255 / .5) 26%, rgb(255 255 255 / .22) 52%, rgb(255 255 255 / .42) 78%, rgb(255 255 255 / .95));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 /* A soft shade in the landscape, so the white text reads over the pale sky. */
@@ -262,10 +300,17 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   :root { --m: calc(min(100vw, 520px) / 390); }
   .wrap { width: min(100% - 40px, 680px); }
   .eyebrow { letter-spacing: .3em; }
-  .logo { top: 9%; }
   .hero h1 { bottom: calc(min(8.5%, 68px) + 54px); }
-  .discover { bottom: min(8.5%, 68px); }
-  .cue { height: min(8.5%, 68px); }
+  .hero h1 { font-size: 24px; }
+  .discover { bottom: min(5.5%, 44px); translate: -50% 0; font-weight: 300; }
+  .logo { top: 26px; }
+  .burger { top: 26px; left: 20px; }
+  .burger span, .contact { display: none; }
+  .close { top: 26px; left: 20px; font-weight: 300; }
+  .menu { width: min(100%, 420px); }
+  .menu nav { padding: 100px 20px 20px; }
+  .menu li a { min-height: clamp(44px, 7svh, 58px); }
+  .menu > .tel { display: inline-flex; align-items: center; min-height: 44px; margin: 0 20px 24px; letter-spacing: .1em; }
   .hero h1 > span { display: inline; }
 
   .intro, .purpose { grid-template-columns: 1fr; gap: 32px; }
@@ -379,13 +424,30 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 @media (max-width: 460px) {
   .card ul { columns: 1; }
 }
+/* Where the notice would reach the banner's text it becomes a low bar along the foot of the window instead */
+@media (max-width: 1150px) {
+  .cookies { inset: auto 12px 12px; width: fit-content; max-width: calc(100% - 24px); margin: 0 auto; display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 18px; font-size: 14px; line-height: 1.35; }
+  .cookies button { flex: none; margin: 0; }
+  /* The banner's text and pause button make room for the notice until it is answered */
+  :is(.hero h1, .discover, .hero .motion) { transition: margin .5s; }
+  .has-cookies :is(.hero h1, .discover, .hero .motion) { margin-bottom: 62px; }
+  .has-cookies .closing { padding-bottom: 110px; }
+}
+
+/* Where the menu lands: a little air above each heading */
+#life { scroll-margin-top: calc(150 * var(--u)); }
+#beyond { scroll-margin-top: calc(-40 * var(--u)); }
+#approach { scroll-margin-top: calc(-60 * var(--u)); }
+:is(#stay, #nourishment, #boutique) { scroll-margin-top: max(48px, calc(90 * var(--u))); }
+
 /* Phones held sideways */
 @media (max-height: 480px) and (orientation: landscape) {
   .hero { min-height: 300px; }
-  .logo { top: 7%; width: 170px; }
+  .logo { top: 14px; width: 150px; }
+  .burger, .close, .contact { top: 14px; }
+  .menu nav { padding-top: 64px; columns: 2; }
   .hero h1 { bottom: 56px; font-size: 22px; inset-inline: 64px; }
   .discover { bottom: 8px; }
-  .cue { display: none; }
 }
 
 /* Motion. The "anim" class is set in index.html and left off for visitors who ask for less motion.
@@ -415,8 +477,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .anim .hero h1.ready { opacity: calc(1 - var(--s, 0) * 1.5); translate: 0 calc(var(--s, 0) * -50px); }
   .hero h1 i { display: inline-block; font-style: normal; }
   .anim .hero h1 i { animation: word 1.1s calc(.7s + var(--n) * 85ms) var(--soft) both; }
-  .anim :is(.cue, .discover) { animation: fade 1.2s 2.4s both; }
-  .anim .cue::after { animation: drop 2.8s 2.6s ease-in-out infinite; }
+  .anim .discover { animation: fade 1.2s 2.4s both; }
 
   /* Waiting to scroll into view */
   .anim [data-in]:not(.in):is(.intro-text, .stay-text, .purpose > div, .tale-head, .tale-text) > *,
@@ -593,10 +654,9 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 }
 /* Very small upright phones: keep the golfer clear of the logo and the headline. */
 @media (max-width: 899px) and (max-height: 620px) and (max-aspect-ratio: 4/5) {
-  .logo { top: 6%; width: 176px; }
+  .logo { top: 22px; width: 170px; }
   .hero h1 { bottom: 92px; font-size: 24px; }
   .discover { bottom: 44px; }
-  .cue { height: 44px; }
 }
 @media (hover: hover) {
   .anim .pillars li:hover img { transform: scale(1.06); }
