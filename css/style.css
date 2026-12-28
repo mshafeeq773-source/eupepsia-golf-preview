@@ -5,7 +5,7 @@
   /* The only text sizes: headings, card titles, small labels, and everything you read. */
   --t-head: max(28px, calc(38 * var(--u)));
   --t-card: max(20px, calc(28 * var(--u)));
-  --t-label: max(19px, calc(25.5 * var(--u)));
+  --t-label: max(17px, calc(22 * var(--u)));
   --t-text: max(16px, calc(18 * var(--u)));
   --thin: 200; /* the weight of all text in the sections */
   --ink: #1f1d1b;
