@@ -293,8 +293,11 @@ html.anim .menu.is-open li { translate: 0 0; }
 .closing h2 { margin: 0 0 .55em; }
 .closing .pillars { align-self: stretch; min-height: calc(520 * var(--u)); }
 .closing p { text-wrap: pretty; }
-.closing .call { color: var(--ink); margin-top: 1.4em; font-size: var(--t-card); font-weight: 400; line-height: 1.3; }
-.call span { display: block; }
+.closing .call { margin-top: 1.5em; color: var(--ink); font-size: max(14px, calc(18 * var(--u))); letter-spacing: .06em; text-transform: uppercase; }
+.call span { white-space: nowrap; }
+@media (max-width: 999px) {
+  .closing .call { font-size: min(13px, 3.5vw); letter-spacing: .02em; } /* still one line on a phone */
+}
 .plan { display: inline-flex; align-items: center; min-height: 52px; margin-top: calc(34 * var(--u)); padding: 0 2em; border: 1.5px solid currentColor; border-radius: 14px; color: var(--ink); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; transition: background .3s, color .3s; }
 .plan:hover { background: var(--ink); color: #fff; }
 
