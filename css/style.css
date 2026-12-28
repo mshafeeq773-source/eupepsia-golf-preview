@@ -327,9 +327,10 @@ html.anim .menu.is-open li { translate: 0 0; }
 @media (min-width: 900px) { .nourish h2 { margin-bottom: .8em; } .nourish p + p { margin-top: 1.45em; } }
 .nourish .eyebrow span { white-space: nowrap; }
 
-/* Beyond golf: the introduction in two columns over three tall pictures */
+/* Beyond golf: the introduction over the full width, above three tall pictures */
 .beyond { padding-top: calc(130 * var(--u)); }
-.beyond-head { display: grid; grid-template-columns: 1fr 1fr; gap: calc(74 * var(--u)); align-items: end; padding-bottom: calc(60 * var(--u)); }
+.beyond-head { width: auto; max-width: none; margin-inline: 0; padding-bottom: calc(60 * var(--u)); }
+@media (min-width: 600px) { .beyond-head h2 { white-space: nowrap; } .beyond-head h2 span { display: inline; } } /* one line; on phones it needs two */
 /* Three upright pictures with only their names. Pointing at one, tapping it or reaching it with the Tab key lays slightly dark
    frosted glass over it, and the name moves up to make room for the text (js/main.js sets .lit). */
 .worlds { color: #fff; }
@@ -487,7 +488,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .reel { aspect-ratio: 6 / 5; }
   .count { top: 8px; right: max(10px, 50vw - 350px); }
   .beyond { padding-top: 64px; }
-  .beyond-head { grid-template-columns: 1fr; gap: 1.2em; padding-bottom: 32px; }
+  .beyond-head { padding-bottom: 32px; }
   .worlds { grid-template-columns: 1fr; grid-auto-rows: auto; }
   .worlds li { aspect-ratio: 4 / 5; max-height: none; }
   .worlds li > div { padding: 24px max(20px, 50vw - 340px); }
