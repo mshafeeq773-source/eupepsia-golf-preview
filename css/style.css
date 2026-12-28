@@ -139,7 +139,7 @@ html.anim .menu.is-open li { translate: 0 0; }
 .tale { padding-top: calc(120 * var(--u)); }
 .tale-top { position: relative; }
 .tale .pic { aspect-ratio: 1520 / 650; }
-.tale .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .46), rgb(0 0 0 / .42) 18%, rgb(0 0 0 / .32) 36%, rgb(0 0 0 / .14) 55%, rgb(0 0 0 / .05) 70%, rgb(0 0 0 / 0) 84%); }
+.tale .pic::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 62% 105% at 8% 92%, rgb(8 14 8 / .62), rgb(8 14 8 / .5) 35%, rgb(8 14 8 / .22) 68%, rgb(8 14 8 / 0)), linear-gradient(90deg, rgb(0 0 0 / .46), rgb(0 0 0 / .42) 18%, rgb(0 0 0 / .32) 36%, rgb(0 0 0 / .14) 55%, rgb(0 0 0 / .05) 70%, rgb(0 0 0 / 0) 84%); }
 .tale-head { position: absolute; z-index: 1; left: calc(74 * var(--u)); bottom: calc(66 * var(--u)); width: 25em; color: #fff; text-shadow: 0 0 14px rgb(0 0 0 / .45); }
 .tale-head h2 { margin: .35em 0 .55em; color: inherit; }
 .tale-head .eyebrow { white-space: nowrap; }
@@ -257,7 +257,8 @@ html.anim .menu.is-open li { translate: 0 0; }
 .half { position: relative; overflow: hidden; background: #1b1f12; }
 .second { grid-area: 1 / 2; }
 .half.is-full { position: fixed; z-index: 1; inset: 0; }
-.half > picture img, .views img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 95% 50%; }
+.half > picture img, .views img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 48% 50%; }
+.second > picture img { object-position: 60% 50%; }
 .second > picture img { object-position: 86% 50%; }
 .half.is-full > picture img { object-position: 50% 50%; transform-origin: 0 0; }
 /* Two shades: one for the small picture with its name, one for the full screen with its text */
@@ -513,7 +514,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .explore + div:not(.legal) { grid-column: 1 / -1; }
 }
 @media (min-width: 600px) and (max-width: 899px) {
-  .half.is-full > picture img { object-position: 80% 50%; }
+  .half.is-full > picture img { object-position: 55% 50%; }
   .rooms-text { max-width: 24em; }
   .half::after { background: linear-gradient(0deg, rgb(0 0 0 / .72) 12%, rgb(0 0 0 / 0) 52%), linear-gradient(rgb(0 0 0 / .45), rgb(0 0 0 / 0) 26%), linear-gradient(90deg, rgb(0 0 0 / .4), rgb(0 0 0 / 0) 64%); }
 }
