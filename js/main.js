@@ -351,19 +351,19 @@
   };
 
   /* The places to stay: two pictures side by side. The chosen one grows from its place until it fills the screen; the close
-     button, Escape or a click on the picture takes it back. */
+     button or Escape takes it back. */
   const duo = document.querySelector('.duo'), halves = [...duo.querySelectorAll('.half')], both = duo.querySelector('.both');
   let moving = false;
   /* The box of a half, and the place of its whole picture, cut-off parts included. */
   const measure = half => {
-    const img = half.querySelector('img'), b = img.getBoundingClientRect();
+    const img = half.querySelector('picture img'), b = img.getBoundingClientRect();
     const at = getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v) / 100);
     const k = Math.max(b.width / img.naturalWidth, b.height / img.naturalHeight);
     const w = img.naturalWidth * k, h = img.naturalHeight * k;
     return { box: half.getBoundingClientRect(), x: b.left + (b.width - w) * at[0], y: b.top + (b.height - h) * at[1], w, h };
   };
   const carry = async (half, small, back) => {
-    const img = half.querySelector('img'), full = measure(half), { box } = small;
+    const img = half.querySelector('picture img'), full = measure(half), { box } = small;
     const from = [box.top, full.box.right - box.right, full.box.bottom - box.bottom, box.left].map(v => `${v}px`).join(' ');
     half.style.setProperty('--from', from);
     if (!anim || !img.naturalWidth) return;
@@ -406,6 +406,7 @@
     duo.classList.remove('has-open');
     const end = await run;
     half.classList.remove('is-full');
+    half.pick(0, true);
     end?.();
     root.classList.remove('locked');
     root.style.paddingRight = '';
@@ -414,15 +415,58 @@
     button.focus({ preventScroll: true });
     moving = false;
   };
-  halves.forEach(h => h.addEventListener('click', e => {
-    if (e.target.closest('.open')) unfold(h);
-    else if (!e.target.closest('.rooms-text')) fold();
-  }));
+  /* On the full screen: the row of small pictures chooses the large one. The first is the half's own picture; the others are
+     laid over it in .views when they are asked for. */
+  halves.forEach(half => {
+    const picks = [...half.querySelectorAll('.strip button')], strip = half.querySelector('.strip'), views = half.querySelector('.views');
+    const load = pick => { if (pick?.dataset.src) new Image().src = pick.dataset.src; };
+    let on = 0, asked = 0;
+    half.pick = async (n, now) => {
+      n = (n + picks.length) % picks.length;
+      if (now) { asked++; views.replaceChildren(); }
+      if (n === on) return;
+      on = n;
+      const turn = ++asked;
+      picks.forEach((b, k) => k === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+      half.querySelector('.steps b').textContent = n + 1;
+      const b = picks[n];
+      strip.scrollTo({ left: b.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2, behavior: anim && !now ? 'smooth' : 'auto' });
+      if (now) return;
+      const first = half.querySelector('picture img'), img = new Image();
+      img.alt = '';
+      img.src = b.dataset.src || first.currentSrc;
+      if (b.dataset.src) img.style.setProperty('--at', b.dataset.at || '50%');
+      else img.style.objectPosition = getComputedStyle(first).objectPosition;
+      await img.decode().catch(() => {});
+      if (turn !== asked) return; /* another one was chosen meanwhile */
+      views.append(img);
+      load(picks[(n + 1) % picks.length]);
+      setTimeout(() => { while (views.firstChild !== img && img.isConnected) views.firstChild.remove(); }, anim ? 1150 : 0);
+    };
+    half.step = by => half.pick(on + by);
+    half.querySelector('.open').addEventListener('click', () => { unfold(half); load(picks[1]); });
+    picks.forEach((b, n) => b.addEventListener('click', () => half.pick(n)));
+    half.querySelectorAll('[data-by]').forEach(b => b.addEventListener('click', () => half.step(+b.dataset.by)));
+    let x = null, y = 0;
+    half.addEventListener('touchstart', e => { x = e.target.closest('.strip') ? null : e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+    half.addEventListener('touchend', e => {
+      if (x === null || !half.classList.contains('is-open')) return;
+      const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) half.step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  });
   both.addEventListener('click', fold);
   addEventListener('keydown', e => {
     if (!duo.classList.contains('has-open')) return;
     if (e.key === 'Escape') fold();
-    if (e.key === 'Tab') { e.preventDefault(); both.focus(); } /* the only control on the full screen */
+    const half = halves.find(h => h.classList.contains('is-open'));
+    if (e.key === 'ArrowLeft') half.step(-1);
+    if (e.key === 'ArrowRight') half.step(1);
+    if (e.key === 'Tab') { /* stays inside the full screen */
+      e.preventDefault();
+      const stops = [both, ...half.querySelectorAll('.foot button')], at = stops.indexOf(document.activeElement);
+      stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();
+    }
   });
 
   /* On phones the journey picture starts below the text above it (--lead in css). */
