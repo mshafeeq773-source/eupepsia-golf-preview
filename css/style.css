@@ -275,25 +275,21 @@ html.anim .menu.is-open li { translate: 0 0; }
   .worlds p:last-child { margin-bottom: calc(48 * var(--u)); }
 }
 @media (min-width: 900px) and (max-width: 1199px) {
-  .closing > .pic::after { background: linear-gradient(90deg, rgb(20 16 12 / .74), rgb(20 16 12 / .66) 36%, rgb(20 16 12 / .3) 56%, rgb(20 16 12 / 0) 76%); }
 }
 
 /* Boutique */
 .boutique { margin-block: calc(130 * var(--u)); } /* margin, not padding: the text travels while the section itself is in view, so its box must be no taller than the picture */
 
 /* Closing banner: the clubhouse at sunset over the full width, like the opening one */
-.closing { position: relative; display: grid; align-items: center; min-height: min(100svh, calc(1000 * var(--u))); overflow: hidden; color: #fff; background: #2b241d; }
-.closing > .pic { position: absolute; inset: 0; }
-.closing > .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(20 16 12 / .74), rgb(20 16 12 / .62) 28%, rgb(20 16 12 / .24) 48%, rgb(20 16 12 / 0) 64%); }
-.closing .wrap { position: relative; z-index: 1; padding-block: calc(110 * var(--u)); }
-.closing .stay-text { width: min(100%, 27em); margin: 0; text-shadow: 0 0 14px rgb(0 0 0 / .45); }
-.closing h2 { color: inherit; margin-bottom: .55em; }
+.closing { display: grid; grid-template-columns: 580fr 858fr; gap: calc(82 * var(--u)); align-items: center; padding-bottom: calc(130 * var(--u)); }
+.closing .stay-text { width: auto; margin: 0; }
+.closing h2 { margin: 0 0 .55em; }
+.closing .pillars { align-self: stretch; min-height: calc(520 * var(--u)); }
 .closing p { text-wrap: pretty; }
-.closing .call { margin-top: 1.4em; font-size: var(--t-card); font-weight: 400; line-height: 1.3; }
+.closing .call { color: var(--ink); margin-top: 1.4em; font-size: var(--t-card); font-weight: 400; line-height: 1.3; }
 .call span { display: block; }
-.closing .motto { margin-top: 1.4em; font-size: var(--t-label); letter-spacing: .2em; text-transform: uppercase; }
-.plan { display: inline-flex; align-items: center; min-height: 52px; margin-top: calc(34 * var(--u)); padding: 0 2em; border: 1.5px solid rgb(255 255 255 / .9); border-radius: 14px; color: inherit; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; transition: background .3s, color .3s; }
-.plan:hover { background: #fff; color: var(--ink); text-shadow: none; }
+.plan { display: inline-flex; align-items: center; min-height: 52px; margin-top: calc(34 * var(--u)); padding: 0 2em; border: 1.5px solid currentColor; border-radius: 14px; color: var(--ink); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; transition: background .3s, color .3s; }
+.plan:hover { background: var(--ink); color: #fff; }
 
 /* Tablets and phones */
 @media (max-width: 899px) {
@@ -396,12 +392,8 @@ html.anim .menu.is-open li { translate: 0 0; }
   .worlds li > div { padding: 200px max(20px, 50vw - 340px) 36px; }
   .boutique { margin-block: 64px; }
   .boutique .pic { margin-top: 0; }
-  .closing { min-height: min(100svh, 900px); align-items: end; }
-  .closing > .pic::after { background: linear-gradient(rgb(20 16 12 / .1) 20%, rgb(20 16 12 / .72) 56%, rgb(20 16 12 / .88)); }
-  .closing .wrap { padding-block: 45svh 48px; }
-  .closing .motto { letter-spacing: .12em; }
-  .closing .motto span { display: inline; }
-  .closing .motto span:not(:last-child)::after { content: " •"; }
+  .closing { grid-template-columns: 1fr; gap: 40px; padding-bottom: 0; }
+  .closing .pillars { min-height: 0; }
   .plan { margin-top: 28px; }
 }
 @media (min-width: 600px) and (max-width: 899px) {
@@ -439,7 +431,7 @@ html.anim .menu.is-open li { translate: 0 0; }
 #life { scroll-margin-top: calc(150 * var(--u)); }
 #beyond { scroll-margin-top: calc(-40 * var(--u)); }
 #approach { scroll-margin-top: calc(-60 * var(--u)); }
-:is(#stay, #nourishment, #boutique) { scroll-margin-top: max(48px, calc(90 * var(--u))); }
+:is(#stay, #nourishment, #boutique, #plan) { scroll-margin-top: max(48px, calc(90 * var(--u))); }
 
 /* Phones held sideways */
 @media (max-height: 480px) and (orientation: landscape) {
@@ -493,8 +485,6 @@ html.anim .menu.is-open li { translate: 0 0; }
   .anim .pillars.in img { animation: settle 2.4s calc(var(--n, 0) * 190ms) var(--soft) backwards; }
   .anim .pillars.in span { animation: rise 1.1s calc(.7s + var(--n, 0) * 190ms) var(--soft) both; }
   .anim .worlds.in li > div > * { animation: rise 1.1s calc(.6s + var(--n, 0) * 190ms) var(--soft) both; }
-  .anim .closing .pic::after { opacity: 0; transition: opacity 1.2s .3s; }
-  .anim .closing .pic.in::after { opacity: 1; }
   .anim .pic.in img { animation: curtain 1.5s var(--soft) both; }
   .anim .pic[data-drift] img { height: 116%; top: -8%; translate: 0 calc(var(--d, 0) * var(--amp, 6.5%) * -1); }
   .anim .tale .pic { --amp: 2.5%; }
