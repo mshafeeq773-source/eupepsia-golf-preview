@@ -529,6 +529,43 @@
     }, { passive: true });
   });
 
+  /* Nourishment: one picture at a time, the next one coming by itself while the section is on screen.
+     The count pauses and plays; with reduced motion nothing moves by itself and the count shows the next picture. */
+  {
+    const STAY = 5200;
+    const reel = document.querySelector('.reel'), shots = [...reel.querySelectorAll('.shot')], count = reel.querySelector('.count');
+    let at = 0, timer, shown = false, paused = !anim;
+    shots.forEach((s, n) => { s.ariaHidden = String(n !== 0); });
+    const ready = n => { const img = shots[n % shots.length].querySelector('img'); img.loading = 'eager'; return img.decode().catch(() => {}); };
+    const next = async () => {
+      const to = (at + 1) % shots.length;
+      await ready(to);
+      shots.forEach((s, n) => {
+        s.classList.toggle('on', n === to);
+        s.classList.toggle('next', n === to);
+        s.classList.toggle('was', n === at);
+        s.ariaHidden = String(n !== to);
+      });
+      at = to;
+      count.querySelector('b').textContent = at + 1;
+      ready(at + 1);
+    };
+    const run = () => {
+      clearTimeout(timer);
+      if (shown && !paused && !document.hidden) timer = setTimeout(async () => { await next(); run(); }, STAY);
+    };
+    if (!anim) count.setAttribute('aria-label', 'Next picture');
+    count.addEventListener('click', () => {
+      if (!anim) return next();
+      paused = !paused;
+      count.classList.toggle('paused', paused);
+      count.setAttribute('aria-label', paused ? 'Play the pictures' : 'Pause the pictures');
+      run();
+    });
+    document.addEventListener('visibilitychange', run);
+    new IntersectionObserver(([e]) => { shown = e.isIntersecting; if (shown) ready(at + 1); run(); }, { threshold: .3 }).observe(reel);
+  }
+
   if (!anim) return;
 
   /* Number the parts that arrive one after another. */
@@ -591,7 +628,7 @@
     if (own) hero.style.setProperty('--s', Math.min(1, Math.max(0, scrollY / hero.offsetHeight)).toFixed(4));
     if (own) rides.forEach(o => {
       const b = o.el.getBoundingClientRect(), free = vh - b.height, u = Math.min(innerWidth, 2400) / 1920;
-      const [early, late] = o.el.matches('.stay') ? [0, 0] : o.el.matches('.nourish') ? [200, 40] : [40, 40];
+      const [early, late] = o.el.matches('.stay') ? [0, 0] : [40, 40];
       const from = Math.max(free, 0) + early * u, till = Math.min(free, 0) - late * u;
       const to = Math.min(1, Math.max(0, (from - b.top) / (from - till || 1)));
       if (o.p === null || Math.abs(to - o.p) < .0008) o.p = to;

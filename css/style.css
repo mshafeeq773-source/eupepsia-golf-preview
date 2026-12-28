@@ -13,6 +13,7 @@
   --sky: #5794c8;
   --grass: #41501f;
   --mist: #f6f6f5;
+  --glide: cubic-bezier(.7, 0, .2, 1);
   color-scheme: light;
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -278,16 +279,30 @@ html.anim .menu.is-open li { translate: 0 0; }
 .half.is-open .open { opacity: 0; visibility: hidden; }
 .by-pointer .duo button:focus-visible { outline: 0; }
 
-/* Nourishment: the whole story in one column, beside three joined pictures: the table, the farm and the chocolate */
-.nourish { display: grid; grid-template-columns: 580fr 858fr; column-gap: calc(82 * var(--u)); align-items: start; }
-.nourish .stay-text { order: -1; }
-.table { display: grid; grid-template: 450fr 286fr / 1fr 1fr; align-self: stretch; min-height: calc(736 * var(--u)); }
-.table .pic:first-child { grid-column: 1 / -1; }
-.table .bars img { object-position: 60% 50%; } /* the bars whole, and the wrapper beside them */
+/* Nourishment: the story in a light grey box, joined to one picture that gives way to the next by itself (js/main.js).
+   The new picture slides in from the right over the old one. The count at the top right also pauses and plays. */
+.nourish { display: grid; grid-template-columns: 813fr 707fr; }
+.nourish .stay-text { order: -1; min-height: calc(642 * var(--u)); padding: calc(56 * var(--u)) calc(60 * var(--u)); background: #f2f2f2; }
+.reel { position: relative; overflow: hidden; background: #f2f2f2; }
+.nourish .stay-text > p:not(.eyebrow) { max-width: 32em; }
+.shot { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+.shot.on { z-index: 1; visibility: visible; }
+.shot.was { visibility: visible; }
+.bars img { object-position: 22% 50%; } /* the three bars whole */
+.reel::after { content: ""; position: absolute; z-index: 2; inset: 0 0 auto; height: 34%; background: linear-gradient(rgb(0 0 0 / .46), rgb(0 0 0 / .16) 55%, rgb(0 0 0 / 0)); pointer-events: none; }
+.count { position: absolute; z-index: 3; top: calc(56 * var(--u) - 12px); right: calc(50 * var(--u) - 10px); display: flex; align-items: center; gap: 6px; padding-inline: 10px; color: #fff; text-shadow: 0 0 10px rgb(0 0 0 / .5); }
+.count b { font-weight: inherit; }
+.count svg { width: 18px; stroke-width: 1.4; opacity: 0; }
+.count:is(:hover, :focus-visible, .paused) svg { opacity: 1; }
+.count:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.by-pointer .count:focus-visible { outline: 0; }
+.count.paused .pause, .count:not(.paused) .play { display: none; }
 :is(.nourish, .beyond) h2 { margin: .35em 0 .55em; }
 :is(.nourish, .beyond) .stay-text { margin-bottom: 0; }
 :is(.nourish, .beyond) p { text-wrap: pretty; }
 :is(.nourish, .beyond, .closing) p + p { margin-top: 1.2em; }
+@media (min-width: 900px) { .nourish h2 { margin-bottom: .8em; } .nourish p + p { margin-top: 1.45em; } }
 .nourish .eyebrow span { white-space: nowrap; }
 
 /* Beyond golf: the introduction in two columns over three tall pictures */
@@ -436,11 +451,10 @@ html.anim .menu.is-open li { translate: 0 0; }
   .motto span:not(:last-child)::after { content: none; }
   .nourish { grid-template-columns: 1fr; }
   .nourish p, .beyond p, .closing p { line-height: 1.5; }
-  .nourish .stay-text { order: 0; margin-top: 32px; }
-  .table { min-height: 0; grid-template-rows: auto auto; margin-inline: calc(50% - 50vw); }
-  .table .pic { aspect-ratio: 1; }
-  .table .pic:first-child { aspect-ratio: 6 / 5; }
-  .table .bars img { object-position: 12% 50%; }
+  .nourish { width: 100%; }
+  .nourish .stay-text { order: 0; min-height: 0; padding: 36px max(20px, 50vw - 340px) 44px; }
+  .reel { aspect-ratio: 6 / 5; }
+  .count { top: 8px; right: max(10px, 50vw - 350px); }
   .beyond { padding-top: 64px; }
   .beyond-head { grid-template-columns: 1fr; gap: 1.2em; padding-bottom: 32px; }
   .worlds { grid-template-columns: 1fr; grid-auto-rows: auto; }
@@ -579,11 +593,17 @@ html.anim .menu.is-open li { translate: 0 0; }
   .anim .footer .wrap:not(.in) > * { opacity: 0; }
   .anim .footer .wrap.in > * { animation: rise 1.1s calc(var(--n, 0) * 90ms) var(--soft) backwards; }
   .anim .pic.in img { animation: curtain 1.5s var(--soft) both; }
+  .anim .shot { transition: clip-path 1.5s var(--soft); clip-path: inset(0); }
+  .anim .reel:not(.in) .shot { clip-path: inset(0 0 100%); }
+  .anim .shot.next { animation: wipe 1.6s var(--glide) both; }
+  .anim .shot.next img { animation: glide-in 1.6s var(--glide) both; }
+  .anim .shot.was img { animation: glide-out 1.6s var(--glide) both; }
+  .anim .count svg { transition: opacity .3s; }
   .anim .pic[data-drift] img { height: 116%; top: -8%; translate: 0 calc(var(--d, 0) * var(--amp, 6.5%) * -1); }
   .anim .tale .pic { --amp: 2.5%; }
   .anim .tale .pic img { height: 107%; top: -3.2%; }
-  .anim :is(.table .bars, .boutique .pic) { --amp: 1.5%; }
-  .anim :is(.table .bars, .boutique .pic) img { height: 104%; top: -2%; } /* a small drift, so nothing at the sides is cut off */
+  .anim .boutique .pic { --amp: 1.5%; }
+  .anim .boutique .pic img { height: 104%; top: -2%; } /* a small drift, so nothing at the sides is cut off */
 
   /* Where the browser can tie movement to scrolling by itself, it stays in step with the page */
   @supports (animation-timeline: view()) {
@@ -619,7 +639,6 @@ html.anim .menu.is-open li { translate: 0 0; }
     @supports (animation-timeline: view()) {
       .anim .ride > div:last-child { animation: ride linear both; animation-timeline: --ride-view; animation-range: contain calc(0% - 40 * var(--u)) contain calc(100% + 40 * var(--u)); }
       .anim .stay.ride > div:last-child { animation-range: contain; }
-      .anim .nourish.ride > div:last-child { animation-range: contain calc(0% - 200 * var(--u)) contain calc(100% + 40 * var(--u)); } /* taller, so it starts sooner */
     }
   }
 
@@ -773,3 +792,6 @@ html.anim .menu.is-open li { translate: 0 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+@keyframes wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes glide-in { from { translate: 22% 0; } }
+@keyframes glide-out { to { translate: -22% 0; } }
