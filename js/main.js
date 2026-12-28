@@ -452,7 +452,8 @@
     if (own) hero.style.setProperty('--s', Math.min(1, Math.max(0, scrollY / hero.offsetHeight)).toFixed(4));
     if (own) rides.forEach(o => {
       const b = o.el.getBoundingClientRect(), more = o.el.matches('.stay') ? 0 : Math.min(innerWidth, 2400) / 48;
-      const to = Math.min(1, Math.max(0, (vh - b.bottom + more) / (vh - b.height + 2 * more)));
+      const at = vh - b.bottom + more, run = vh - b.height + 2 * more; /* run is negative when the section is taller than the window */
+      const to = Math.min(1, Math.max(0, run > 0 ? at / run : 1 - at / (run || -1)));
       if (o.p === null || Math.abs(to - o.p) < .0008) o.p = to;
       else { o.p += (to - o.p) * pull; moving = true; }
       o.el.style.setProperty('--ride', o.p.toFixed(4));

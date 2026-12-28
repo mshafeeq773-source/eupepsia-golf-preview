@@ -460,7 +460,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 
   /* The text beside the course and the bedroom pictures travels down while the picture crosses the screen: it starts at
      the picture's centre and ends level with its foot. --room is the free height in the column and --ride goes from 0 to 1 (js/main.js). */
-  @media (min-width: 900px) and (max-aspect-ratio: 23/10) {
+  @media (min-width: 900px) {
     .purpose { --from: 0; } /* this one starts level with the picture's top */
     .anim .ride { align-items: start; view-timeline: --ride-view block; }
     .anim .ride > div:last-child { margin-block: calc(var(--t-label) * -.25) -.35em; translate: 0 calc((var(--from, .5) + (1 - var(--from, .5)) * var(--ride, 0)) * var(--room, 0) * 1px); will-change: translate; }
