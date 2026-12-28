@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&display=swap">
 <link rel="preload" as="image" href="assets/img/hero-3-start-1600.jpg" media="(min-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/img/hero-3-start-phone.jpg" media="(max-aspect-ratio: 1/1)">
-<link rel="stylesheet" href="css/style.css?v=46">
+<link rel="stylesheet" href="css/style.css?v=47">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim')</script>
 </head>
 <body>
@@ -204,29 +204,24 @@
   </section>
 
   <section class="wrap rooms" aria-label="Accommodations">
-    <div class="rooms-card" data-slider tabindex="0" role="group" aria-roledescription="carousel" aria-label="Places to stay">
-      <div class="slides" data-in>
-        <article class="slide is-on">
-          <picture><source media="(max-width: 599px)" srcset="assets/img/clubhouse-room-tall-733.jpg"><img src="assets/img/clubhouse-room-1376.jpg" srcset="assets/img/clubhouse-room-1000.jpg 1000w, assets/img/clubhouse-room-1376.jpg 1376w" sizes="(max-width: 899px) 1200px, 80vw" alt="Bedroom with a king bed and a curved glass wall opening onto a balcony above the golf course" loading="lazy"></picture>
-          <div class="rooms-text">
-            <h3>Clubhouse Rooms</h3>
-            <p>Elegant rooms overlooking the mountains or Golf Sanctuary, each featuring a king bed, ensuite bathroom and private&nbsp;balcony.</p>
-          </div>
-        </article>
-        <article class="slide">
-          <picture><source media="(max-width: 599px)" srcset="assets/img/dome-villas-close-tall-700.jpg 700w, assets/img/dome-villas-close-tall-1200.jpg 1200w" sizes="110vw"><img src="assets/img/dome-villas-close-2000.jpg" srcset="assets/img/dome-villas-close-1000.jpg 1000w, assets/img/dome-villas-close-2000.jpg 2000w, assets/img/dome-villas-close-3000.jpg 3000w" sizes="(max-width: 899px) 1200px, 80vw" alt="Two white dome villas among the trees beside the golf course, seen from the air" loading="lazy"></picture>
-          <div class="rooms-text">
-            <h3>Dome Villas</h3>
-            <p>Retreat to the privacy of a spacious one-, two- or four-bedroom Dome Villa, complete with living and dining areas, kitchenettes, private jacuzzis and sweeping mountain&nbsp;views.</p>
-          </div>
-        </article>
-      </div>
-      <div class="picker">
-        <button type="button" data-go="0" aria-current="true"><span>Clubhouse Rooms</span></button>
-        <i aria-hidden="true"></i>
-        <button type="button" data-go="1"><span>Dome Villas</span></button>
-      </div>
-      <p class="sr" aria-live="polite" data-status></p>
+    <div class="duo" data-in>
+      <article class="half first">
+        <picture><source media="(max-width: 599px)" srcset="assets/img/clubhouse-room-tall-733.jpg"><img src="assets/img/clubhouse-room-1376.jpg" srcset="assets/img/clubhouse-room-1000.jpg 1000w, assets/img/clubhouse-room-1376.jpg 1376w" sizes="(max-width: 899px) 1200px, 80vw" alt="Bedroom with a king bed and a curved glass wall opening onto a balcony above the golf course" loading="lazy"></picture>
+        <button class="open" type="button" aria-expanded="false" aria-controls="room-text"><span>Clubhouse Rooms</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
+        <div class="rooms-text" id="room-text">
+          <h3>Clubhouse Rooms</h3>
+          <p>Elegant rooms overlooking the mountains or Golf Sanctuary, each featuring a king bed, ensuite bathroom and private&nbsp;balcony.</p>
+        </div>
+      </article>
+      <article class="half second">
+        <picture><source media="(max-width: 599px)" srcset="assets/img/dome-villas-close-tall-700.jpg 700w, assets/img/dome-villas-close-tall-1200.jpg 1200w" sizes="110vw"><img src="assets/img/dome-villas-close-2000.jpg" srcset="assets/img/dome-villas-close-1000.jpg 1000w, assets/img/dome-villas-close-2000.jpg 2000w, assets/img/dome-villas-close-3000.jpg 3000w" sizes="(max-width: 899px) 1200px, 80vw" alt="Two white dome villas among the trees beside the golf course, seen from the air" loading="lazy"></picture>
+        <button class="open" type="button" aria-expanded="false" aria-controls="villa-text"><span>Dome Villas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
+        <div class="rooms-text" id="villa-text">
+          <h3>Dome Villas</h3>
+          <p>Retreat to the privacy of a spacious one-, two- or four-bedroom Dome Villa, complete with living and dining areas, kitchenettes, private jacuzzis and sweeping mountain&nbsp;views.</p>
+        </div>
+      </article>
+      <button class="both" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Show both</span></button>
     </div>
   </section>
 
@@ -334,6 +329,6 @@
   <p>We use cookies to personalize content, run ads, and analyze&nbsp;traffic.</p>
   <button type="button">I Understand</button>
 </aside>
-<script src="js/main.js?v=16" onerror="document.documentElement.classList.remove('anim')"></script>
+<script src="js/main.js?v=17" onerror="document.documentElement.classList.remove('anim')"></script>
 </body>
 </html>

@@ -350,30 +350,25 @@
     };
   };
 
-  /* The places to stay: css holds the frame (sticky) while its section scrolls by, and the way
-     it has travelled inside the section says which picture is on. */
-  const rooms = (root, slides, show) => {
-    const section = root.parentElement;
-    let on = 0, due = false, first = true;
-    const start = () => section.getBoundingClientRect().top + parseFloat(getComputedStyle(section).paddingTop);
-    const range = () => parseFloat(getComputedStyle(section, '::after').height);
-    const tick = () => {
-      due = false;
-      const k = Math.min(slides.length - 1, Math.max(0, Math.floor((root.getBoundingClientRect().top - start()) / range() * slides.length)));
-      if (k !== on) { on = k; show(k, first); }
-      first = false;
-    };
-    const ask = () => { if (!due) { due = true; requestAnimationFrame(tick); } };
-    ask();
-    addEventListener('scroll', ask, { passive: true });
-    addEventListener('resize', ask);
-    return by => {
-      const aim = Math.min(slides.length - 1, Math.max(0, on + by));
-      const top = start() - parseFloat(getComputedStyle(root).top) + range() * (aim + .4) / slides.length;
-      scrollTo({ top: scrollY + top, behavior: 'smooth' });
-      return aim;
-    };
+  /* The places to stay: two halves of one frame. Choosing one opens it over the whole frame; "Show both", Escape or a
+     click on the open picture brings the two halves back. */
+  const duo = document.querySelector('.duo'), halves = [...duo.querySelectorAll('.half')], both = duo.querySelector('.both');
+  const unfold = half => {
+    const was = halves.find(h => h.classList.contains('is-open'));
+    if (half) halves.forEach(h => h.classList.toggle('is-top', h === half)); /* stays on top while it closes again */
+    halves.forEach(h => {
+      h.classList.toggle('is-open', h === half);
+      h.querySelector('.open').setAttribute('aria-expanded', h === half);
+    });
+    duo.classList.toggle('has-open', !!half);
+    (half ? both : was?.querySelector('.open'))?.focus({ preventScroll: true });
   };
+  halves.forEach(h => h.addEventListener('click', e => {
+    if (e.target.closest('.open')) unfold(h);
+    else if (h.classList.contains('is-open') && !e.target.closest('.rooms-text')) unfold(null);
+  }));
+  both.addEventListener('click', () => unfold(null));
+  duo.addEventListener('keydown', e => { if (e.key === 'Escape' && duo.classList.contains('has-open')) unfold(null); });
 
   /* On phones the journey picture starts below the text above it (--lead in css). */
   const lead = document.querySelector('.journey-lead'), journey = lead.closest('.journey');
@@ -411,7 +406,7 @@
       slides.forEach(s => { const img = s.querySelector('img'); if (!img) return; img.loading = 'eager'; img.decode?.().catch(() => {}); });
     }, { rootMargin: '150% 0px' });
     near.observe(root);
-    const travel = anim && (root.matches('.spaces') ? story : root.matches('.rooms-card') ? rooms : tour)(root, slides, go);
+    const travel = anim && (root.matches('.spaces') ? story : tour)(root, slides, go);
     const step = by => {
       const to = travel ? travel(by) : null;
       if (to === null) go(i + by);
