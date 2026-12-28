@@ -38,13 +38,14 @@
   };
   addEventListener('pointerdown', () => root.classList.add('by-pointer'), true);
   addEventListener('keydown', e => { if (e.key === 'Tab') root.classList.remove('by-pointer'); }, true); /* only Tab moves the focus; Escape, arrows and shortcuts do not */
-  hero.querySelector('.burger').addEventListener('click', () => {
+  const openMenu = e => {
+    menu.classList.toggle('from-bar', !!e.currentTarget.closest('.bar'));
     if (!menu.open) menu.showModal();
     root.style.paddingRight = innerWidth - root.clientWidth + 'px'; /* keeps the page still where scrollbars take up room */
     root.classList.add('locked');
     menu.offsetWidth; /* so the glass slides in from its starting place */
     menu.classList.add('is-open');
-  });
+  };
   menu.querySelector('.close').addEventListener('click', closeMenu);
   menu.addEventListener('cancel', e => { e.preventDefault(); closeMenu(); });
   menu.addEventListener('close', () => { menu.classList.remove('is-open'); root.classList.remove('locked'); root.style.paddingRight = ''; });
@@ -52,6 +53,35 @@
     if (e.target === menu && e.clientX > menu.getBoundingClientRect().right) closeMenu();
     if (e.target.closest('nav a')) closeMenu(); /* the link itself then takes the page to its section */
   });
+
+  /* The header again, for a visitor who scrolls up below the banner's own one. Scrolling down hides it, and so do the page's own
+     moves (hush): menu links, the arrows of the full-screen sections, the full-screen pictures. */
+  const bar = document.createElement('div');
+  bar.className = 'bar';
+  {
+    const logo = new Image();
+    logo.src = 'assets/img/logo.svg';
+    logo.width = 298; logo.height = 146; logo.alt = '';
+    bar.append(hero.querySelector('.burger').cloneNode(true), logo, hero.querySelector('.contact').cloneNode(true));
+    bar.inert = true;
+    hero.after(bar);
+  }
+  document.querySelectorAll('.burger').forEach(b => b.addEventListener('click', openMenu));
+  const showBar = on => { bar.classList.toggle('shown', on); bar.inert = !on; };
+  let was = scrollY, risen = 0, quiet = false, rest;
+  const settle = () => { clearTimeout(rest); rest = setTimeout(() => { quiet = false; }, 200); };
+  const hush = () => { quiet = true; showBar(false); settle(); };
+  ['wheel', 'touchmove'].forEach(type => addEventListener(type, () => { quiet = false; }, { passive: true }));
+  addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) hush(); });
+  addEventListener('scroll', () => {
+    const y = Math.min(Math.max(scrollY, 0), root.scrollHeight - innerHeight), by = y - was; /* a phone's bounce at the ends does not count */
+    was = y;
+    if (quiet) { risen = 0; return settle(); }
+    if (menu.open || !by) return;
+    risen = by < 0 ? Math.max(risen, 0) - by : Math.min(risen, 0) - by;
+    if (y < hero.offsetHeight * .3 || risen < -4) showBar(false);
+    else if (risen > 24) showBar(true);
+  }, { passive: true });
 
   /* Cookie notice: shown until the visitor answers it, and remembered on this device. */
   const cookies = document.querySelector('.cookies');
@@ -222,7 +252,7 @@
       set(root, '--len', len);
       if (old) {
         const to = old.x < old.zoom ? old.x / old.zoom * zoom : old.x > old.len - old.zoom ? len - (old.len - old.x) / old.zoom * zoom : starts[old.k] + old.part * steps[old.k];
-        if (Math.abs(to - place()) > 2) scrollBy({ top: to - place(), behavior: 'instant' });
+        if (Math.abs(to - place()) > 2) hush(), scrollBy({ top: to - place(), behavior: 'instant' });
         was = null;
       }
     };
@@ -274,6 +304,7 @@
       aim = clamp((aim ?? on) + by, 0, slides.length - 1);
       clearTimeout(aimTimer);
       aimTimer = setTimeout(() => { aim = null; }, 900);
+      hush();
       scrollTo({ top: scrollY + root.getBoundingClientRect().top + starts[aim] + steps[aim] * .1, behavior: 'smooth' });
       return aim;
     };
@@ -318,7 +349,7 @@
       set('--len', stay * slides.length);
       if (old !== null && held) {
         const by = old * stay + section.getBoundingClientRect().top + top;
-        if (Math.abs(by) > 2) scrollBy({ top: by, behavior: 'instant' });
+        if (Math.abs(by) > 2) hush(), scrollBy({ top: by, behavior: 'instant' });
         was = null;
       }
     };
@@ -345,6 +376,7 @@
       aim = Math.min(slides.length - 1, Math.max(0, (aim ?? on) + by));
       clearTimeout(aimTimer);
       aimTimer = setTimeout(() => { aim = null; }, 900);
+      hush();
       scrollTo({ top: scrollY + section.getBoundingClientRect().top + top + stay * (aim + .3), behavior: 'smooth' });
       return aim;
     };
@@ -387,6 +419,7 @@
     half.classList.add('is-full');
     const run = carry(half, small);
     half.offsetWidth; /* so the shades and texts fade from where they are */
+    hush();
     half.classList.add('is-open');
     duo.classList.add('has-open');
     half.querySelector('.open').setAttribute('aria-expanded', 'true');
