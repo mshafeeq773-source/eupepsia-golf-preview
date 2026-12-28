@@ -71,8 +71,8 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   box-shadow: inset -1px 0 rgb(255 255 255 / .22), 0 0 60px rgb(8 12 6 / .25); }
 .menu::backdrop { background: none; }
 .menu:focus { outline: none; }
-.menu nav { padding: max(104px, min(24.4svh - 1.3em, calc(252 * var(--u)))) 24px 24px max(24px, calc(95 * var(--u))); font-size: max(20px, calc(24 * var(--u))); }
-.menu li a { display: inline-flex; align-items: center; min-height: clamp(44px, 6svh, calc(64.8 * var(--u))); }
+.menu nav { padding: max(104px, min(22.2svh, calc(241 * var(--u)))) 24px 24px max(24px, calc(95 * var(--u))); font-size: max(17px, calc(20 * var(--u))); letter-spacing: .08em; text-transform: uppercase; }
+.menu li a { display: inline-flex; align-items: center; min-height: clamp(44px, 6.53svh, calc(70.8 * var(--u))); }
 .menu > .tel { display: none; }
 html.locked { overflow: hidden; }
 html.anim .menu { translate: -100% 0; transition: translate .6s var(--soft); }
@@ -304,7 +304,7 @@ html.anim .menu.is-open li { translate: 0 0; }
   .burger span, .contact { display: none; }
   .close { top: 26px; left: 20px; }
   .menu { width: min(100%, 420px); }
-  .menu nav { padding: 100px 20px 20px; }
+  .menu nav { padding: 100px 20px 20px; font-size: 18px; }
   .menu li a { min-height: clamp(44px, 7svh, 58px); }
   .menu > .tel { display: inline-flex; align-items: center; min-height: 44px; margin: 0 20px 24px; letter-spacing: .1em; }
   .hero h1 > span { display: inline; }
