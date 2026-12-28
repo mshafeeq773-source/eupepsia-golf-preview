@@ -421,7 +421,7 @@
 
   /* The free height beside a picture, for its text to travel through (see "ride" in css). */
   const rides = [...document.querySelectorAll('.ride')].map(el => {
-    const text = el.lastElementChild, pic = el.querySelector('.pic');
+    const text = el.lastElementChild, pic = el.firstElementChild;
     const room = new ResizeObserver(() => {
       const c = getComputedStyle(text);
       el.style.setProperty('--room', Math.max(0, pic.offsetHeight - text.offsetHeight - parseFloat(c.marginTop) - parseFloat(c.marginBottom)));
@@ -451,9 +451,10 @@
     let moving = false;
     if (own) hero.style.setProperty('--s', Math.min(1, Math.max(0, scrollY / hero.offsetHeight)).toFixed(4));
     if (own) rides.forEach(o => {
-      const b = o.el.getBoundingClientRect(), more = o.el.matches('.stay') ? 0 : Math.min(innerWidth, 2400) / 48;
-      const at = vh - b.bottom + more, run = vh - b.height + 2 * more; /* run is negative when the section is taller than the window */
-      const to = Math.min(1, Math.max(0, run > 0 ? at / run : 1 - at / (run || -1)));
+      const b = o.el.getBoundingClientRect(), free = vh - b.height, u = Math.min(innerWidth, 2400) / 1920;
+      const [early, late] = o.el.matches('.stay') ? [0, 0] : o.el.matches('.nourish') ? [200, 40] : [40, 40];
+      const from = Math.max(free, 0) + early * u, till = Math.min(free, 0) - late * u;
+      const to = Math.min(1, Math.max(0, (from - b.top) / (from - till || 1)));
       if (o.p === null || Math.abs(to - o.p) < .0008) o.p = to;
       else { o.p += (to - o.p) * pull; moving = true; }
       o.el.style.setProperty('--ride', o.p.toFixed(4));

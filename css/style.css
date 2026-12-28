@@ -198,18 +198,16 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .picker i { position: relative; width: max(44px, calc(60 * var(--u))); height: 1px; background: #fff; }
 .picker i::after { content: ""; position: absolute; top: -3px; left: calc(var(--x, var(--i, 0)) * 100% - 3.5px); width: 7px; height: 7px; border-radius: 50%; background: #fff; }
 
-/* Nourishment: the dining room beside the opening text, then the chocolate lounge in the light box joined to its foot */
-.nourish { display: grid; grid-template-columns: 580fr 858fr; column-gap: calc(82 * var(--u)); align-items: center; isolation: isolate; }
-.nourish > .pic { aspect-ratio: 858 / 540; }
+/* Nourishment: the whole story in one column, beside three joined pictures: the table, the farm and the chocolate */
+.nourish { display: grid; grid-template-columns: 580fr 858fr; column-gap: calc(82 * var(--u)); align-items: start; }
+.nourish .stay-text { order: -1; }
+.table { display: grid; grid-template: 450fr 286fr / 1fr 1fr; align-self: stretch; min-height: calc(736 * var(--u)); }
+.table .pic:first-child { grid-column: 1 / -1; }
 :is(.nourish, .beyond) h2 { margin: .35em 0 .55em; }
 :is(.nourish, .beyond) .stay-text { margin-bottom: 0; }
 :is(.nourish, .beyond) p { text-wrap: pretty; }
 :is(.nourish, .beyond, .closing) p + p { margin-top: 1.2em; }
 .nourish .eyebrow span { white-space: nowrap; }
-.lounge { grid-column: 1 / -1; display: grid; grid-template-columns: 662fr 858fr; align-items: center; background: var(--mist); }
-.lounge .pic { aspect-ratio: 662 / 400; }
-.lounge .stay-text { padding: calc(50 * var(--u)) calc(74 * var(--u)); }
-.lounge p { max-width: 37em; }
 
 /* Beyond golf: the introduction in two columns over three tall pictures */
 .beyond { padding-top: calc(130 * var(--u)); }
@@ -334,10 +332,10 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .motto span:not(:last-child)::after { content: none; }
   .nourish { grid-template-columns: 1fr; }
   .nourish p, .beyond p, .closing p { line-height: 1.5; }
-  .nourish > .pic { margin: 32px calc(50% - 50vw) 0; aspect-ratio: 6 / 5; }
-  .lounge { grid-template-columns: 1fr; margin-inline: calc(50% - 50vw); }
-  .lounge .pic { aspect-ratio: 6 / 5; order: 2; }
-  .lounge .stay-text { padding: 32px calc(50vw - min(50vw - 20px, 340px)); }
+  .nourish .stay-text { order: 0; margin-top: 32px; }
+  .table { min-height: 0; grid-template-rows: auto auto; margin-inline: calc(50% - 50vw); }
+  .table .pic { aspect-ratio: 1; }
+  .table .pic:first-child { aspect-ratio: 6 / 5; }
   .beyond { padding-top: 64px; }
   .beyond-head { grid-template-columns: 1fr; gap: 1.2em; padding-bottom: 32px; }
   .worlds { grid-template-columns: 1fr; grid-auto-rows: auto; }
@@ -466,6 +464,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
     @supports (animation-timeline: view()) {
       .anim .ride > div:last-child { animation: ride linear both; animation-timeline: --ride-view; animation-range: contain calc(0% - 40 * var(--u)) contain calc(100% + 40 * var(--u)); }
       .anim .stay.ride > div:last-child { animation-range: contain; }
+      .anim .nourish.ride > div:last-child { animation-range: contain calc(0% - 200 * var(--u)) contain calc(100% + 40 * var(--u)); } /* taller, so it starts sooner */
     }
   }
 
