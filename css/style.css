@@ -406,6 +406,7 @@ html.anim .menu.is-open li { translate: 0 0; }
   .worlds li > div { padding: 200px max(20px, 50vw - 340px) 36px; }
   .boutique { margin-block: 64px; }
   .boutique .pic { margin-top: 0; }
+  .boutique .pic img { object-position: 42% 50%; }
   .closing { grid-template-columns: 1fr; gap: 40px; padding-bottom: 0; }
   .closing .pillars { min-height: 0; }
   .plan { margin-top: 28px; }
@@ -510,8 +511,8 @@ html.anim .menu.is-open li { translate: 0 0; }
   .anim .pic[data-drift] img { height: 116%; top: -8%; translate: 0 calc(var(--d, 0) * var(--amp, 6.5%) * -1); }
   .anim .tale .pic { --amp: 2.5%; }
   .anim .tale .pic img { height: 107%; top: -3.2%; }
-  .anim .table .bars { --amp: 1.5%; }
-  .anim .table .bars img { height: 104%; top: -2%; } /* a small drift, so the wrapper is not cut off */
+  .anim :is(.table .bars, .boutique .pic) { --amp: 1.5%; }
+  .anim :is(.table .bars, .boutique .pic) img { height: 104%; top: -2%; } /* a small drift, so nothing at the sides is cut off */
 
   /* Where the browser can tie movement to scrolling by itself, it stays in step with the page */
   @supports (animation-timeline: view()) {
