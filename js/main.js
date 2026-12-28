@@ -599,6 +599,22 @@
     new IntersectionObserver(([e]) => { shown = e.isIntersecting; if (shown) ready(at + 1); run(); }, { threshold: .3 }).observe(reel);
   }
 
+  /* Wellness, Nature, The Farm: css shows the text to a mouse; this does it for a tap and for the keyboard, one at a time. */
+  {
+    const worlds = [...document.querySelectorAll('.worlds li')];
+    const open = li => worlds.forEach(w => {
+      w.classList.toggle('lit', w === li);
+      w.querySelector('button').setAttribute('aria-expanded', String(w === li));
+    });
+    worlds.forEach(li => {
+      const button = li.querySelector('button');
+      li.addEventListener('click', e => { if (e.pointerType !== 'mouse') open(li.classList.contains('lit') ? null : li); });
+      button.addEventListener('focus', () => { if (button.matches(':focus-visible') && !root.classList.contains('by-pointer')) open(li); });
+      button.addEventListener('blur', () => { if (li.classList.contains('lit')) open(null); });
+      button.addEventListener('keydown', e => { if (e.key === 'Escape') open(null); });
+    });
+  }
+
   if (!anim) return;
 
   /* Number the parts that arrive one after another. */
