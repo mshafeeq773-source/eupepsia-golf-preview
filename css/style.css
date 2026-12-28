@@ -329,9 +329,8 @@ html.anim .menu.is-open li { translate: 0 0; }
 .plan { display: inline-flex; align-items: center; min-height: 52px; margin-top: calc(34 * var(--u)); padding: 0 2em; border: 1.5px solid currentColor; border-radius: 14px; color: var(--ink); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; transition: background .3s, color .3s; }
 .plan:hover { background: var(--ink); color: #fff; }
 
-/* The foot of the page. The large sign behind it is the spiral of the logo. */
-.footer { position: relative; overflow: hidden; margin-top: calc(20 * var(--u)); background: #2b3418; color: #fff; }
-.footer::before { content: ""; position: absolute; right: calc(-60 * var(--u)); top: calc(-90 * var(--u)); width: calc(560 * var(--u)); aspect-ratio: 2 / 3; background: url(../assets/img/mark.svg) center / contain no-repeat; opacity: .045; pointer-events: none; }
+/* The foot of the page. */
+.footer { position: relative; overflow: hidden; margin-top: calc(20 * var(--u)); background: #2d2d2d; color: #fff; }
 .footer .wrap { position: relative; display: grid; grid-template-columns: 1.45fr 1.55fr 1.2fr 1fr .7fr; column-gap: calc(48 * var(--u)); padding-block: calc(110 * var(--u)) max(24px, calc(34 * var(--u))); }
 .footer h2 { margin-bottom: 1.3em; color: inherit; font-size: max(14px, calc(15 * var(--u))); font-weight: 500; letter-spacing: .19em; text-transform: uppercase; }
 .footer address { font-style: normal; line-height: 1.75; }
@@ -454,7 +453,6 @@ html.anim .menu.is-open li { translate: 0 0; }
   .closing .pillars { min-height: 0; }
   .plan { margin-top: 28px; }
   .footer { margin-top: 72px; }
-  .footer::before { right: -70px; top: -40px; width: 300px; }
   .footer .wrap { grid-template-columns: repeat(6, 1fr); gap: 40px 24px; padding-block: 56px 24px; }
   .footer-logo, .explore { grid-column: 1 / -1; }
   .explore ~ div:not(.legal) { grid-column: span 2; }
