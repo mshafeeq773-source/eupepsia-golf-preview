@@ -36,6 +36,8 @@
     root.style.paddingRight = '';
     setTimeout(() => { if (!menu.classList.contains('is-open')) menu.close(); }, anim ? 600 : 0);
   };
+  addEventListener('pointerdown', () => root.classList.add('by-pointer'), true);
+  addEventListener('keydown', () => root.classList.remove('by-pointer'), true);
   hero.querySelector('.burger').addEventListener('click', () => {
     if (!menu.open) menu.showModal();
     root.style.paddingRight = innerWidth - root.clientWidth + 'px'; /* keeps the page still where scrollbars take up room */
