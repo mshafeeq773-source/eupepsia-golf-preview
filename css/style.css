@@ -24,9 +24,10 @@ body { margin: 0; background: #fff; color: var(--ink); font: var(--thin) var(--t
 img, video, svg { display: block; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 h1, h2, h3 { font-weight: var(--thin); text-wrap: balance; }
+main p:not(.eyebrow, .motto, .call) { font-weight: 300; } /* paragraphs are Light; everything else in the sections is ExtraLight */
 h1 > span, h2 span, h3 span { display: block; }
 ul { list-style: none; }
-strong { font-weight: inherit; } /* all text of the sections is ExtraLight; the banner, menu and cookie notice have weights of their own */
+strong { font-weight: inherit; } /* same weight as the text around it; the banner, menu and cookie notice have weights of their own */
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center; min-width: 44px; min-height: 44px; }
 button svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
