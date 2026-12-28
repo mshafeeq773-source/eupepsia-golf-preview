@@ -233,7 +233,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 }
 
 /* Boutique */
-.boutique { padding-block: calc(130 * var(--u)); }
+.boutique { margin-block: calc(130 * var(--u)); } /* margin, not padding: the text travels while the section itself is in view, so its box must be no taller than the picture */
 
 /* Closing banner: the clubhouse at sunset over the full width, like the opening one */
 .closing { position: relative; display: grid; align-items: center; min-height: min(100svh, calc(1000 * var(--u))); overflow: hidden; color: #fff; background: #2b241d; }
@@ -341,7 +341,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .worlds { grid-template-columns: 1fr; grid-auto-rows: auto; }
   .worlds li { aspect-ratio: auto; max-height: none; min-height: min(135vw, 640px); }
   .worlds li > div { padding: 200px max(20px, 50vw - 340px) 36px; }
-  .boutique { padding-block: 64px; }
+  .boutique { margin-block: 64px; }
   .boutique .pic { margin-top: 0; }
   .closing { min-height: min(100svh, 900px); align-items: end; }
   .closing > .pic::after { background: linear-gradient(rgb(20 16 12 / .1) 20%, rgb(20 16 12 / .72) 56%, rgb(20 16 12 / .88)); }
