@@ -1,4 +1,4 @@
-/* The Golf Experience: the four chapters that rise over one another, and the bar below them that shows where you are.
+/* The Golf Experience: the four chapters that rise over one another, and the list of names beside them that shows where you are.
    Everything follows the scroll position directly; nothing holds the page or moves by itself. Loaded before main.js, which looks
    after the header, menu, cookie notice, the entrances (data-in) and the frosted picture cards. */
 (() => {
@@ -9,15 +9,17 @@
   const clamp = x => Math.min(1, Math.max(0, x));
   let hold = 0, tall = 0;
 
+  /* The names need room beside the text; without it the chapters do without them, and on low windows they simply follow one another. */
   const measure = () => {
-    box.classList.remove('stack');
     tall = innerHeight;
-    if (!wide.matches || calm.matches) return;
-    box.classList.add('stack');
-    const room = tall - bar.offsetHeight - 56;
-    if (chapters.some(c => c.querySelector('.words > div').offsetHeight > room)) return box.classList.remove('stack');
     hold = tall * .32;
-    follow();
+    const fits = () => chapters.every(c => c.querySelector('.words > div').offsetHeight + 56 <= tall);
+    const still = wide.matches && !calm.matches;
+    box.classList.toggle('stack', still);
+    box.classList.toggle('named', still && innerWidth >= 1200);
+    if (!fits()) box.classList.remove('named');
+    if (!fits()) box.classList.remove('stack');
+    if (box.classList.contains('stack')) follow();
   };
   const follow = () => {
     const past = -box.getBoundingClientRect().top, turn = tall + hold;
@@ -28,12 +30,10 @@
       c.style.setProperty('--out', n < 3 ? clamp((past - n * turn - hold) / tall) : 0);
       c.inert = n < 3 && past >= (n + 1) * turn - 1;
     });
-    /* A name's line fills from the moment its chapter stands still until the next one does; the name changes halfway up. */
+    /* The next name takes over when its chapter is halfway up. */
     const now = Math.min(3, Math.max(0, Math.floor((past + tall / 2) / turn)));
-    marks.forEach((m, n) => {
-      m.style.setProperty('--fill', clamp((past - n * turn) / (n < 3 ? turn : hold)));
-      n === now ? m.setAttribute('aria-current', 'step') : m.removeAttribute('aria-current');
-    });
+    bar.style.setProperty('--now', now);
+    marks.forEach((m, n) => n === now ? m.setAttribute('aria-current', 'step') : m.removeAttribute('aria-current'));
   };
   addEventListener('scroll', () => {
     if (box.classList.contains('stack')) follow();
