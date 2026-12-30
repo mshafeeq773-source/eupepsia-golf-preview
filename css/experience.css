@@ -59,14 +59,14 @@ main p.sub { font-weight: 400; }
   .stack .chapter .pic::after { content: ""; position: absolute; inset: 0; background: #14180f; opacity: calc(var(--out, 0) * .45); }
   .stack .words > div { translate: 0 calc((1 - var(--in, 1)) * 8vh - var(--out, 0) * 9vh); opacity: calc(1 - var(--out, 0) * 4); } /* gone before the next text comes up in its place */
   /* The four names, upright along the right edge of the window, as in Shafeeq's sketch (.named, set in js where there is room). The current one is blue;
-     the blue mark on the edge moves on with the page (--at, 0 to 3). */
-  .chapters { --size: max(15px, calc(16 * var(--u))); --rim: 2vh; --step: calc((100vh - 2 * var(--rim)) / 4); }
+     each has a quarter of the height, which the blue mark on the edge fills as it moves on with the page (--at, 0 to 3). */
+  .chapters { --size: max(15px, calc(16 * var(--u))); }
   .named .words { padding-right: calc(var(--size) * 3.5 + max(28px, 64 * var(--u))); }
   .named .thread { display: block; position: absolute; z-index: 3; inset: 0; pointer-events: none; }
   .thread .pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
-  .x-bar { position: absolute; inset: 0 0 0 auto; padding-block: var(--rim); pointer-events: auto; }
-  .x-bar::after { content: ""; position: absolute; right: 0; top: var(--rim); width: 4px; height: calc(var(--step) * .8); background: var(--blue); translate: 0 calc(var(--step) * (var(--at, 0) + .1)); }
-  .mark { display: grid; place-items: center; height: var(--step); padding-right: calc(var(--size) * 1.15); color: #8a8784; font-size: var(--size); font-weight: 400; line-height: 1.15; text-align: center; text-decoration: none; transition: color .4s; }
+  .x-bar { position: absolute; inset: 0 0 0 auto; display: grid; grid-template-rows: repeat(4, 1fr); pointer-events: auto; }
+  .x-bar::after { content: ""; position: absolute; right: 0; top: 0; width: 4px; height: 25%; background: var(--blue); translate: 0 calc(var(--at, 0) * 100%); }
+  .mark { display: grid; place-items: center; padding-right: calc(var(--size) * 1.15); color: #8a8784; font-size: var(--size); font-weight: 400; line-height: 1.15; text-align: center; text-decoration: none; transition: color .4s; }
   .mark span { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }
   .mark:hover { color: var(--ink); }
   .mark[aria-current] { color: var(--blue); }
