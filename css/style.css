@@ -8,6 +8,7 @@
   --t-label: max(17px, calc(22 * var(--u)));
   --t-text: max(16px, calc(18 * var(--u)));
   --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 8h13M9 2.5 14.5 8 9 13.5'/%3E%3C/svg%3E");
+  --strip: max(36px, calc(38 * var(--u))); /* the height of the bar with the four names, at the top of every page */
   --thin: 200; /* the weight of all text in the sections */
   --ink: #1f1d1b;
   --blue: #3db2e5;
@@ -19,7 +20,7 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; min-width: 0; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--strip); }
 html.anim { scroll-behavior: smooth; }
 body { margin: 0; background: #fff; color: var(--ink); font: var(--thin) var(--t-text)/1.4 Poppins, "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
 img, video, svg { display: block; }
@@ -43,7 +44,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .hero video { background: url(../assets/img/hero-8-start-1600.jpg) center / cover; }
 @media (max-aspect-ratio: 1/1) { .hero video { background-image: url(../assets/img/hero-8-start-phone.jpg); } }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(30 32 24 / .5), rgb(30 32 24 / .3) 22%, rgb(30 32 24 / 0) 44%, rgb(24 30 10 / 0) 55%, rgb(24 30 10 / .62)); }
-.logo { position: absolute; z-index: 1; left: 50%; top: calc(62 * var(--u)); width: max(190px, calc(260 * var(--u))); height: auto; transform: translateX(-50%); }
+.logo { position: absolute; z-index: 1; left: 50%; top: calc(var(--strip) + 62 * var(--u)); width: max(190px, calc(260 * var(--u))); height: auto; transform: translateX(-50%); }
 .hero h1 { position: absolute; z-index: 1; inset: auto 24px calc(8.5% + 49 * var(--u)); font-size: max(24px, calc(32.6 * var(--u))); font-weight: 200; line-height: 1.2; }
 .hero h1 > .eyebrow { display: block; margin-bottom: 1.15em; padding-left: .19em; font-size: max(16px, calc(23.8 * var(--u))); font-weight: 300; letter-spacing: .19em; } /* the padding balances the letter spacing after the last letter */
 .motion { position: absolute; z-index: 2; right: 20px; bottom: 20px; opacity: .8; }
@@ -58,8 +59,25 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .cue::after { content: ""; position: absolute; inset: 0; background: #fff; }
 .discover:hover { text-decoration: underline; text-underline-offset: .4em; text-decoration-thickness: 1px; }
 
+/* The bar at the very top, always there: the four parts of Eupepsia, white on 40% black. Below the banner the page behind it is
+   darkened as well, or the white text could not be read over the white sections. */
+.resorts { position: fixed; z-index: 11; inset: 0 0 auto; height: var(--strip); background: rgb(0 0 0 / .4); color: #fff; font-size: max(14px, calc(16 * var(--u))); font-weight: 300; line-height: 1; letter-spacing: .06em; text-transform: uppercase; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: -webkit-backdrop-filter .5s, backdrop-filter .5s; }
+.resorts.off-banner { -webkit-backdrop-filter: blur(14px) brightness(.68); backdrop-filter: blur(14px) brightness(.68); }
+.resorts ul { display: flex; justify-content: center; height: 100%; }
+.resorts li { display: flex; align-items: center; }
+.resorts li + li::before { content: ""; width: 1px; height: 1em; background: rgb(255 255 255 / .75); }
+.resorts a { display: flex; align-items: center; height: 100%; padding-inline: max(24px, calc(43 * var(--u))); color: inherit; text-decoration: none; white-space: nowrap; transition: opacity .3s; }
+.resorts a:hover { opacity: .65; }
+.resorts a:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+
+@media (max-width: 599px) {
+  .resorts { font-size: min(11.5px, 2.85vw); font-weight: 400; letter-spacing: .02em; }
+  .resorts a { padding-inline: min(14px, 1.75vw); }
+}
+
 /* The row at the top of the banner: menu on the left, phone number and booking on the right, level with each other */
-.burger, .contact, .close { --row: calc(62 * var(--u) + max(190px, 260 * var(--u)) * .245 - 22px); /* on the middle line of the logo */ position: absolute; z-index: 2; top: var(--row); min-height: 44px; }
+.burger, .contact, .close { --row: calc(62 * var(--u) + max(190px, 260 * var(--u)) * .245 - 22px); /* on the middle line of the logo */ position: absolute; z-index: 2; top: calc(var(--strip) + var(--row)); min-height: 44px; }
+.menu .close { top: var(--row); } /* the menu itself starts below the bar */
 .burger, .close { left: max(24px, calc(95 * var(--u))); display: flex; align-items: center; justify-content: flex-start; gap: max(12px, calc(16 * var(--u))); font-size: max(16px, calc(16 * var(--u))); font-weight: 200; letter-spacing: .17em; text-transform: uppercase; }
 .burger svg, .close svg { flex: none; overflow: visible; stroke-width: 1.8; stroke-linecap: butt; }
 .burger svg { width: max(28px, calc(32 * var(--u))); }
@@ -84,7 +102,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 
 /* The same row again, over a dark shade that melts into the page: it comes back when the visitor scrolls up and leaves when they
    scroll down (js/main.js). */
-.bar { position: fixed; z-index: 4; inset: 0 0 auto; height: max(196px, calc(240 * var(--u))); color: #fff; pointer-events: none; visibility: hidden; translate: 0 -30px; }
+.bar { position: fixed; z-index: 4; inset: 0 0 auto; height: calc(var(--strip) + max(196px, 240 * var(--u))); color: #fff; pointer-events: none; visibility: hidden; translate: 0 -30px; }
 .bar::before, .bar::after { content: ""; position: absolute; z-index: -1; inset: -30px 0 0; }
 .bar::before { -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); -webkit-mask: linear-gradient(#000 50%, transparent 82%); mask: linear-gradient(#000 50%, transparent 82%); } /* so the page's own words do not show between the header's */
 .bar::after { background: linear-gradient(rgb(18 20 16 / .86), rgb(18 20 16 / .82) 24%, rgb(18 20 16 / .74) 38%, rgb(18 20 16 / .58) 52%, rgb(18 20 16 / .37) 65%, rgb(18 20 16 / .18) 78%, rgb(18 20 16 / .05) 90%, rgb(18 20 16 / 0)); }
@@ -92,14 +110,14 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .bar.shown { visibility: visible; translate: 0 0; }
 .bar.shown > *, .bar.shown::before, .bar.shown::after { opacity: 1; }
 .bar.shown > :is(.burger, .contact) { pointer-events: auto; }
-.bar img { position: absolute; left: 50%; top: max(14px, calc(20 * var(--u))); width: max(136px, calc(176 * var(--u))); height: auto; translate: -50% 0; }
-.bar > :is(.burger, .contact), .menu.from-bar .close { --row: max(26px, calc(63 * var(--u) - 22px)); top: var(--row); animation: none; }
+.bar img { position: absolute; left: 50%; top: calc(var(--strip) + max(14px, 20 * var(--u))); width: max(136px, calc(176 * var(--u))); height: auto; translate: -50% 0; }
+.bar > :is(.burger, .contact), .menu.from-bar .close { --row: max(26px, calc(63 * var(--u) - 22px)); animation: none; }
 .anim .bar { transition: translate .6s var(--soft), visibility 0s .45s; }
 .anim .bar.shown { transition-delay: 0s; }
 .anim .bar > *, .anim .bar::before, .anim .bar::after { transition: opacity .45s; }
 
 /* The menu: a pane of slightly dark frosted glass over the left third. The banner's video keeps playing, blurred, behind it. */
-.menu { position: fixed; inset: 0 auto 0 0; width: max(360px, calc(626 * var(--u))); max-width: 100%; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: auto; overscroll-behavior: contain; color: #fff;
+.menu { position: fixed; inset: var(--strip) auto 0 0; width: max(360px, calc(626 * var(--u))); max-width: 100%; height: calc(100% - var(--strip)); max-height: none; margin: 0; padding: 0; border: 0; overflow: auto; overscroll-behavior: contain; color: #fff;
   background: linear-gradient(110deg, rgb(255 255 255 / .1), rgb(255 255 255 / 0) 40%), rgb(26 28 22 / .46); -webkit-backdrop-filter: blur(22px) saturate(1.25); backdrop-filter: blur(22px) saturate(1.25);
   box-shadow: inset -1px 0 rgb(255 255 255 / .22), 0 0 60px rgb(8 12 6 / .25); }
 .menu.from-bar { background-color: rgb(26 28 22 / .74); } /* over the white parts of the page */
@@ -303,7 +321,7 @@ html.anim .menu.is-open li { translate: 0 0; }
 .rooms-text { width: 23em; text-shadow: 0 0 14px rgb(0 0 0 / .45); }
 .rooms-text h3 { font-size: var(--t-head); line-height: 1.13; margin-bottom: .5em; }
 .rooms-text p { max-width: 21.7em; text-wrap: pretty; }
-.both { position: fixed; z-index: 3; right: max(16px, calc(60 * var(--u))); top: max(16px, calc(48 * var(--u))); }
+.both { position: fixed; z-index: 3; right: max(16px, calc(60 * var(--u))); top: calc(var(--strip) + max(12px, 24 * var(--u))); }
 .both svg { display: block; }
 .duo :is(.foot, .both) { opacity: 0; visibility: hidden; }
 .half.is-open .foot, .duo.has-open .both { opacity: 1; visibility: visible; }
@@ -423,10 +441,10 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .hero h1 { font-size: 24px; }
   .discover { bottom: min(5.5%, 44px); translate: -50% 0; }
   .cue { height: min(5.5%, 44px); }
-  .logo { top: 26px; }
-  .burger { top: 26px; left: 20px; }
+  .logo { top: calc(var(--strip) + 22px); }
+  .burger { --row: 22px; left: 20px; }
   .burger span, .contact { display: none; }
-  .close { top: 26px; left: 20px; }
+  .close { --row: 22px; left: 20px; }
   .menu { width: min(100%, 420px); }
   .menu nav { padding: 100px 20px 20px; font-size: 18px; }
   .menu li a { min-height: clamp(44px, 7svh, 58px); }
@@ -598,8 +616,8 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
 /* Phones held sideways */
 @media (max-height: 480px) and (orientation: landscape) {
   .hero { min-height: 300px; }
-  .logo { top: 14px; width: 150px; }
-  .burger, .close, .contact { top: 14px; }
+  .logo { top: calc(var(--strip) + 10px); width: 150px; }
+  .burger, .close, .contact { --row: 10px; }
   .menu nav { padding-top: 64px; columns: 2; }
   .hero h1 { bottom: 56px; font-size: 22px; inset-inline: 64px; }
   .discover { bottom: 8px; }
@@ -807,8 +825,8 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .tour { --m: calc(min(100vw, 66svh) / 390 * .8); } /* a smaller scene, so the golfer stands clear above the box */
   /* The heading and its text scroll by first (--top), then the picture and the box hold. */
   .tour .hold { height: calc(100vh + var(--top, 0) * 1px + var(--cta, 0px)); height: calc(100lvh + var(--top, 0) * 1px + var(--cta, 0px)); }
-  .tour .scene { top: calc(var(--top, 0) * 1px + 14px - 100 * var(--m)); }
-  .tour .hold { background: linear-gradient(var(--sky) calc(var(--top, 0) * 1px + 16px), var(--grass) 0); }
+  .tour .scene { top: calc(var(--top, 0) * 1px + var(--strip) + 14px - 100 * var(--m)); }
+  .tour .hold { background: linear-gradient(var(--sky) calc(var(--top, 0) * 1px + var(--strip) + 16px), var(--grass) 0); }
   .tour .journey-body { height: calc(100vh + var(--top, 0) * 1px + var(--cta, 0px)); height: calc(100svh + var(--top, 0) * 1px + var(--cta, 0px)); display: flex; flex-direction: column; padding: 24px 0 14px; }
   .tour :is(.journey-head, .journey-lead) { flex: none; }
   .tour .plan { flex: none; align-self: flex-start; margin-top: calc(18px + var(--cta, 0px) * .2); }
@@ -828,7 +846,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
 }
 /* Very small upright phones: keep the golfer clear of the logo and the headline. */
 @media (max-width: 899px) and (max-height: 620px) and (max-aspect-ratio: 4/5) {
-  .logo { top: 22px; width: 170px; }
+  .logo { top: calc(var(--strip) + 16px); width: 170px; }
   .hero h1 { bottom: 92px; font-size: 24px; }
   .discover { bottom: 44px; }
   .cue { height: 44px; }

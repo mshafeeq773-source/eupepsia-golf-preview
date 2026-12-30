@@ -18,7 +18,7 @@ main p.sub { font-weight: 400; }
 @media (min-aspect-ratio: 1/2) and (max-aspect-ratio: 1/1) { .still .hero-media { height: min(82%, 100% - 190px); object-position: 80% 50%; -webkit-mask: linear-gradient(#000 86%, transparent); mask: linear-gradient(#000 86%, transparent); } }
 @media (max-aspect-ratio: 1/2) { .still .hero-media { object-position: 50% 35%; } }
 .still::after { background: linear-gradient(rgb(30 32 24 / .56), rgb(30 32 24 / .34) 20%, rgb(30 32 24 / .04) 44%, rgb(24 30 10 / .04) 52%, rgb(24 30 10 / .66)); }
-.bar .home { display: block; position: absolute; left: 50%; top: max(14px, calc(20 * var(--u))); width: max(136px, calc(176 * var(--u))); translate: -50% 0; }
+.bar .home { display: block; position: absolute; left: 50%; top: calc(var(--strip) + max(14px, 20 * var(--u))); width: max(136px, calc(176 * var(--u))); translate: -50% 0; }
 .bar .home img { position: static; width: 100%; translate: none; }
 .bar.shown .home { pointer-events: auto; }
 .menu [aria-current], .footer [aria-current] { font-weight: 500; }
@@ -64,7 +64,7 @@ main p.sub { font-weight: 400; }
   .named .words { padding-right: calc(var(--size) * 3.5 + max(28px, 64 * var(--u))); }
   .named .thread { display: block; position: absolute; z-index: 3; inset: 0; pointer-events: none; }
   .thread .pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
-  .x-bar { position: absolute; inset: 0 0 0 auto; display: grid; grid-template-rows: repeat(4, 1fr); pointer-events: auto; }
+  .x-bar { position: absolute; inset: var(--strip) 0 0 auto; display: grid; grid-template-rows: repeat(4, 1fr); pointer-events: auto; }
   .x-bar::after { content: ""; position: absolute; right: 0; top: 0; width: 4px; height: 25%; background: var(--blue); translate: 0 calc(var(--at, 0) * 100%); }
   .mark { display: grid; place-items: center; padding-right: calc(var(--size) * 1.15); color: #8a8784; font-size: var(--size); font-weight: 400; line-height: 1.15; text-align: center; text-decoration: none; transition: color .4s; }
   .mark span { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }
@@ -102,7 +102,7 @@ main p.sub { font-weight: 400; }
 @media (max-width: 599px) { .four { grid-template-columns: 1fr; } }
 
 /* Why we walk: the valley over the full width, its three reasons on one pane of the site's clear glass */
-.walk { scroll-margin-top: 0; }
+.walk { scroll-margin-top: calc(-1 * var(--strip)); }
 .walk-view { position: relative; display: grid; min-height: 100vh; min-height: 100svh; color: #fff; background: #26351a; }
 .walk-view > .pic { position: absolute; inset: 0; }
 .walk-view > .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(12 26 30 / .74), rgb(12 26 30 / .56) 36%, rgb(12 26 30 / .12) 68%, rgb(12 26 30 / 0)), linear-gradient(0deg, rgb(12 22 12 / .5), rgb(12 22 12 / 0) 46%); }

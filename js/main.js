@@ -50,7 +50,7 @@
   menu.addEventListener('cancel', e => { e.preventDefault(); closeMenu(); });
   menu.addEventListener('close', () => { menu.classList.remove('is-open'); root.classList.remove('locked'); root.style.paddingRight = ''; });
   menu.addEventListener('click', e => {
-    if (e.target === menu && e.clientX > menu.getBoundingClientRect().right) closeMenu();
+    if (e.target === menu && (e.clientX > menu.getBoundingClientRect().right || e.clientY < menu.getBoundingClientRect().top)) closeMenu();
     if (e.target.closest('nav a')) closeMenu(); /* the link itself then takes the page to its section */
   });
 
@@ -84,6 +84,10 @@
     if (y < hero.offsetHeight * .3 || risen < -4) showBar(false);
     else if (risen > 24) showBar(true);
   }, { passive: true });
+
+  /* The bar with the four names: darker below the banner, where the page is white. */
+  const resorts = document.querySelector('.resorts');
+  new IntersectionObserver(([e]) => resorts.classList.toggle('off-banner', !e.isIntersecting), { rootMargin: '0px 0px -95%' }).observe(hero);
 
   /* Cookie notice: shown until the visitor answers it, and remembered on this device. */
   const cookies = document.querySelector('.cookies');
@@ -321,7 +325,7 @@
     let top = 0, stay = 1, on = 0, held = false, width = 0, due = false, was = null, aim = null, aimTimer;
 
     const layout = () => {
-      const H = innerHeight, small = innerWidth < 900;
+      const H = innerHeight, S = resorts.offsetHeight, small = innerWidth < 900; /* S: the bar at the very top, which nothing may hide under */
       /* A phone's address bar changes the height all the time: nothing to do then. */
       if (small && width === innerWidth) return;
       const x = was ?? -section.getBoundingClientRect().top - top, old = held && x > 0 && x < stay * slides.length ? x / stay : null;
@@ -329,9 +333,9 @@
       section.classList.add('tour');
       const fits = () => small
         ? slides.every(s => s.firstElementChild.scrollHeight <= s.clientHeight + 1)
-        : last.offsetTop + last.offsetHeight - title.offsetTop <= H - 40;
+        : last.offsetTop + last.offsetHeight - title.offsetTop <= H - S - 40;
       /* Phones: the heading and its text scroll by, then the picture holds. */
-      const above = Math.round(lead.getBoundingClientRect().bottom - root.getBoundingClientRect().top);
+      const above = Math.round(lead.getBoundingClientRect().bottom - root.getBoundingClientRect().top) - S;
       if (small) set('--top', above);
       let k = 1;
       set('--k', k);
@@ -344,7 +348,7 @@
       if (!small) {
         /* Too short even so: let the heading go, but never the ball path. */
         const from = root.offsetTop + title.offsetTop, to = root.offsetTop + last.offsetTop + last.offsetHeight;
-        top = Math.max(0, held ? from - (H - to + from) / 2 : to - H + 14);
+        top = Math.max(0, held ? from - S - (H - S - to + from) / 2 : to - H + 14);
         held = top < Math.min(innerWidth, 2400) / 1920 * 205;
       }
       section.classList.toggle('tour', held);
