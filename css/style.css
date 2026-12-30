@@ -69,14 +69,14 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .contact { right: max(24px, calc(95 * var(--u))); display: flex; align-items: center; gap: max(20px, calc(45 * var(--u))); font-size: max(16px, calc(16 * var(--u))); letter-spacing: .13em; white-space: nowrap; }
 .contact a, .menu a { color: inherit; text-decoration: none; }
 .contact .tel { display: inline-flex; align-items: center; min-height: 44px; }
-/* Every button with words on it, in Shafeeq's proportions: the space beside the label is 80% of the height, the corners 16%. The label's capitals take about 27% of the height; Poppins Medium in title case. Filled = book, outlined = read more. The label keeps the size of the text around it, never under 16px.
+/* Every button with words on it, in Shafeeq's proportions: the space beside the label is 80% of the height, the corners 16%. The label's capitals take about 27% of the height; Poppins Medium in title case. Outlined, and filled on hover; only the closing "Plan Your Stay" is filled from the start. The label keeps the size of the text around it, never under 16px.
    The label is centered by its capitals, a hair higher because of the letters that hang below the line. On hover the label glides aside and an arrow comes in, so that both together stay in the middle. */
 .book, .plan, .cookies button { --h: 48px; --pad: calc(var(--h) * .8); --move: 0; position: relative; min-height: var(--h); justify-content: center; padding: 0 var(--pad); border-radius: calc(var(--h) * .16); font-weight: 500; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background .35s, color .35s, border-color .35s, scale .2s; }
 .button-text { display: block; text-box: trim-both cap alphabetic; translate: calc(var(--move) * -.675em) -.02em; transition: translate .45s var(--soft); }
 :is(.book, .plan)::after { content: ""; position: absolute; top: 50%; right: calc(var(--pad) - .675em); width: .9em; height: .9em; margin-top: -.45em; background: currentColor; -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; opacity: var(--move); translate: calc((1 - var(--move)) * -.7em) 0; transition: opacity .3s, translate .45s var(--soft); }
 :is(.book, .plan):focus-visible { --move: 1; }
 :is(.book, .plan, .cookies button):active { scale: .97; }
-.contact .book { --h: 44px; display: flex; align-items: center; background: #fff; color: var(--ink); font-size: max(16px, calc(16 * var(--u))); letter-spacing: 0; }
+.contact .book { --h: 44px; display: flex; align-items: center; border: 1.5px solid #fff; color: #fff; font-size: max(16px, calc(16 * var(--u))); letter-spacing: 0; }
 .contact .book:focus-visible { outline-color: #fff; }
 .contact .tel:hover { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
 .menu a:is(:hover, :focus-visible) { font-weight: 600; }
@@ -395,7 +395,8 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .plan:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
   .plan.light:hover { background: #fff; border-color: #fff; color: var(--ink); }
   .plan.main:hover { background: var(--blue); border-color: var(--blue); color: var(--ink); }
-  :is(.contact .book, .cookies button):hover { background: var(--blue); }
+  .contact .book:hover { background: #fff; color: var(--ink); }
+  .cookies button:hover { background: var(--blue); }
 }
 
 /* The foot of the page. */
