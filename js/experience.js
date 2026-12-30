@@ -1,74 +1,78 @@
-/* The Golf Experience: the four steps in their box, and the pictures that open their lists.
-   Loaded before main.js, which looks after the header, menu, cookie notice and the entrances (data-in). */
+/* The Golf Experience: the four chapters that rise over one another, and the golf ball that rolls from one to the next.
+   Everything follows the scroll position directly; nothing holds the page or moves by itself. Loaded before main.js, which looks
+   after the header, menu, cookie notice, the entrances (data-in) and the frosted picture cards. */
 (() => {
-  const root = document.documentElement;
-  const section = document.querySelector('.expect'), box = section.querySelector('.box'), stage = section.querySelector('.x-hold');
-  const steps = [...section.querySelectorAll('.step')], views = [...section.querySelectorAll('.view')];
-  const wide = matchMedia('(min-width: 900px)');
-  root.classList.add('live');
-  let on = -1, due = false;
+  const box = document.querySelector('.chapters');
+  const chapters = [...box.querySelectorAll('.chapter')], marks = [...box.querySelectorAll('.mark')];
+  const ball = box.querySelector('.roll'), track = box.querySelector('.x-line');
+  const wide = matchMedia('(min-width: 900px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const STOPS = [0, .31, .62, .9]; // where the marks sit on the line; the hole is at 1
+  marks.forEach((m, n) => m.style.setProperty('--y', STOPS[n] * 100 + '%'));
+  const clamp = x => Math.min(1, Math.max(0, x));
+  let hold = 0, tall = 0, long = 0, goal = 0, at = 0, frame = 0;
 
-  const show = k => {
-    if (k === on) return;
-    on = k;
-    steps.forEach((s, n) => {
-      s.classList.toggle('now', n === k);
-      s.classList.toggle('far1', n - k === 2);
-      s.classList.toggle('far2', n - k === 3);
-      s.querySelector('button').setAttribute('aria-expanded', String(n === k));
-    });
-    views.forEach((v, n) => v.classList.toggle('on', n <= k));
-  };
-
-  /* The box is as tall as its longest step needs, so it never changes its size. Then: does it fit into the window? */
   const measure = () => {
-    if (!wide.matches) return;
-    const list = section.querySelector('.path'), css = getComputedStyle(list);
-    const names = 3 * 46, need = Math.max(...steps.map(s => s.querySelector('.fold > div').scrollHeight));
-    box.style.setProperty('--tall', Math.ceil(need + names + 30 + parseFloat(css.paddingTop) + parseFloat(css.paddingBottom)) + 'px');
-    section.classList.remove('free');
-    section.classList.toggle('free', stage.firstElementChild.offsetHeight > innerHeight - 8);
-    tick();
+    box.classList.remove('stack');
+    tall = innerHeight;
+    const fits = chapters.every(c => c.querySelector('.words > div').offsetHeight + 72 <= tall);
+    if (!wide.matches || calm.matches || !fits) return;
+    box.classList.add('stack');
+    hold = tall * .32;
+    long = track.offsetHeight;
+    follow();
+    at = goal;
+    paint();
   };
-  const run = () => section.offsetHeight - innerHeight;
-  const tick = () => {
-    due = false;
-    if (!wide.matches || section.classList.contains('free')) return show(Math.max(on, 0));
-    const p = Math.min(1, Math.max(0, -section.getBoundingClientRect().top / Math.max(1, run())));
-    show(Math.min(3, Math.floor(p * 4)));
+  const paint = () => {
+    const drop = clamp((at - .975) / .025), y = at * long;
+    ball.style.transform = `translateY(${y}px) rotate(${y / 16}rad) scale(${1 - drop * .45})`;
+    ball.style.opacity = 1 - drop;
+    track.style.setProperty('--at', at);
+    marks.forEach((m, n) => m.classList.toggle('past', at > STOPS[n] - .01));
   };
-  const ask = () => { if (!due) { due = true; requestAnimationFrame(tick); } };
-  addEventListener('scroll', ask, { passive: true });
+  /* The ball runs a little behind the page, as if it had weight. */
+  const roll = () => {
+    at += (goal - at) * .14;
+    if (Math.abs(goal - at) < .0004) at = goal;
+    paint();
+    frame = at === goal ? 0 : requestAnimationFrame(roll);
+  };
+  const follow = () => {
+    const past = -box.getBoundingClientRect().top, turn = tall + hold;
+    chapters.forEach((c, n) => {
+      const i = clamp((past - (n - 1) * turn - hold) / tall);
+      c.style.setProperty('--in', i);
+      c.style.setProperty('--on', clamp((past - n * turn) / hold));
+      c.style.setProperty('--out', n < 3 ? clamp((past - n * turn - hold) / tall) : 0);
+      c.inert = n < 3 && past >= (n + 1) * turn - 1;
+    });
+    /* A quarter of each way while a chapter is read, the rest while the next one comes up. */
+    const n = Math.min(3, Math.max(0, Math.floor(past / turn))), rest = past - n * turn;
+    const read = clamp(rest / hold), rise = clamp((rest - hold) / tall), next = STOPS[n + 1] ?? 1;
+    goal = past <= 0 ? 0 : STOPS[n] + (next - STOPS[n]) * (n === 3 ? clamp(rest / (hold * .8)) : read * .22 + rise * .78);
+  };
+  addEventListener('scroll', () => {
+    if (!box.classList.contains('stack')) return;
+    follow();
+    frame ||= requestAnimationFrame(roll);
+  }, { passive: true });
   addEventListener('resize', measure);
+  calm.addEventListener('change', measure);
   document.fonts?.ready.then(measure);
-
-  steps.forEach((s, k) => s.querySelector('button').addEventListener('click', () => {
-    if (section.classList.contains('free')) show(k);
-    else scrollTo({ top: section.getBoundingClientRect().top + scrollY + run() * (k + .5) / 4 });
+  marks.forEach((m, n) => m.addEventListener('click', e => {
+    e.preventDefault();
+    scrollTo({ top: box.getBoundingClientRect().top + scrollY + n * (tall + hold) + 2 });
   }));
 
   /* Have the pictures ready before their turn. */
   const near = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting || !wide.matches) return;
+    if (!e.isIntersecting) return;
     near.disconnect();
-    views.forEach(v => { v.querySelector('img').loading = 'eager'; });
+    chapters.forEach(c => { c.querySelector('img').loading = 'eager'; });
   }, { rootMargin: '100% 0px' });
-  near.observe(section);
-
-  /* What the stay includes: one list at a time, on hover, on a tap or by keyboard. */
-  const tiles = [...document.querySelectorAll('.tile')];
-  const light = t => tiles.forEach(x => {
-    x.classList.toggle('shows', x === t);
-    x.querySelector('button').setAttribute('aria-expanded', String(x === t));
-  });
-  tiles.forEach(t => {
-    const button = t.querySelector('button');
-    button.addEventListener('click', () => light(t));
-    button.addEventListener('focus', () => light(t));
-    button.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') light(t); });
-  });
+  near.observe(box);
 
   /* Number the parts that arrive one after another. */
-  document.querySelectorAll('.rise, .fold > div, .tiles').forEach(g => [...g.children].forEach((el, n) => el.style.setProperty('--n', n)));
+  document.querySelectorAll('.rise').forEach(g => [...g.children].forEach((el, n) => el.style.setProperty('--n', n)));
   measure();
 })();
