@@ -59,16 +59,21 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 
 /* The row at the top of the banner: menu on the left, phone number and booking on the right, level with each other */
 .burger, .contact, .close { --row: calc(62 * var(--u) + max(190px, 260 * var(--u)) * .245 - 22px); /* on the middle line of the logo */ position: absolute; z-index: 2; top: var(--row); min-height: 44px; }
-.burger, .close { left: max(24px, calc(95 * var(--u))); display: flex; align-items: center; justify-content: flex-start; gap: max(12px, calc(16 * var(--u))); font-size: max(14px, calc(16 * var(--u))); font-weight: 200; letter-spacing: .17em; text-transform: uppercase; }
+.burger, .close { left: max(24px, calc(95 * var(--u))); display: flex; align-items: center; justify-content: flex-start; gap: max(12px, calc(16 * var(--u))); font-size: max(16px, calc(16 * var(--u))); font-weight: 200; letter-spacing: .17em; text-transform: uppercase; }
 .burger svg, .close svg { flex: none; overflow: visible; stroke-width: 1.8; stroke-linecap: butt; }
 .burger svg { width: max(28px, calc(32 * var(--u))); }
 .close svg { width: max(20px, calc(22 * var(--u))); margin-left: calc(5 * var(--u)); }
 .close svg path { vector-effect: non-scaling-stroke; }
 .contact, .menu { font-weight: 300; }
-.contact { right: max(24px, calc(95 * var(--u))); display: flex; align-items: center; gap: max(20px, calc(45 * var(--u))); font-size: max(14px, calc(16 * var(--u))); letter-spacing: .13em; white-space: nowrap; }
+.contact { right: max(24px, calc(95 * var(--u))); display: flex; align-items: center; gap: max(20px, calc(45 * var(--u))); font-size: max(16px, calc(16 * var(--u))); letter-spacing: .13em; white-space: nowrap; }
 .contact a, .menu a { color: inherit; text-decoration: none; }
-.book { display: flex; align-items: center; min-height: max(36px, calc(38 * var(--u))); padding: 0 calc(1em - .13em) 0 1em; border: 1px solid rgb(255 255 255 / .9); border-radius: 7px; text-transform: uppercase; transition: background .3s, color .3s; }
-.contact .book:hover { background: #fff; color: var(--ink); }
+.contact .tel { display: inline-flex; align-items: center; min-height: 44px; }
+/* Every button with words on it: Poppins Medium in title case. Filled = book, outlined = read more. The label keeps the size of the text around it, never under 16px. */
+.book, .plan, .cookies button { font-weight: 500; letter-spacing: .01em; text-decoration: none; transition: background .25s, color .25s, border-color .25s, scale .15s; }
+:is(.book, .plan[href], .cookies button):active { scale: .97; }
+.contact .book { display: flex; align-items: center; min-height: 44px; padding: 0 1.4em; border-radius: 12px; background: #fff; color: var(--ink); font-size: max(16px, calc(16 * var(--u))); }
+.contact .book:hover { background: #e4e6df; }
+.contact .book:focus-visible { outline-color: #fff; }
 .contact .tel:hover { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
 .menu a:is(:hover, :focus-visible) { font-weight: 600; }
 .by-pointer :is(.burger, .close):focus-visible { outline: 0; } /* the focus ring is for the keyboard: the menu moves the focus to its first button by itself */
@@ -111,9 +116,9 @@ html.anim .menu.is-open li { translate: 0 0; }
    white parts so its text stays readable. */
 .cookies { position: fixed; z-index: 5; right: max(24px, calc(95 * var(--u))); bottom: max(68px, calc(76 * var(--u))); width: max(216px, calc(235 * var(--u))); padding: max(16px, calc(17 * var(--u))) max(18px, calc(20 * var(--u))) max(18px, calc(21 * var(--u))); border: 1.5px solid transparent; border-radius: 18px; color: #fff; font-size: max(15px, calc(18 * var(--u))); font-weight: 200; line-height: 1.2; text-shadow: 0 0 10px rgb(0 0 0 / .35); transition: opacity .4s, translate .5s, background-color .5s; }
 .cookies[hidden] { display: none; }
-.cookies button { position: relative; display: inline-block; min-height: 30px; margin-top: 12px; padding: 0 11px; border-radius: 5px; background: #fff; color: #343d0f; font-size: max(14px, calc(15.2 * var(--u))); font-weight: 400; line-height: 30px; }
-.cookies button::before { content: ""; position: absolute; inset: -8px; } /* a comfortable target for a finger */
-.cookies button:hover { background: #eef0e6; }
+.cookies button { position: relative; display: inline-block; min-height: 40px; margin-top: 14px; padding: 0 1.1em; border-radius: 11px; background: #fff; color: var(--ink); font-size: max(16px, calc(16 * var(--u))); line-height: 40px; text-shadow: none; }
+.cookies button::before { content: ""; position: absolute; inset: -4px; } /* a comfortable target for a finger */
+.cookies button:hover { background: #e4e6df; }
 .cookies.off-banner { background-color: rgb(34 42 28 / .86); }
 .cookies.leaving, .anim .cookies.arriving { opacity: 0; translate: 0 16px; }
 
@@ -375,12 +380,16 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
 @media (max-width: 999px) {
   .closing .call { font-size: min(13px, 3.5vw); } /* still one line on a phone */
 }
-.plan { display: inline-flex; align-items: center; min-height: 52px; margin-top: calc(34 * var(--u)); padding: 0 2em; border: 1.5px solid currentColor; border-radius: 14px; color: var(--ink); text-transform: uppercase; text-decoration: none; transition: background .3s, color .3s; }
-.plan[href]:hover { background: var(--ink); color: #fff; }
+.plan { display: inline-flex; align-items: center; justify-content: center; min-height: max(52px, calc(52 * var(--u))); margin-top: calc(34 * var(--u)); padding: 0 1.6em; border: 1.5px solid currentColor; border-radius: 14px; color: var(--ink); font-size: max(16px, calc(18 * var(--u))); white-space: nowrap; }
+.plan.main { background: var(--ink); border-color: var(--ink); color: #fff; }
+.plan.main:hover { background: #45413d; border-color: #45413d; }
+.plan:focus-visible { outline-color: currentColor; }
+.plan.main:focus-visible { outline-color: var(--ink); }
+.plan[href]:not(.main):hover { background: var(--ink); color: #fff; }
 .plan:not([href]) { cursor: default; }
-.plan.light { min-height: 46px; padding-inline: min(2em, 6vw); white-space: nowrap; margin-top: calc(20 * var(--u)); color: #fff; }
+.plan.light { margin-top: calc(20 * var(--u)); color: #fff; }
 .plans { display: flex; flex-wrap: wrap; gap: 14px; margin-top: calc(34 * var(--u)); }
-.plans .plan { margin-top: 0; padding-inline: 1.5em; white-space: nowrap; }
+.plans .plan { margin-top: 0; }
 
 /* The foot of the page. */
 .footer { position: relative; overflow: hidden; margin-top: calc(20 * var(--u)); background: #2d2d2d; color: #fff; }
@@ -546,6 +555,11 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .steps { right: 4px; }
   .steps button { width: 40px; }
 }
+/* Not enough room for the phone number beside the logo: it moves into the menu */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .contact .tel { display: none; }
+  .menu > .tel { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 24px max(24px, calc(95 * var(--u))); letter-spacing: .1em; }
+}
 }
 @media (max-width: 460px) {
   .card ul { columns: 1; }
@@ -554,6 +568,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
 @media (max-width: 1150px) {
   .cookies { inset: auto 12px 12px; width: fit-content; max-width: calc(100% - 24px); margin: 0 auto; display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 18px; line-height: 1.3; }
   .cookies button { flex: none; margin: 0; }
+  @media (max-width: 379px) { .cookies { gap: 10px; padding-left: 14px; font-size: 14px; } .cookies button { padding: 0 .8em; } }
   /* The banner's text and pause button make room for the notice until it is answered */
   :is(.hero h1, .discover, .hero .motion, .cue) { transition: margin .5s, height .5s; }
   .has-cookies :is(.hero h1, .discover, .hero .motion) { margin-bottom: 62px; }
