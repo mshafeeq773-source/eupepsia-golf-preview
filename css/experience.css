@@ -50,34 +50,25 @@ main p.sub { font-weight: 400; }
 @media (min-width: 900px) {
   .chapter { min-height: calc(700 * var(--u)); }
   .chapter:nth-of-type(even) .pic { order: 2; }
-  .chapter:nth-of-type(even) .words { justify-content: end; padding-inline: max(32px, calc(110 * var(--u))) max(56px, calc(120 * var(--u))); }
-  .stack .chapter { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; margin-bottom: var(--hold); }
-  .stack .chapter:last-of-type { margin-bottom: 0; }
+  .chapter:nth-of-type(even) .words { padding-inline: var(--edge) max(48px, calc(80 * var(--u))); } /* in line with the first name of the bar */
+  .stack .chapter { position: sticky; top: 0; height: calc(100vh - var(--foot)); height: calc(100svh - var(--foot)); min-height: 0; margin-bottom: calc(var(--hold) + var(--foot)); }
+  .stack .chapter:last-of-type { margin-bottom: var(--foot); }
   .stack .last { height: var(--hold); }
-  .chapters { --hold: 32vh; }
+  .chapters { --hold: 32vh; --foot: max(64px, calc(84 * var(--u))); --edge: max(32px, calc((100vw - max(1100px, 1520 * var(--u))) / 2)); /* the margin of .wrap */ }
   /* The picture is uncovered where it stands; the text comes up with the page. What lies below sinks back a little and darkens. */
   .stack .chapter .pic { translate: 0 calc(var(--out, 0) * -9%); }
   .stack .chapter .pic img { translate: 0 calc((var(--in, 1) - 1) * 62%); scale: calc(1.09 - var(--in, 1) * .06 - var(--on, 0) * .03); }
   .stack .chapter .pic::after { content: ""; position: absolute; inset: 0; background: #14180f; opacity: calc(var(--out, 0) * .45); }
   .stack .words > div { translate: 0 calc((1 - var(--in, 1)) * 8vh - var(--out, 0) * 9vh); opacity: calc(1 - var(--out, 0) * .75); }
-  /* The line between picture and text, its four marks, the hole and the ball */
+  /* The section bar: the four names below the chapters, each under a thin line that fills while its chapter is read */
   .stack .thread { display: block; position: absolute; z-index: 3; inset: 0; pointer-events: none; }
   .thread .pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
-  .x-line { position: absolute; left: 50%; top: 16%; bottom: 13%; width: 0; }
-  .x-line::before, .x-done { content: ""; position: absolute; left: -1px; top: 0; width: 2px; height: 100%; background: rgb(255 255 255 / .95); box-shadow: 0 0 0 .5px rgb(20 40 50 / .22); }
-  .x-done { background: var(--blue); box-shadow: none; transform-origin: 0 0; scale: 1 var(--at, 0); }
-  .mark { position: absolute; left: -22px; top: var(--y); width: 44px; height: 44px; margin-top: -22px; pointer-events: auto; }
-  .mark::before { content: ""; position: absolute; inset: 15px; box-sizing: border-box; border: 2px solid var(--blue); border-radius: 50%; background: #fff; transition: background .4s, scale .4s; }
-  .mark.past::before { background: var(--blue); }
-  .mark:hover::before { scale: 1.25; }
-  .mark:last-of-type::before { opacity: 0; }
-  .mark span { position: absolute; left: 44px; top: 50%; translate: -8px -50%; padding: .5em .9em; border-radius: 6px; background: #fff; color: var(--ink); box-shadow: 0 4px 18px rgb(20 30 20 / .18); font-size: 16px; line-height: 1.2; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity .3s, translate .3s, visibility 0s .3s; }
-  .mark:is(:hover, :focus-visible) span { opacity: 1; visibility: visible; translate: 0 -50%; transition-delay: 0s; }
-  .flag { position: absolute; left: -30px; top: 100%; width: 60px; height: 92px; margin-top: -83px; overflow: visible; }
-  .flag .pole { stroke: #fff; stroke-width: 2.4; fill: none; filter: drop-shadow(0 0 1px rgb(0 0 0 / .4)); }
-  .flag .cloth { fill: var(--blue); }
-  .flag ellipse { fill: #23281c; stroke: #fff; stroke-width: 1.5; }
-  .roll { position: absolute; left: -16px; top: 0; width: 32px; height: 32px; margin-top: -16px; border-radius: 50%; filter: drop-shadow(0 3px 5px rgb(0 0 0 / .32)); will-change: transform; }
+  .x-bar { position: absolute; inset: auto 0 0; height: var(--foot); display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(28 * var(--u)); padding-inline: var(--edge); background: #fff; pointer-events: auto; }
+  .mark { position: relative; display: flex; align-items: center; padding-top: calc(var(--foot) * .22); color: #66625e; font-size: max(15px, calc(18 * var(--u))); font-weight: 300; line-height: 1.2; white-space: nowrap; text-decoration: none; transition: color .4s; }
+  .mark::before, .mark::after { content: ""; position: absolute; left: 0; top: calc(var(--foot) * .26); width: 100%; height: 2px; background: #dcdad8; }
+  .mark::after { background: var(--blue); transform-origin: 0 0; scale: var(--fill, 0) 1; }
+  .mark:is(:hover, [aria-current]) { color: var(--ink); }
+  .mark[aria-current] { font-weight: 400; }
 }
 
 /* What the stay includes */
