@@ -69,14 +69,14 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .contact { right: max(24px, calc(95 * var(--u))); display: flex; align-items: center; gap: max(20px, calc(45 * var(--u))); font-size: max(16px, calc(16 * var(--u))); letter-spacing: .13em; white-space: nowrap; }
 .contact a, .menu a { color: inherit; text-decoration: none; }
 .contact .tel { display: inline-flex; align-items: center; min-height: 44px; }
-/* Every button with words on it: a full pill, Poppins Medium in title case. Filled = book, outlined = read more. The label keeps the size of the text around it, never under 16px.
+/* Every button with words on it, in Shafeeq's proportions: the space beside the label is 80% of the height, the corners 16%. The label's capitals take about 27% of the height; Poppins Medium in title case. Filled = book, outlined = read more. The label keeps the size of the text around it, never under 16px.
    The label is centered by its capitals, a hair higher because of the letters that hang below the line. On hover the label glides aside and an arrow comes in, so that both together stay in the middle. */
-.book, .plan, .cookies button { --pad: 1.9em; --move: 0; position: relative; justify-content: center; padding: 0 var(--pad); border-radius: 999px; font-weight: 500; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background .35s, color .35s, border-color .35s, scale .2s; }
+.book, .plan, .cookies button { --h: 48px; --pad: calc(var(--h) * .8); --move: 0; position: relative; min-height: var(--h); justify-content: center; padding: 0 var(--pad); border-radius: calc(var(--h) * .16); font-weight: 500; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background .35s, color .35s, border-color .35s, scale .2s; }
 .button-text { display: block; text-box: trim-both cap alphabetic; translate: calc(var(--move) * -.675em) -.02em; transition: translate .45s var(--soft); }
 :is(.book, .plan)::after { content: ""; position: absolute; top: 50%; right: calc(var(--pad) - .675em); width: .9em; height: .9em; margin-top: -.45em; background: currentColor; -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; opacity: var(--move); translate: calc((1 - var(--move)) * -.7em) 0; transition: opacity .3s, translate .45s var(--soft); }
 :is(.book, .plan):focus-visible { --move: 1; }
 :is(.book, .plan, .cookies button):active { scale: .97; }
-.contact .book { --pad: 1.7em; display: flex; align-items: center; min-height: 44px; background: #fff; color: var(--ink); font-size: max(16px, calc(16 * var(--u))); letter-spacing: 0; }
+.contact .book { --h: 44px; display: flex; align-items: center; background: #fff; color: var(--ink); font-size: max(16px, calc(16 * var(--u))); letter-spacing: 0; }
 .contact .book:focus-visible { outline-color: #fff; }
 .contact .tel:hover { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
 .menu a:is(:hover, :focus-visible) { font-weight: 600; }
@@ -120,7 +120,7 @@ html.anim .menu.is-open li { translate: 0 0; }
    white parts so its text stays readable. */
 .cookies { position: fixed; z-index: 5; right: max(24px, calc(95 * var(--u))); bottom: max(68px, calc(76 * var(--u))); width: max(216px, calc(235 * var(--u))); padding: max(16px, calc(17 * var(--u))) max(18px, calc(20 * var(--u))) max(18px, calc(21 * var(--u))); border: 1.5px solid transparent; border-radius: 18px; color: #fff; font-size: max(15px, calc(18 * var(--u))); font-weight: 200; line-height: 1.2; text-shadow: 0 0 10px rgb(0 0 0 / .35); transition: opacity .4s, translate .5s, background-color .5s; }
 .cookies[hidden] { display: none; }
-.cookies button { --pad: 1.3em; display: inline-flex; align-items: center; min-height: 40px; margin-top: 14px; background: #fff; color: var(--ink); font-size: max(16px, calc(16 * var(--u))); text-shadow: none; }
+.cookies button { --h: 40px; display: inline-flex; align-items: center; margin-top: 14px; background: #fff; color: var(--ink); font-size: max(16px, calc(16 * var(--u))); text-shadow: none; }
 .cookies button::before { content: ""; position: absolute; inset: -4px; } /* a comfortable target for a finger */
 .cookies.off-banner { background-color: rgb(34 42 28 / .86); }
 .cookies.leaving, .anim .cookies.arriving { opacity: 0; translate: 0 16px; }
@@ -383,7 +383,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
 @media (max-width: 999px) {
   .closing .call { font-size: min(13px, 3.5vw); } /* still one line on a phone */
 }
-.plan { --pad: min(1.9em, 6vw); display: inline-flex; align-items: center; min-height: max(52px, calc(52 * var(--u))); margin-top: calc(34 * var(--u)); border: 1.5px solid currentColor; color: var(--ink); font-size: max(16px, calc(18 * var(--u))); cursor: pointer; }
+.plan { --h: max(48px, calc(48 * var(--u))); --pad: min(var(--h) * .8, 7vw); display: inline-flex; align-items: center; margin-top: calc(34 * var(--u)); border: 1.5px solid currentColor; color: var(--ink); font-size: max(16px, calc(18 * var(--u))); cursor: pointer; }
 .plan.main { background: var(--ink); border-color: var(--ink); color: #fff; }
 .plan:focus-visible { outline-color: currentColor; }
 .plan.main:focus-visible { outline-color: var(--ink); }
@@ -574,7 +574,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
 /* Where the notice would reach the banner's text it becomes a low bar along the foot of the window instead */
 @media (max-width: 1150px) {
   .cookies { inset: auto 12px 12px; width: fit-content; max-width: calc(100% - 24px); margin: 0 auto; display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 18px; line-height: 1.3; }
-  .cookies button { flex: none; margin: 0; }
+  .cookies button { --pad: 1.3em; flex: none; margin: 0; }
   @media (max-width: 379px) { .cookies { gap: 10px; padding-left: 14px; font-size: 14px; } .cookies button { --pad: 1em; } }
   /* The banner's text and pause button make room for the notice until it is answered */
   :is(.hero h1, .discover, .hero .motion, .cue) { transition: margin .5s, height .5s; }
