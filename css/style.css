@@ -197,7 +197,8 @@ html.anim .menu.is-open li { translate: 0 0; }
 .arc-narrow { display: none; }
 .journey-body { position: relative; z-index: 2; padding: calc(60 * var(--u)) 0 calc(235 * var(--u)); min-height: calc(1129 * var(--u)); }
 .journey h2 { color: #fff; margin-top: .35em; }
-.journey-head, .journey-lead { margin-left: 36.1%; }
+.journey-head, .journey-lead, .journey .plan { margin-left: 36.1%; }
+.journey-lead p + p { margin-top: .8em; }
 .journey-lead { margin-top: calc(272 * var(--u)); text-wrap: pretty; text-shadow: 0 0 12px rgb(20 42 60 / .7); }
 /* Only shown where the cards cannot follow the scrolling (see .tour). */
 .arrows { display: flex; justify-content: center; gap: calc(56 * var(--u)); margin: 14px 0 0 36.1%; }
@@ -224,8 +225,8 @@ html.anim .menu.is-open li { translate: 0 0; }
 /* From laptop size up the card is about 12% narrower than the design. Its right edge and its foot stay where they were. */
 @media (min-width: 1200px) {
   .journey-body { --in: min(30vw - 330px, 120 * var(--u)); padding-top: calc(125 * var(--u)); }
-  .journey .slides, .journey-lead, .arrows { margin-left: calc(36.1% + var(--in)); }
-  .journey-lead { margin-top: calc(143 * var(--u) + 50px); }
+  .journey .slides, .journey-lead, .journey .plan, .arrows { margin-left: calc(36.1% + var(--in)); }
+  .journey-lead { margin-top: calc(143 * var(--u) + 28px); }
   .card > div { padding: calc(34 * var(--u)) calc(26 * var(--u)) calc(30 * var(--u)) calc(40 * var(--u)); }
   .card p { margin: .6em 0 1em; }
 }
@@ -375,7 +376,11 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .closing .call { font-size: min(13px, 3.5vw); } /* still one line on a phone */
 }
 .plan { display: inline-flex; align-items: center; min-height: 52px; margin-top: calc(34 * var(--u)); padding: 0 2em; border: 1.5px solid currentColor; border-radius: 14px; color: var(--ink); text-transform: uppercase; text-decoration: none; transition: background .3s, color .3s; }
-.plan:hover { background: var(--ink); color: #fff; }
+.plan[href]:hover { background: var(--ink); color: #fff; }
+.plan:not([href]) { cursor: default; }
+.plan.light { min-height: 46px; padding-inline: min(2em, 6vw); white-space: nowrap; margin-top: calc(20 * var(--u)); color: #fff; }
+.plans { display: flex; flex-wrap: wrap; gap: 14px; margin-top: calc(34 * var(--u)); }
+.plans .plan { margin-top: 0; padding-inline: 1.5em; white-space: nowrap; }
 
 /* The foot of the page. */
 .footer { position: relative; overflow: hidden; margin-top: calc(20 * var(--u)); background: #2d2d2d; color: #fff; }
@@ -458,7 +463,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .arc-narrow { display: block; width: calc(390 * var(--m)); }
   .arc path { stroke-width: 1.5; }
   .journey-body { padding: 24px 0 64px; min-height: 0; }
-  .journey-head, .journey-lead, .journey .slides { margin-left: 0; }
+  .journey-head, .journey-lead, .journey .plan, .journey .slides { margin-left: 0; }
   .journey-lead { margin-top: 14px; line-height: 1.5; text-shadow: none; }
   .journey .slides { margin-top: calc(var(--scene) * .83 - 24px); }
   .arrows { margin: 8px 0 0; gap: 24px; }
@@ -497,7 +502,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .boutique .pic img { object-position: 42% 50%; }
   .closing { grid-template-columns: 1fr; gap: 40px; padding-bottom: 0; }
   .closing .pillars { min-height: 0; }
-  .plan { margin-top: 28px; }
+  .plan, .plans { margin-top: 28px; }
   .footer { margin-top: 72px; }
   .footer .wrap { grid-template-columns: repeat(6, 1fr); gap: 40px 24px; padding-block: 56px 24px; }
   .footer-logo, .explore { grid-column: 1 / -1; }
@@ -611,7 +616,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
 
   /* Waiting to scroll into view */
   .anim [data-in]:not(.in):is(.intro-text, .stay-text, .purpose > div, .tale-head, .tale-text) > *,
-  .anim :is(h2, p)[data-in]:not(.in), .anim .pillars:not(.in) li, .anim .pic[data-in]:not(.in) img, .anim .slides:not(.in) { opacity: 0; }
+  .anim :is(h2, p, .journey-lead)[data-in]:not(.in), .anim .pillars:not(.in) li, .anim .pic[data-in]:not(.in) img, .anim .slides:not(.in) { opacity: 0; }
   .anim .spaces .slides:not(.in) { background: none; }
 
   /* Text rises, headings unveil, pictures open like a curtain and settle */
@@ -766,7 +771,8 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
 }
 /* Journey told by scrolling (js/main.js adds "tour" when motion is on and the section fits the screen):
    heading, ball path and card stay put while the cards change and the ball flies on.
-   --top: how far the section scrolls before it holds; --k: makes the card smaller on short screens. */
+   --top: how far the section scrolls before it holds; --k: makes the card smaller on short screens;
+   --cta: on phones too short for the button as well, it waits this far below the screen and comes up at the end. */
 @media screen {
   .tour { overflow: clip; }
   .tour .arrows { display: none; }
@@ -777,11 +783,12 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
 @media screen and (max-width: 899px) {
   .tour { --m: calc(min(100vw, 66svh) / 390 * .8); } /* a smaller scene, so the golfer stands clear above the box */
   /* The heading and its text scroll by first (--top), then the picture and the box hold. */
-  .tour .hold { height: calc(100vh + var(--top, 0) * 1px); height: calc(100lvh + var(--top, 0) * 1px); }
+  .tour .hold { height: calc(100vh + var(--top, 0) * 1px + var(--cta, 0px)); height: calc(100lvh + var(--top, 0) * 1px + var(--cta, 0px)); }
   .tour .scene { top: calc(var(--top, 0) * 1px + 14px - 100 * var(--m)); }
   .tour .hold { background: linear-gradient(var(--sky) calc(var(--top, 0) * 1px + 16px), var(--grass) 0); }
-  .tour .journey-body { height: calc(100vh + var(--top, 0) * 1px); height: calc(100svh + var(--top, 0) * 1px); display: flex; flex-direction: column; padding: 24px 0 14px; }
+  .tour .journey-body { height: calc(100vh + var(--top, 0) * 1px + var(--cta, 0px)); height: calc(100svh + var(--top, 0) * 1px + var(--cta, 0px)); display: flex; flex-direction: column; padding: 24px 0 14px; }
   .tour :is(.journey-head, .journey-lead) { flex: none; }
+  .tour .plan { flex: none; align-self: flex-start; margin-top: calc(18px + var(--cta, 0px) * .2); }
   .tour .slides { margin-top: calc(303 * var(--m) + 20px); }
   .tour .slides { --t-card: calc(20px * var(--k, 1)); font-size: calc(16px * var(--k, 1)); flex: 0 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); }
   .tour .card > div { padding: 18px 20px 16px; }

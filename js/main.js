@@ -314,7 +314,7 @@
      Returns the function for the arrows, or nothing while the screen is too small to hold it. */
   const tour = (root, slides, show) => {
     const section = root.closest('.journey');
-    const title = root.querySelector('.journey-head'), lead = root.querySelector('.journey-lead'), cards = root.querySelector('.slides');
+    const title = root.querySelector('.journey-head'), lead = root.querySelector('.journey-lead'), cards = root.querySelector('.slides'), last = root.querySelector('.plan');
     const set = (k, v) => section.style.setProperty(k, v);
     let top = 0, stay = 1, on = 0, held = false, width = 0, due = false, was = null, aim = null, aimTimer;
 
@@ -327,19 +327,21 @@
       section.classList.add('tour');
       const fits = () => small
         ? slides.every(s => s.firstElementChild.scrollHeight <= s.clientHeight + 1)
-        : cards.offsetTop + cards.offsetHeight - title.offsetTop <= H - 40;
+        : last.offsetTop + last.offsetHeight - title.offsetTop <= H - 40;
       /* Phones: the heading and its text scroll by, then the picture holds. */
       const above = Math.round(lead.getBoundingClientRect().bottom - root.getBoundingClientRect().top);
       if (small) set('--top', above);
       let k = 1;
       set('--k', k);
+      set('--cta', '0px');
+      if (small && !fits()) set('--cta', '76px');
       const least = small ? .875 : .74;
       while (!fits() && k > least) set('--k', k = Math.max(least, k - .025));
       held = fits();
       top = small && held ? above : 0;
       if (!small) {
         /* Too short even so: let the heading go, but never the ball path. */
-        const from = root.offsetTop + title.offsetTop, to = root.offsetTop + cards.offsetTop + cards.offsetHeight;
+        const from = root.offsetTop + title.offsetTop, to = root.offsetTop + last.offsetTop + last.offsetHeight;
         top = Math.max(0, held ? from - (H - to + from) / 2 : to - H + 14);
         held = top < Math.min(innerWidth, 2400) / 1920 * 205;
       }
