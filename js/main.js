@@ -7,7 +7,7 @@
   const hero = document.querySelector('.hero');
   const video = hero.querySelector('video');
   const motion = hero.querySelector('.motion');
-  if (!calm.matches && !navigator.connection?.saveData) {
+  if (video && !calm.matches && !navigator.connection?.saveData) {
     const file = innerWidth / innerHeight <= 1 ? 'phone' : innerWidth < 900 ? '540' : '1080';
     let paused = false;
     video.src = `assets/video/hero-8-${file}.mp4`;
@@ -62,7 +62,9 @@
     const logo = new Image();
     logo.src = 'assets/img/logo.svg';
     logo.width = 298; logo.height = 146; logo.alt = '';
-    bar.append(hero.querySelector('.burger').cloneNode(true), logo, hero.querySelector('.contact').cloneNode(true));
+    const home = hero.querySelector('.home')?.cloneNode(); /* on the other pages the logo leads home */
+    home?.append(logo);
+    bar.append(hero.querySelector('.burger').cloneNode(true), home ?? logo, hero.querySelector('.contact').cloneNode(true));
     bar.inert = true;
     hero.after(bar);
   }
@@ -386,6 +388,7 @@
 
   /* The places to stay: two pictures side by side. The chosen one grows from its place until it fills the screen; the close
      button or Escape takes it back. */
+  if (document.querySelector('.duo')) {
   const duo = document.querySelector('.duo'), halves = [...duo.querySelectorAll('.half')], both = duo.querySelector('.both');
   let moving = false;
   /* The box of a half, and the place of its whole picture, cut-off parts included. */
@@ -503,10 +506,11 @@
       stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();
     }
   });
+  } /* .duo */
 
   /* On phones the journey picture starts below the text above it (--lead in css). */
-  const lead = document.querySelector('.journey-lead'), journey = lead.closest('.journey');
-  new ResizeObserver(() => journey.style.setProperty('--lead', `${Math.round(lead.getBoundingClientRect().bottom - journey.getBoundingClientRect().top)}px`)).observe(lead);
+  const lead = document.querySelector('.journey-lead'), journey = lead?.closest('.journey');
+  if (lead) new ResizeObserver(() => journey.style.setProperty('--lead', `${Math.round(lead.getBoundingClientRect().bottom - journey.getBoundingClientRect().top)}px`)).observe(lead);
 
   /* Sliders: buttons, arrow keys and swipe. */
   document.querySelectorAll('[data-slider]').forEach(root => {
@@ -566,7 +570,7 @@
 
   /* Nourishment: one picture at a time, the next one coming by itself while the section is on screen.
      The count pauses and plays; with reduced motion nothing moves by itself and the count shows the next picture. */
-  {
+  if (document.querySelector('.reel')) {
     const STAY = 5200;
     const reel = document.querySelector('.reel'), shots = [...reel.querySelectorAll('.shot')], count = reel.querySelector('.count');
     let at = 0, timer, shown = false, paused = !anim;
@@ -644,7 +648,7 @@
     grow.disconnect();
     purpose.classList.add('grown');
   }, { rootMargin: `${ABOVE} 0px -45% 0px` });
-  grow.observe(purpose);
+  if (purpose) grow.observe(purpose);
 
   /* The free height beside a picture, for its text to travel through (see "ride" in css). */
   const rides = [...document.querySelectorAll('.ride')].map(el => {
@@ -665,7 +669,7 @@
     launched = true;
     ball(hole, false, 2.6);
   }, { rootMargin: `${ABOVE} 0px -35% 0px` });
-  launch.observe(document.querySelector('.journey-lead'));
+  if (lead) launch.observe(lead);
 
   /* Drift tied to scrolling. Browsers that can do it in css (see "drift" there) do it more smoothly themselves. */
   const own = !CSS.supports('animation-timeline: view()');
