@@ -58,18 +58,23 @@ main p.sub { font-weight: 400; }
   .stack .chapter .pic img { translate: 0 calc((var(--in, 1) - 1) * 62%); scale: calc(1.09 - var(--in, 1) * .06 - var(--on, 0) * .03); }
   .stack .chapter .pic::after { content: ""; position: absolute; inset: 0; background: #14180f; opacity: calc(var(--out, 0) * .45); }
   .stack .words > div { translate: 0 calc((1 - var(--in, 1)) * 8vh - var(--out, 0) * 9vh); opacity: calc(1 - var(--out, 0) * 4); } /* gone before the next text comes up in its place */
-  /* The four names, one below the other at the right (.named, set in js where there is room): all pale, the current one dark with a small square that slides to it */
-  .named .chapter { grid-template-columns: 42fr 58fr; }
-  .named .words { padding: calc(40 * var(--u)) calc(95 * var(--u) + var(--names) + 48 * var(--u)) calc(40 * var(--u)) max(48px, calc(90 * var(--u))); }
-  .named .words > div { max-width: calc(var(--size) * 34); }
-  .chapters { --size: max(16px, calc(18 * var(--u))); --names: calc(var(--size) * 12.8); --row: calc(var(--size) * 2); }
+  /* The four names, upright along a thin black line at the right, as in Shafeeq's sketch (.named, set in js where there is room). The current one is blue;
+     the blue mark on the line moves on with the page (--at, 0 to 3). */
+  .chapters { --size: max(15px, calc(16 * var(--u))); --side: calc(95 * var(--u)); --rim: 2vh; --step: calc((100vh - 2 * var(--rim)) / 4); }
+  .named .words { padding-right: calc(var(--side) + var(--size) * 3.5 + max(28px, 64 * var(--u))); }
   .named .thread { display: block; position: absolute; z-index: 3; inset: 0; pointer-events: none; }
   .thread .pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
-  .x-bar { position: absolute; right: calc(95 * var(--u)); top: 50%; width: var(--names); translate: 0 -50%; pointer-events: auto; }
-  .x-bar::before { content: ""; position: absolute; left: 0; top: calc(var(--row) / 2 - 4px); width: 7px; height: 7px; background: var(--blue); translate: 0 calc(var(--now, 0) * var(--row)); transition: translate .5s var(--soft); }
-  .mark { display: block; padding-left: calc(var(--size) * 1.3); color: #716d69; font-size: var(--size); font-weight: 300; line-height: var(--row); white-space: nowrap; text-decoration: none; transition: color .4s; }
-  .mark:is(:hover, [aria-current]) { color: var(--ink); }
-  .mark[aria-current] { font-weight: 400; }
+  .x-bar { position: absolute; inset: 0 var(--side) 0 auto; padding-block: var(--rim); border-right: 1.5px solid #000; pointer-events: auto; }
+  .x-bar::after { content: ""; position: absolute; right: 0; top: var(--rim); width: 4px; height: calc(var(--step) * .8); background: var(--blue); translate: 0 calc(var(--step) * (var(--at, 0) + .1)); }
+  .mark { display: grid; place-items: center; height: var(--step); padding-right: calc(var(--size) * 1.15); color: #8a8784; font-size: var(--size); font-weight: 400; line-height: 1.15; text-align: center; text-decoration: none; transition: color .4s; }
+  .mark span { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }
+  .mark:hover { color: var(--ink); }
+  .mark[aria-current] { color: var(--blue); }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .chapters { --side: 24px; }
+  .chapter .words { padding-left: 36px; }
 }
 
 /* What the stay includes */

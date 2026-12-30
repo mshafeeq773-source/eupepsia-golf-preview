@@ -16,7 +16,7 @@
     const fits = () => chapters.every(c => c.querySelector('.words > div').offsetHeight + 56 <= tall);
     const still = wide.matches && !calm.matches;
     box.classList.toggle('stack', still);
-    box.classList.toggle('named', still && innerWidth >= 1200);
+    box.classList.toggle('named', still);
     if (!fits()) box.classList.remove('named');
     if (!fits()) box.classList.remove('stack');
     if (box.classList.contains('stack')) follow();
@@ -30,9 +30,10 @@
       c.style.setProperty('--out', n < 3 ? clamp((past - n * turn - hold) / tall) : 0);
       c.inert = n < 3 && past >= (n + 1) * turn - 1;
     });
-    /* The next name takes over when its chapter is halfway up. */
+    /* The mark stays at a name while its chapter is read and moves on with the next one; the names change halfway. */
+    const step = Math.min(3, Math.max(0, Math.floor(past / turn)));
+    bar.style.setProperty('--at', step < 3 ? step + clamp((past - step * turn - hold) / tall) : 3);
     const now = Math.min(3, Math.max(0, Math.floor((past + tall / 2) / turn)));
-    bar.style.setProperty('--now', now);
     marks.forEach((m, n) => n === now ? m.setAttribute('aria-current', 'step') : m.removeAttribute('aria-current'));
   };
   addEventListener('scroll', () => {
