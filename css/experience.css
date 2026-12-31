@@ -136,7 +136,7 @@
 .glass > div { padding: calc(30 * var(--u)) calc(44 * var(--u)) calc(34 * var(--u)); text-shadow: 0 0 14px rgb(0 0 0 / .4); }
 .glass > div + div { border-left: 1px solid rgb(255 255 255 / .3); }
 .glass h3 { margin-bottom: .5em; font-size: var(--t-card); line-height: 1.2; }
-.walk-notes { display: grid; grid-template-columns: 1fr 1fr; gap: calc(82 * var(--u)); padding-inline: calc(44 * var(--u)); text-shadow: 0 0 14px rgb(0 0 0 / .5); } /* on the picture, level with the words in the glass (Shafeeq) */
+.walk-notes { display: grid; grid-template-columns: 1fr 1fr; gap: calc(82 * var(--u)); text-shadow: 0 0 14px rgb(0 0 0 / .5); } /* on the picture, level with the left edge of the glass (Shafeeq) */
 .walk-notes p { max-width: 37em; }
 
 @media (max-width: 899px) {
