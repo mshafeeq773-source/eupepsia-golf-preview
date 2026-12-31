@@ -108,7 +108,7 @@
 .four h3 { font-size: max(22px, calc(31 * var(--u))); font-weight: 300; line-height: 1.16; }
 .four > li:nth-child(1) img { object-position: 44% 50%; }
 .four > li:nth-child(2) img { object-position: 52% 50%; }
-.four > li:nth-child(3) img { object-position: 25% 50%; }
+.four > li:nth-child(3) img { object-position: 69% 50%; }
 .four > li:nth-child(4) img { object-position: 68% 50%; }
 .four .more > div { font-weight: 300; line-height: 1.35; }
 .four .more p { padding-left: 1em; text-wrap: pretty; }
