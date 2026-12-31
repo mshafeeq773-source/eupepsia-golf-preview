@@ -40,7 +40,7 @@
 /* Introduction: the same layout as on the home page */
 @media (min-width: 900px) { .begin { grid-template-columns: 565fr 901fr; gap: calc(54 * var(--u)); padding-bottom: 0; } .begin .pic { min-height: calc(546 * var(--u)); } }
 .begin .pic { --amp: 1.5%; }
-.begin .pic img { object-position: 58% 50%; }
+.begin .pic img { object-position: 92% 50%; }
 .anim .begin .pic img { height: 104%; top: -2%; } /* a small drift, so the whole club stays in view */
 .begin .intro-text { margin-top: -.3em; }
 .begin h2 { margin: 0 0 .75em; }
