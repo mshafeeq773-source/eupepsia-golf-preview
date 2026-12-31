@@ -75,18 +75,19 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
   .resorts a { padding-inline: min(12px, 2.4vw); }
 }
 
-/* The row at the top of the banner: menu on the left, phone number and booking on the right, level with each other */
-.burger, .contact, .close { --row: calc(62 * var(--u) + max(190px, 260 * var(--u)) * .245 - 22px); /* on the middle line of the logo */ position: absolute; z-index: 2; top: calc(var(--strip) + var(--row)); min-height: 44px; }
+/* The row at the top of the banner: phone number on the left, booking on the right, level with each other.
+   Phones and small tablets have the menu on the left instead (the number does not fit beside the logo, so it is in the menu). */
+.burger, .phone, .contact, .close { --row: calc(62 * var(--u) + max(190px, 260 * var(--u)) * .245 - 22px); /* on the middle line of the logo */ position: absolute; z-index: 2; top: calc(var(--strip) + var(--row)); min-height: 44px; }
 .menu .close { top: var(--row); } /* the menu itself starts below the bar */
-.burger, .close { left: max(24px, calc(95 * var(--u))); display: flex; align-items: center; justify-content: flex-start; gap: max(12px, calc(16 * var(--u))); font-size: max(16px, calc(16 * var(--u))); font-weight: 200; letter-spacing: .17em; text-transform: uppercase; }
+.burger, .phone, .close { left: max(24px, calc(95 * var(--u))); display: flex; align-items: center; justify-content: flex-start; gap: max(12px, calc(16 * var(--u))); font-size: max(16px, calc(16 * var(--u))); font-weight: 200; letter-spacing: .17em; text-transform: uppercase; }
 .burger svg, .close svg { flex: none; overflow: visible; stroke-width: 1.8; stroke-linecap: butt; }
 .burger svg { width: max(28px, calc(32 * var(--u))); }
 .close svg { width: max(20px, calc(22 * var(--u))); margin-left: calc(5 * var(--u)); }
 .close svg path { vector-effect: non-scaling-stroke; }
-.contact, .menu { font-weight: 300; }
-.contact { right: max(24px, calc(95 * var(--u))); display: flex; align-items: center; gap: max(20px, calc(45 * var(--u))); font-size: max(16px, calc(16 * var(--u))); letter-spacing: .13em; white-space: nowrap; }
+.phone, .menu { font-weight: 300; }
+.phone { color: inherit; letter-spacing: .13em; text-decoration: none; white-space: nowrap; }
+.contact { right: max(24px, calc(95 * var(--u))); }
 .contact a, .menu a { color: inherit; text-decoration: none; }
-.contact .tel { display: inline-flex; align-items: center; min-height: 44px; }
 /* Every button with words on it, in Shafeeq's proportions: the space beside the label is 80% of the height, the corners 16%. The label's capitals take about 27% of the height; Poppins Medium in title case. Outlined, and filled on hover; only the closing "Plan Your Stay" is filled from the start. The label keeps the size of the text around it, never under 16px.
    The label is centered by its capitals, a hair higher because of the letters that hang below the line. On hover the label glides aside and an arrow comes in, so that both together stay in the middle. */
 .book, .plan, .cookies button { --h: 48px; --pad: calc(var(--h) * .8); --move: 0; position: relative; min-height: var(--h); justify-content: center; padding: 0 var(--pad); border-radius: calc(var(--h) * .16); font-weight: 500; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background .35s, color .35s, border-color .35s, scale .2s; }
@@ -96,7 +97,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 :is(.book, .plan, .cookies button):active { scale: .97; }
 .contact .book { --h: 44px; display: flex; align-items: center; border: 1.5px solid #fff; color: #fff; font-size: max(16px, calc(16 * var(--u))); letter-spacing: 0; }
 .contact .book:focus-visible { outline-color: #fff; }
-.contact .tel:hover { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
+.phone:hover { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1px; }
 .menu a:is(:hover, :focus-visible) { font-weight: 600; }
 .by-pointer :is(.burger, .close):focus-visible { outline: 0; } /* the focus ring is for the keyboard: the menu moves the focus to its first button by itself */
 
@@ -109,9 +110,9 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .bar > *, .bar::before, .bar::after { opacity: 0; }
 .bar.shown { visibility: visible; translate: 0 0; }
 .bar.shown > *, .bar.shown::before, .bar.shown::after { opacity: 1; }
-.bar.shown > :is(.burger, .contact) { pointer-events: auto; }
+.bar.shown > :is(.burger, .phone, .contact) { pointer-events: auto; }
 .bar img { position: absolute; left: 50%; top: calc(var(--strip) + max(14px, 20 * var(--u))); width: max(136px, calc(176 * var(--u))); height: auto; translate: -50% 0; }
-.bar > :is(.burger, .contact), .menu.from-bar .close { --row: max(26px, calc(63 * var(--u) - 22px)); animation: none; }
+.bar > :is(.burger, .phone, .contact), .menu.from-bar .close { --row: max(26px, calc(63 * var(--u) - 22px)); animation: none; }
 .anim .bar { transition: translate .6s var(--soft), visibility 0s .45s; }
 .anim .bar.shown { transition-delay: 0s; }
 .anim .bar > *, .anim .bar::before, .anim .bar::after { transition: opacity .45s; }
@@ -193,7 +194,7 @@ html.anim .menu.is-open li { translate: 0 0; }
 .slide.is-on { opacity: 1; visibility: visible; transition: opacity .8s ease; }
 .spaces { color: #fff; }
 .spaces .slides { min-height: calc(767 * var(--u)); overflow: hidden; background: #333; }
-.spaces .slide { position: relative; }
+.spaces .slide { position: relative; isolation: isolate; } /* a text never shows through the picture that slides over it */
 .spaces .slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%); }
 .spaces .slide .tee { --at: 54% 50%; --focus: 68%; } /* the island green stays between the text and the progress line */
 @media (max-aspect-ratio: 1/1) { .spaces .slide .tee { --at: 48% 50%; --focus: 48%; } }
@@ -206,8 +207,8 @@ html.anim .menu.is-open li { translate: 0 0; }
 .panel p + p { margin-top: 1.2em; }
 .rail { position: absolute; z-index: 2; right: calc(136 * var(--u) - 22px); top: 17%; bottom: 17%; width: 44px; display: flex; flex-direction: column; align-items: center; }
 .rail svg { width: max(22px, calc(34 * var(--u))); }
-.track { flex: 1; width: 1px; background: rgb(255 255 255 / .85); position: relative; }
-.track i { position: absolute; left: -1px; top: 0; width: 3px; height: 25%; background: var(--blue); transform: translateY(calc(var(--i, 0) * 100%)); transition: transform .8s ease; }
+.track { flex: 1; width: 1px; background: rgb(255 255 255 / .7); position: relative; }
+.track i { position: absolute; left: -.5px; top: 0; width: 2px; height: 25%; background: #fff; transform: translateY(calc(var(--i, 0) * 100%)); transition: transform .8s ease; }
 
 /* Journey */
 .journey { position: relative; background: var(--grass); color: #fff; overflow: hidden; }
@@ -443,7 +444,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .cue { height: min(5.5%, 44px); }
   .logo { top: calc(var(--strip) + 22px); }
   .burger { --row: 22px; left: 20px; }
-  .burger span, .contact { display: none; }
+  .burger span, .phone, .contact { display: none; }
   .close { --row: 22px; left: 20px; }
   .menu { width: min(100%, 420px); }
   .menu nav { padding: 100px 20px 20px; font-size: 18px; }
@@ -485,7 +486,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .rail [data-prev] { order: 1; }
   .rail [data-next] { order: 2; }
   .track { height: 1px; width: auto; margin-right: 12px; }
-  .track i { left: 0; top: -1px; height: 3px; width: 25%; transform: translateX(calc(var(--i, 0) * 100%)); }
+  .track i { left: 0; top: -.5px; height: 2px; width: 25%; transform: translateX(calc(var(--i, 0) * 100%)); }
 
   .journey { --scene: calc(480 * var(--m)); }
   /* --lead: height of the text above the picture (js/main.js measures it) */
@@ -581,11 +582,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .steps { right: 4px; }
   .steps button { width: 40px; }
 }
-/* Not enough room for the phone number beside the logo: it moves into the menu */
-@media (min-width: 900px) and (max-width: 1099px) {
-  .contact .tel { display: none; }
-  .menu > .tel { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 24px max(24px, calc(95 * var(--u))); letter-spacing: .1em; }
-}
+@media (min-width: 900px) { .burger { display: none; } } /* no menu here (Shafeeq, 2026-12-31): the footer lists all sections */
 }
 @media (max-width: 460px) {
   .card ul { columns: 1; }
@@ -617,7 +614,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
 @media (max-height: 480px) and (orientation: landscape) {
   .hero { min-height: 300px; }
   .logo { top: calc(var(--strip) + 10px); width: 150px; }
-  .burger, .close, .contact { --row: 10px; }
+  .burger, .phone, .close, .contact { --row: 10px; }
   .menu nav { padding-top: 64px; columns: 2; }
   .hero h1 { bottom: 56px; font-size: 22px; inset-inline: 64px; }
   .discover { bottom: 8px; }
@@ -797,7 +794,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   /* Scrolling moves the slides, so only the progress line shows. Visitors who ask for less motion keep the arrows. */
   .story .rail button { display: none; }
   .story .slides:not(.in) + .rail { opacity: 0; }
-  .story .track i { width: 3px; height: 100%; transform: scaleY(var(--p, 0)); transform-origin: 0 0; transition: none; }
+  .story .track i { width: 2px; height: 100%; transform: scaleY(var(--p, 0)); transform-origin: 0 0; transition: none; }
 }
 @media screen and (max-width: 899px) {
   .spaces.story .panel { --foot: calc(var(--fy, 0) * 1px + 62px + var(--bar)); z-index: 1; inset: 0; padding: 44svh calc(var(--fx, 0) * 1px + 18px) var(--foot); background: none;
@@ -808,7 +805,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .story .panel > :last-child { margin-bottom: 0; }
   .story .rail { left: calc(var(--fx, 0) * 1px + 18px); right: calc(var(--fx, 0) * 1px + 18px); top: auto; bottom: calc(var(--fy, 0) * 1px + 30px + var(--bar)); }
   .story .track { margin-right: 0; }
-  .story .track i { width: 100%; height: 3px; transform: scaleX(var(--p, 0)); }
+  .story .track i { width: 100%; height: 2px; transform: scaleX(var(--p, 0)); }
 }
 /* Journey told by scrolling (js/main.js adds "tour" when motion is on and the section fits the screen):
    heading, ball path and card stay put while the cards change and the ball flies on.

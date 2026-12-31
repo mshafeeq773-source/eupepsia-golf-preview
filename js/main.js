@@ -64,7 +64,7 @@
     logo.width = 298; logo.height = 146; logo.alt = '';
     const home = hero.querySelector('.home')?.cloneNode(); /* on the other pages the logo leads home */
     home?.append(logo);
-    bar.append(hero.querySelector('.burger').cloneNode(true), home ?? logo, hero.querySelector('.contact').cloneNode(true));
+    bar.append(hero.querySelector('.burger').cloneNode(true), hero.querySelector('.phone').cloneNode(true), home ?? logo, hero.querySelector('.contact').cloneNode(true));
     bar.inert = true;
     hero.after(bar);
   }
