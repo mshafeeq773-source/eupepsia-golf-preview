@@ -113,6 +113,41 @@
   names.addEventListener('focusout', () => point());
   addEventListener('resize', () => point(focused()));
 
+  /* The sections at the far left: which one is on screen, and which dots stand over a picture and so turn white. */
+  const places = document.querySelector('.places'), dots = [...places.querySelectorAll('li')];
+  const goals = 'fixed' in places.dataset ? [] : dots.map(li => document.querySelector(li.firstElementChild.hash));
+  const spaces = document.querySelector('.spaces.story'), sky = document.querySelector('.sky');
+  const dark = [...document.querySelectorAll('.hero, .journey, .chapter .pic, .walk-view, .footer')];
+  const grass = document.querySelector('.life');
+  let current = -1, waiting = false;
+  const place = () => {
+    waiting = false;
+    if (!places.offsetHeight) return;
+    if (goals.length) {
+      const now = Math.max(0, goals.findLastIndex(g => g.getBoundingClientRect().top < innerHeight * .5));
+      if (now !== current) dots.forEach((li, n) => {
+        li.dataset.far = Math.abs(n - now);
+        n === now ? li.firstElementChild.setAttribute('aria-current', 'true') : li.firstElementChild.removeAttribute('aria-current');
+      });
+      current = now;
+    }
+    const x = dots[0].offsetWidth * .6;
+    const zones = dark.map(e => e.getBoundingClientRect()).filter(r => r.left < x).map(r => [r.top, r.bottom]);
+    if (sky) { const r = sky.getBoundingClientRect(); zones.push([r.top + innerHeight * .62, r.bottom]); }
+    if (grass) { const r = grass.getBoundingClientRect(); zones.push([r.top, r.top + r.height * .5]); }
+    if (spaces) {
+      const v = getComputedStyle(spaces), r = spaces.firstElementChild.getBoundingClientRect();
+      if (v.getPropertyValue('--fx') * (1 - v.getPropertyValue('--g')) < x) zones.push([r.top, r.bottom]);
+    }
+    dots.map(li => { const r = li.getBoundingClientRect(); return r.top + r.height / 2; })
+      .forEach((y, n) => dots[n].classList.toggle('lit', zones.some(([a, b]) => y >= a && y < b)));
+  };
+  const placeSoon = () => { if (!waiting) { waiting = true; requestAnimationFrame(place); } };
+  addEventListener('scroll', placeSoon, { passive: true });
+  new ResizeObserver(placeSoon).observe(document.body);
+  addEventListener('resize', placeSoon);
+  place();
+
   /* Cookie notice: shown until the visitor answers it, and remembered on this device. */
   const cookies = document.querySelector('.cookies');
   let seen = false;
