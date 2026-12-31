@@ -83,16 +83,18 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 @media (max-width: 899px) { .weather { --logo: 115px; } }
 @media (max-height: 480px) and (orientation: landscape) { .weather { --logo: 78px; } }
 
-/* The bar at the very top, always there: the parts of Eupepsia, white on 25% black, this one in bold. Below the banner the page behind it is
+/* The bar at the very top, always there: the parts of Eupepsia, white on 25% black, this one marked as "you are here": full white, a little stronger, with a thin line below; on the banner the others step back. Below the banner the page behind it is
    darkened as well, or the white text could not be read over the white sections. */
 .resorts { position: fixed; z-index: 11; inset: 0 0 auto; height: var(--strip); background: rgb(0 0 0 / .25); color: #fff; font-size: max(12px, calc(13.5 * var(--u))); font-weight: 300; line-height: 1; letter-spacing: .06em; text-transform: uppercase; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: -webkit-backdrop-filter .5s, backdrop-filter .5s; }
 .resorts.off-banner { -webkit-backdrop-filter: blur(14px) brightness(.61); backdrop-filter: blur(14px) brightness(.61); }
 .resorts ul { display: flex; justify-content: center; height: 100%; }
 .resorts li { display: flex; align-items: center; }
-.resorts li + li::before { content: ""; width: 1px; height: 1em; background: rgb(255 255 255 / .75); }
-.resorts a { display: flex; align-items: center; height: 100%; padding-inline: max(20.5px, calc(36.3 * var(--u))); color: inherit; text-decoration: none; white-space: nowrap; transition: opacity .3s; }
-.resorts a:hover { opacity: .65; }
-.resorts [aria-current] { font-weight: 600; }
+.resorts li + li::before { content: ""; width: 1px; height: 1em; background: rgb(255 255 255 / .4); }
+.resorts a { display: flex; align-items: center; height: 100%; --gap: max(20.5px, calc(36.3 * var(--u))); position: relative; padding-inline: var(--gap); color: rgb(255 255 255 / .74); text-decoration: none; white-space: nowrap; transition: color .3s; }
+.resorts a:is(:hover, [aria-current]), .resorts.off-banner a { color: #fff; } /* below the banner, over white, all names need the full white */
+.resorts.off-banner a:not([aria-current]):hover { color: rgb(255 255 255 / .7); }
+.resorts [aria-current] { font-weight: 500; }
+.resorts [aria-current]::after { content: ""; position: absolute; inset: auto calc(var(--gap) + .06em) max(3.5px, calc(4 * var(--u))) var(--gap); height: 1.5px; background: #fff; }
 .resorts a:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 
 /* No room for all the names: the row can be pushed sideways, and fades out where it goes on */
@@ -103,7 +105,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 }
 @media (max-width: 599px) {
   .resorts { font-weight: 400; letter-spacing: .03em; }
-  .resorts a { padding-inline: 15.4px; }
+  .resorts a { --gap: 15.4px; }
 }
 
 /* The row at the top of the banner: phone number on the left, booking on the right, level with each other.
