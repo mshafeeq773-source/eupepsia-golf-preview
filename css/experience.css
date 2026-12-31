@@ -39,6 +39,9 @@
 
 /* Introduction: the same layout as on the home page */
 @media (min-width: 900px) { .begin { grid-template-columns: 565fr 901fr; gap: calc(54 * var(--u)); padding-bottom: 0; } .begin .pic { min-height: calc(546 * var(--u)); } }
+.begin .pic { --amp: 1.5%; }
+.begin .pic img { object-position: 58% 50%; }
+.anim .begin .pic img { height: 104%; top: -2%; } /* a small drift, so the whole club stays in view */
 .begin .intro-text { margin-top: -.3em; }
 .begin h2 { margin: 0 0 .75em; }
 #begin { scroll-margin-top: calc(-60 * var(--u)); }
@@ -138,6 +141,7 @@
 
 @media (max-width: 899px) {
   .begin { padding-bottom: 64px; }
+  .begin .pic { aspect-ratio: 33 / 20; }
   .begin .intro-text { margin-top: 0; }
   .expect { padding-top: 40px; scroll-margin-top: 0; }
   .expect h2 { margin-bottom: 20px; gap: 14px; }
