@@ -191,20 +191,6 @@
       unfold();
       if (anim) run(0, Math.min(body.offsetHeight, innerHeight), scrollY + fold.getBoundingClientRect().top - parseFloat(getComputedStyle(fold).scrollMarginTop) - resorts.offsetHeight);
     });
-    /* From the end of the content: it fades, and the bar takes its place above the footer, which stays where it is. */
-    fold.querySelector('.fold-close').addEventListener('click', async () => {
-      if (busy) return;
-      busy = true;
-      if (anim) await body.animate({ opacity: [1, 0] }, { duration: 350, easing: 'ease' }).finished.catch(() => {});
-      const foot = below.getBoundingClientRect().top;
-      hush();
-      say(false);
-      body.hidden = true;
-      go(scrollY + below.getBoundingClientRect().top - foot);
-      if (anim) [fold, fold.previousElementSibling].forEach(el => el.animate({ opacity: [0, 1] }, { duration: 600, easing: 'ease' }));
-      button.focus({ preventScroll: true });
-      busy = false;
-    });
     /* A link to the section or to anything in it opens it before the page goes there. */
     const inside = hash => { try { return hash.length > 1 && fold.contains(document.querySelector(hash)); } catch { return false; } };
     addEventListener('click', e => {
