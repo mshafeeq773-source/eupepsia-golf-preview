@@ -85,9 +85,18 @@
     else if (risen > 24) showBar(true);
   }, { passive: true });
 
-  /* The bar with the four names: darker below the banner, where the page is white. */
+  /* The bar with the names: darker below the banner, where the page is white. */
   const resorts = document.querySelector('.resorts');
   new IntersectionObserver(([e]) => resorts.classList.toggle('off-banner', !e.isIntersecting), { rootMargin: '0px 0px -95%' }).observe(hero);
+  /* On small screens its row can be pushed sideways: it fades out only at the end where more names follow. */
+  const names = resorts.querySelector('ul');
+  const more = () => {
+    names.style.setProperty('--more-left', names.scrollLeft > 4 ? '40px' : '0px');
+    names.style.setProperty('--more-right', names.scrollWidth - names.clientWidth - names.scrollLeft > 4 ? '40px' : '0px');
+  };
+  names.addEventListener('scroll', more, { passive: true });
+  new ResizeObserver(more).observe(names);
+  document.fonts?.ready.then(more);
 
   /* Cookie notice: shown until the visitor answers it, and remembered on this device. */
   const cookies = document.querySelector('.cookies');
