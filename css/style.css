@@ -83,7 +83,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 @media (max-width: 899px) { .weather { --logo: 115px; } }
 @media (max-height: 480px) and (orientation: landscape) { .weather { --logo: 78px; } }
 
-/* The bar at the very top, always there: the parts of Eupepsia, white on 25% black, this one marked as "you are here": full white, a little stronger, with a thin line below; on the banner the others step back. Below the banner the page behind it is
+/* The bar at the very top, always there: the parts of Eupepsia, white on 25% black, this one marked as "you are here": full white, a little stronger, with a small blue dot above; on the banner the others step back. Below the banner the page behind it is
    darkened as well, or the white text could not be read over the white sections. */
 .resorts { position: fixed; z-index: 11; inset: 0 0 auto; height: var(--strip); background: rgb(0 0 0 / .25); color: #fff; font-size: max(12px, calc(13.5 * var(--u))); font-weight: 300; line-height: 1; letter-spacing: .06em; text-transform: uppercase; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: -webkit-backdrop-filter .5s, backdrop-filter .5s; }
 .resorts.off-banner { -webkit-backdrop-filter: blur(14px) brightness(.61); backdrop-filter: blur(14px) brightness(.61); }
@@ -94,7 +94,7 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .resorts a:is(:hover, [aria-current]), .resorts.off-banner a { color: #fff; } /* below the banner, over white, all names need the full white */
 .resorts.off-banner a:not([aria-current]):hover { color: rgb(255 255 255 / .7); }
 .resorts [aria-current] { font-weight: 500; }
-.resorts [aria-current]::after { content: ""; position: absolute; inset: auto calc(var(--gap) + .06em) max(3.5px, calc(4 * var(--u))) var(--gap); height: 1.5px; background: #fff; }
+.resorts [aria-current]::after { content: ""; position: absolute; left: calc(50% - .03em); top: max(2px, calc(2.2 * var(--u))); width: max(4px, calc(4 * var(--u))); aspect-ratio: 1; border-radius: 50%; background: var(--blue); translate: -50% 0; }
 .resorts a:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 
 /* No room for all the names: the row can be pushed sideways, and fades out where it goes on */
