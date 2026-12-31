@@ -15,8 +15,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&display=swap">
 <link rel="preload" as="image" href="assets/img/hero-8-start-1600.jpg" media="(min-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/img/hero-8-start-phone.jpg" media="(max-aspect-ratio: 1/1)">
-<link rel="stylesheet" href="css/style.css?v=89">
-<link rel="stylesheet" href="css/experience.css?v=16">
+<link rel="stylesheet" href="css/style.css?v=90">
+<link rel="stylesheet" href="css/experience.css?v=17">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim')</script>
 </head>
 <body>
@@ -376,12 +376,22 @@
   </section>
 
   <section class="fold" id="golf-experience" aria-labelledby="fold-title">
-    <h2 class="wrap fold-head"><button type="button" id="fold-title" aria-expanded="false" aria-controls="fold-body">The Golf Experience<svg viewBox="0 0 48 22" aria-hidden="true"><path d="M2 2l22 17L46 2"/></svg></button></h2>
+    <h2 class="fold-head"><button type="button" id="fold-title" aria-expanded="false" aria-controls="fold-body"><span class="wrap">The Golf Experience<svg viewBox="0 0 48 22" aria-hidden="true"><path d="M2 2l22 17L46 2"/></svg></span></button></h2>
     <div class="fold-body" id="fold-body" hidden>
+
+    <section class="hero still" aria-labelledby="still-title">
+      <picture><source media="(max-aspect-ratio: 1/2)" srcset="assets/img/experience/coach-tall-800.jpg 800w, assets/img/experience/coach-tall-1110.jpg 1110w" sizes="max(100vw, 47vh)"><img src="assets/img/experience/coach-3600.jpg" srcset="assets/img/experience/coach-1600.jpg 1600w, assets/img/experience/coach-2400.jpg 2400w, assets/img/experience/coach-3600.jpg 3600w" sizes="max(100vw, 216vh)" alt="A golfer explaining how she sees the shot to her coach, who listens beside her, with misty mountains behind the green" class="hero-media" loading="lazy"></picture>
+      <img class="logo" src="assets/img/logo.svg" width="298" height="146" alt="Eupepsia Wellness Resort Golf Sanctuary">
+      <button class="burger" type="button" aria-haspopup="dialog" aria-controls="menu"><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M0 1h32M0 13h32M0 25h32"/></svg><span>Menu</span></button>
+      <a class="phone" href="tel:+12767220584">(276) 722-0584</a>
+      <div class="contact"><a class="book" href="https://bookings.eupepsia.com/"><span class="button-text">Plan Your Stay</span></a></div>
+      <h1 id="still-title" aria-level="2"><span class="eyebrow">The Golf Experience</span> We Start With You, <span>Not Your&nbsp;Swing.</span></h1>
+      <a class="discover" href="#begin">Discover the Experience</a>
+      <span class="cue" aria-hidden="true"></span>
+    </section>
 
     <section class="wrap intro begin" id="begin" aria-labelledby="begin-title">
       <div class="intro-text" data-in>
-        <p class="eyebrow">We Start With You, Not Your&nbsp;Swing.</p>
         <h2 id="begin-title">A Personalized Journey to Better Golf &amp; Better&nbsp;Living</h2>
         <p>Your swing is influenced by the way your body moves. Your game is shaped by the way you think, prepare and&nbsp;play.</p>
         <p>At Eupepsia Golf Sanctuary, we begin by getting to know you — how your body moves, how you play and what you would like to&nbsp;achieve.</p>
@@ -583,7 +593,7 @@
   <button type="button"><span class="button-text">I Understand</span></button>
 </aside>
 <script src="js/experience.js?v=7"></script>
-<script src="js/main.js?v=37" onerror="document.documentElement.classList.remove('anim')"></script>
+<script src="js/main.js?v=38" onerror="document.documentElement.classList.remove('anim')"></script>
 <script src="js/weather.js?v=2"></script>
 </body>
 </html>

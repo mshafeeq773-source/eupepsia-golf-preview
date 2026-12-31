@@ -62,9 +62,7 @@
     const logo = new Image();
     logo.src = 'assets/img/logo.svg';
     logo.width = 298; logo.height = 146; logo.alt = '';
-    const home = hero.querySelector('.home')?.cloneNode(); /* on the other pages the logo leads home */
-    home?.append(logo);
-    bar.append(hero.querySelector('.burger').cloneNode(true), hero.querySelector('.phone').cloneNode(true), home ?? logo, hero.querySelector('.contact').cloneNode(true));
+    bar.append(hero.querySelector('.burger').cloneNode(true), hero.querySelector('.phone').cloneNode(true), logo, hero.querySelector('.contact').cloneNode(true));
     bar.inert = true;
     hero.after(bar);
   }
@@ -75,13 +73,16 @@
   const hush = () => { quiet = true; showBar(false); settle(); };
   ['wheel', 'touchmove'].forEach(type => addEventListener(type, () => { quiet = false; }, { passive: true }));
   addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) hush(); });
+  /* The Golf Experience has its own blue bar and banner with logo, number and button: no second header over them. */
+  const cap = document.querySelector('.fold-head'), second = document.querySelector('.still');
+  const capped = () => cap.getBoundingClientRect().top < bar.offsetHeight && Math.max(cap.getBoundingClientRect().bottom, second.getBoundingClientRect().bottom) > innerHeight * .3;
   addEventListener('scroll', () => {
     const y = Math.min(Math.max(scrollY, 0), root.scrollHeight - innerHeight), by = y - was; /* a phone's bounce at the ends does not count */
     was = y;
     if (quiet) { risen = 0; return settle(); }
     if (menu.open || !by) return;
     risen = by < 0 ? Math.max(risen, 0) - by : Math.min(risen, 0) - by;
-    if (y < hero.offsetHeight * .3 || risen < -4) showBar(false);
+    if (y < hero.offsetHeight * .3 || risen < -4 || capped()) showBar(false);
     else if (risen > 24) showBar(true);
   }, { passive: true });
 
@@ -117,7 +118,7 @@
   const places = document.querySelector('.places'), dots = [...places.querySelectorAll('li')];
   const goals = dots.map(li => document.querySelector(li.firstElementChild.hash));
   const spaces = document.querySelector('.spaces.story'), sky = document.querySelector('.sky');
-  const dark = [...document.querySelectorAll('.hero, .journey, .chapter .pic, .walk-view, .footer')];
+  const dark = [...document.querySelectorAll('.hero, .journey, .fold-head, .chapter .pic, .walk-view, .footer')];
   const grass = document.querySelector('.life');
   let current = -1, waiting = false;
   const place = () => {
@@ -151,6 +152,9 @@
   {
     const fold = document.querySelector('.fold'), body = fold.querySelector('.fold-body'), button = fold.querySelector('.fold-head button');
     const below = document.querySelector('.footer');
+    /* Have its banner ready before anyone opens it. */
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); body.querySelector('.hero-media').loading = 'eager'; } }, { rootMargin: '150% 0px' });
+    near.observe(fold);
     let busy = false;
     const say = on => button.setAttribute('aria-expanded', String(on));
     const unfold = () => { body.hidden = false; say(true); body.dispatchEvent(new Event('unfold')); };
@@ -232,8 +236,7 @@
   }
 
   /* Hero heading: one element per word, so the words can arrive in turn. */
-  const h1 = hero.querySelector('h1');
-  if (anim) {
+  if (anim) document.querySelectorAll('.hero h1').forEach(h1 => {
     let n = 0;
     const words = node => [...node.childNodes].forEach(child => {
       if (child.nodeType !== 3) return words(child);
@@ -247,7 +250,7 @@
     });
     words(h1);
     h1.classList.add('ready');
-  }
+  });
 
   /* Ball flight: one stop on the arc for each journey card. */
   const NS = 'http://www.w3.org/2000/svg';
