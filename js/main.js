@@ -218,7 +218,13 @@
     };
     addEventListener('hashchange', arrive);
     arrive();
-    if (inside(location.hash)) addEventListener('load', () => document.querySelector(location.hash).scrollIntoView({ behavior: 'instant' }), { once: true });
+    if (inside(location.hash)) { /* the page above still changes its height while it loads: stay at the place until it is done, or until the visitor moves */
+      const place = document.querySelector(location.hash), stay = new ResizeObserver(() => { hush(); place.scrollIntoView({ behavior: 'instant' }); });
+      const leave = () => stay.disconnect();
+      stay.observe(document.body);
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, leave, { passive: true, once: true }));
+      addEventListener('load', () => setTimeout(leave, 1500), { once: true });
+    }
   }
 
   /* Cookie notice: shown until the visitor answers it, and remembered on this device. */
