@@ -115,7 +115,7 @@
 
   /* The sections at the far left: which one is on screen, and which dots stand over a picture and so turn white. */
   const places = document.querySelector('.places'), dots = [...places.querySelectorAll('li')];
-  const goals = 'fixed' in places.dataset ? [] : dots.map(li => document.querySelector(li.firstElementChild.hash));
+  const goals = dots.map(li => document.querySelector(li.firstElementChild.hash));
   const spaces = document.querySelector('.spaces.story'), sky = document.querySelector('.sky');
   const dark = [...document.querySelectorAll('.hero, .journey, .chapter .pic, .walk-view, .footer')];
   const grass = document.querySelector('.life');
@@ -123,14 +123,12 @@
   const place = () => {
     waiting = false;
     if (!places.offsetHeight) return;
-    if (goals.length) {
-      const now = Math.max(0, goals.findLastIndex(g => g.getBoundingClientRect().top < innerHeight * .5));
-      if (now !== current) dots.forEach((li, n) => {
-        li.dataset.far = Math.abs(n - now);
-        n === now ? li.firstElementChild.setAttribute('aria-current', 'true') : li.firstElementChild.removeAttribute('aria-current');
-      });
-      current = now;
-    }
+    const now = Math.max(0, goals.findLastIndex(g => g.getBoundingClientRect().top < innerHeight * .5));
+    if (now !== current) dots.forEach((li, n) => {
+      li.dataset.far = Math.abs(n - now);
+      n === now ? li.firstElementChild.setAttribute('aria-current', 'true') : li.firstElementChild.removeAttribute('aria-current');
+    });
+    current = now;
     const x = dots[0].offsetWidth * .6;
     const zones = dark.map(e => e.getBoundingClientRect()).filter(r => r.left < x).map(r => [r.top, r.bottom]);
     if (sky) { const r = sky.getBoundingClientRect(); zones.push([r.top + innerHeight * .62, r.bottom]); }
@@ -147,6 +145,81 @@
   new ResizeObserver(placeSoon).observe(document.body);
   addEventListener('resize', placeSoon);
   place();
+
+  /* The Golf Experience, folded behind its bar. The page gets its full new height at once; what moves is only the part on screen: the
+     content is uncovered from the top while the footer, lying over it, slides down and away, and the bar travels to the top of the window. */
+  {
+    const fold = document.querySelector('.fold'), body = fold.querySelector('.fold-body'), button = fold.querySelector('.fold-head button');
+    const below = document.querySelector('.footer');
+    let busy = false;
+    const say = on => button.setAttribute('aria-expanded', String(on));
+    const unfold = () => { body.hidden = false; say(true); body.dispatchEvent(new Event('unfold')); };
+    const go = y => scrollTo({ top: y, behavior: 'instant' });
+    /* Shows the first "part" pixels of the content while the page scrolls along. */
+    const run = (from, to, y, done) => {
+      const all = body.offsetHeight, y0 = scrollY, start = performance.now(), ms = 950;
+      let steer = true;
+      const release = () => { steer = false; };
+      ['wheel', 'touchstart'].forEach(t => addEventListener(t, release, { passive: true }));
+      busy = true;
+      hush();
+      below.classList.add('moving-below');
+      const frame = now => {
+        const t = Math.min(1, Math.max(0, (now - start) / ms)), k = t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2, part = from + (to - from) * k;
+        body.style.clipPath = `inset(0 0 ${all - part}px)`;
+        below.style.transform = `translateY(${part - all}px)`;
+        if (steer) go(y0 + (y - y0) * k);
+        if (t < 1) return requestAnimationFrame(frame);
+        ['wheel', 'touchstart'].forEach(t => removeEventListener(t, release));
+        body.style.clipPath = below.style.transform = '';
+        below.classList.remove('moving-below');
+        done?.();
+        busy = false;
+      };
+      frame(start);
+    };
+    const close = () => {
+      say(false);
+      const all = body.offsetHeight, top = body.getBoundingClientRect().top, seen = Math.min(all, innerHeight - top);
+      const shut = () => { body.hidden = true; };
+      if (!anim) return shut();
+      run(seen, 0, Math.min(scrollY, root.scrollHeight - all - innerHeight), shut);
+    };
+    button.addEventListener('click', () => {
+      if (busy) return;
+      if (!body.hidden) return close();
+      unfold();
+      if (anim) run(0, Math.min(body.offsetHeight, innerHeight), scrollY + fold.getBoundingClientRect().top - parseFloat(getComputedStyle(fold).scrollMarginTop) - resorts.offsetHeight);
+    });
+    /* From the end of the content: it fades, and the bar takes its place above the footer, which stays where it is. */
+    fold.querySelector('.fold-close').addEventListener('click', async () => {
+      if (busy) return;
+      busy = true;
+      if (anim) await body.animate({ opacity: [1, 0] }, { duration: 350, easing: 'ease' }).finished.catch(() => {});
+      const foot = below.getBoundingClientRect().top;
+      hush();
+      say(false);
+      body.hidden = true;
+      go(scrollY + below.getBoundingClientRect().top - foot);
+      if (anim) [fold, fold.previousElementSibling].forEach(el => el.animate({ opacity: [0, 1] }, { duration: 600, easing: 'ease' }));
+      button.focus({ preventScroll: true });
+      busy = false;
+    });
+    /* A link to the section or to anything in it opens it before the page goes there. */
+    const inside = hash => { try { return hash.length > 1 && fold.contains(document.querySelector(hash)); } catch { return false; } };
+    addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (a && body.hidden && inside(a.hash)) unfold();
+    }, true);
+    const arrive = () => {
+      if (!body.hidden || !inside(location.hash)) return;
+      unfold();
+      document.querySelector(location.hash).scrollIntoView({ behavior: 'instant' });
+    };
+    addEventListener('hashchange', arrive);
+    arrive();
+    if (inside(location.hash)) addEventListener('load', () => document.querySelector(location.hash).scrollIntoView({ behavior: 'instant' }), { once: true });
+  }
 
   /* Cookie notice: shown until the visitor answers it, and remembered on this device. */
   const cookies = document.querySelector('.cookies');

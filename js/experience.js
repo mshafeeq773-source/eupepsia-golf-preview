@@ -57,5 +57,6 @@
 
   /* Number the parts that arrive one after another. */
   document.querySelectorAll('.rise').forEach(g => [...g.children].forEach((el, n) => el.style.setProperty('--n', n)));
+  box.closest('.fold-body').addEventListener('unfold', measure); /* it has no size while it is folded */
   measure();
 })();

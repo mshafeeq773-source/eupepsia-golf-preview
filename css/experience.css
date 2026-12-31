@@ -1,33 +1,35 @@
-/* The page "The Golf Experience" (golf-experience.html). Loaded after style.css, which holds the sizes, colors, header, menu,
-   buttons, closing section and footer. */
+/* The Golf Experience: a section of the home page, folded behind a blue bar before the footer (Shafeeq's sketch, 2026-12-31). Loaded after
+   style.css, which holds the sizes, colors and buttons. Until that day it was a page of its own. */
 
-/* The weights of Shafeeq's layout for this page: headings Light, the lines below them and the names of the steps and tiles Regular */
-main h2 { font-weight: 300; }
+.fold { margin-top: calc(-20 * var(--u)); padding-bottom: calc(110 * var(--u)); scroll-margin-top: max(16px, calc(36 * var(--u))); }
+.fold-head { font-weight: 300; }
+.fold-head button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: max(68px, calc(88 * var(--u))); padding: 0 calc(55 * var(--u)) 0 calc(37 * var(--u)); background: var(--blue); color: #fff; text-align: left; transition: background-color .4s; }
+.fold-head svg { flex: none; width: max(30px, calc(47 * var(--u))); height: auto; overflow: visible; stroke-width: 3.6; stroke-linecap: butt; stroke-linejoin: miter; transition: rotate .7s var(--soft), translate .5s var(--soft); }
+.fold-head button:hover { background: #2c9fd2; }
+.fold-head button:hover svg { translate: 0 4px; }
+.fold-head [aria-expanded="true"] svg { rotate: 180deg; }
+.fold-head [aria-expanded="true"]:hover svg { translate: 0 -4px; }
+.moving-below { position: relative; z-index: 1; } /* the footer slides over the content while it opens and closes */
+.finish { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: calc(82 * var(--u)); padding-block: calc(20 * var(--u)) calc(30 * var(--u)); }
+.finish h2 { margin-bottom: .45em; }
+.finish .plans { margin: 0; }
+@media (max-width: 899px) {
+  .fold { margin-top: 56px; padding-bottom: 64px; }
+  .fold-head button { padding-inline: 20px 22px; font-size: 24px; }
+  .finish { grid-template-columns: 1fr; gap: 28px; padding-block: 0; line-height: 1.5; }
+}
+
+/* The weights of Shafeeq's layout for these parts: headings Light, the lines below them and the names of the steps and tiles Regular */
+.fold-body h2 { font-weight: 300; }
 .sub { font-size: max(18px, calc(25 * var(--u))); line-height: 1.25; }
-main p.sub { font-weight: 400; }
+.fold-body p.sub { font-weight: 400; }
 .walk .sub { font-size: var(--t-card); }
 .expect p, .included p, .walk p { text-wrap: pretty; }
 
-/* Opening picture */
-.still h1 { font-weight: 300; }
-.still h1 > .eyebrow { font-weight: 600; }
-@media (min-width: 900px) { .still h1 > span:not(.eyebrow) { display: inline; } }
-.still .hero-media { object-position: 80% 70%; }
-@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 8/5) { .still .hero-media { object-position: 64% 50%; } } /* the golfer stays clear of the headline */
-/* Upright tablets and short phones: the wide picture, ending above the headline and fading into the dark green */
-@media (min-aspect-ratio: 1/2) and (max-aspect-ratio: 1/1) { .still .hero-media { height: min(82%, 100% - 190px); object-position: 80% 50%; -webkit-mask: linear-gradient(#000 86%, transparent); mask: linear-gradient(#000 86%, transparent); } }
-@media (max-aspect-ratio: 1/2) { .still .hero-media { object-position: 50% 35%; } }
-.still::after { background: linear-gradient(rgb(30 32 24 / .56), rgb(30 32 24 / .34) 20%, rgb(30 32 24 / .04) 44%, rgb(24 30 10 / .04) 52%, rgb(24 30 10 / .66)); }
-.bar .home { display: block; position: absolute; left: 50%; top: calc(var(--strip) + max(14px, 20 * var(--u))); width: max(136px, calc(176 * var(--u))); translate: -50% 0; }
-.bar .home img { position: static; width: 100%; translate: none; }
-.bar.shown .home { pointer-events: auto; }
-.menu [aria-current], .footer [aria-current] { font-weight: 500; }
-
 /* Introduction: the same layout as on the home page */
 @media (min-width: 900px) { .begin { grid-template-columns: 565fr 901fr; gap: calc(54 * var(--u)); padding-bottom: 0; } .begin .pic { min-height: calc(546 * var(--u)); } }
+.begin { padding-top: calc(110 * var(--u)); }
 .begin .intro-text { margin-top: -.3em; }
-.begin h2 { margin: 0 0 .75em; }
-#begin { scroll-margin-top: calc(-60 * var(--u)); }
 
 /* What to expect: four chapters over the full width, picture at the left, text at the right. Where there is room (.stack, set in js) each stands still
    while the next rises over it: --in is how far a chapter has come up (0 to 1), --out how far the next one covers it. */
@@ -122,7 +124,7 @@ main p.sub { font-weight: 400; }
 .walk-notes p { max-width: 37em; }
 
 @media (max-width: 899px) {
-  .begin { padding-bottom: 64px; }
+  .begin { padding-block: 48px 64px; }
   .begin .intro-text { margin-top: 0; }
   .expect { padding-top: 40px; scroll-margin-top: 0; }
   .expect h2 { margin-bottom: 20px; gap: 14px; }
@@ -141,19 +143,11 @@ main p.sub { font-weight: 400; }
   .walk-notes { grid-template-columns: 1fr; gap: 1.2em; padding-block: 40px 64px; line-height: 1.5; }
 }
 
-@media (max-width: 599px) {
-}
-
 /* Motion */
 @media screen {
   .anim .rise.in > * { animation: rise 1.1s calc(var(--n, 0) * 110ms) var(--soft) both; }
   .anim .glass[data-in]:not(.in) { opacity: 0; }
   .anim .glass { transition: opacity 1.2s; }
-  .anim .still .hero-media { translate: 0 calc(var(--s, 0) * 14%); }
-  @supports (animation-timeline: view()) {
-    .anim .still .hero-media { animation: away-still linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
-  }
   .anim .expect h2::after { transform-origin: 0 0; transition: scale 1.6s .4s var(--soft); }
   .anim .expect h2:not(.in)::after { scale: 0 1; }
 }
-@keyframes away-still { to { translate: 0 14%; } }
