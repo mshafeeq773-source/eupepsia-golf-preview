@@ -97,6 +97,21 @@
   names.addEventListener('scroll', more, { passive: true });
   new ResizeObserver(more).observe(names);
   document.fonts?.ready.then(more);
+  /* Pointing at a name, or reaching it with the keyboard, brings the blue dot over to it; leaving sends the dot back to "you are here". */
+  const here = names.querySelector('[aria-current]');
+  const middle = a => { const r = a.getBoundingClientRect(); return r.left + r.width / 2; };
+  const point = to => {
+    names.querySelector('.at')?.classList.remove('at');
+    names.classList.toggle('pointing', !!to);
+    to?.classList.add('at');
+    here.style.setProperty('--dot', `${to ? middle(to) - middle(here) : 0}px`);
+  };
+  const focused = () => names.querySelector('a:focus-visible');
+  names.addEventListener('pointerover', e => { const a = e.target.closest('a'); if (a && e.pointerType !== 'touch') point(a); });
+  names.addEventListener('pointerleave', () => point(focused()));
+  names.addEventListener('focusin', () => { if (focused()) point(focused()); });
+  names.addEventListener('focusout', () => point());
+  addEventListener('resize', () => point(focused()));
 
   /* Cookie notice: shown until the visitor answers it, and remembered on this device. */
   const cookies = document.querySelector('.cookies');
