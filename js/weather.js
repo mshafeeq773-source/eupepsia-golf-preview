@@ -1,10 +1,10 @@
-/* The weather box in the banner: the weather at the resort for the current hour (37.1648, -81.2229: Shafeeq's pin on Google Maps,
-   Wolf Creek Golf Resort, Bland County). It comes straight from the US National Weather Service (api.weather.gov): free for any
+/* The weather box in the banner: the weather for the current hour in Bastian, Virginia (37.1537, -81.1512), the town
+   nearest to Shafeeq's pin on Google Maps (Wolf Creek Golf Resort, Bland County, about 5 km away). It comes straight from the US National Weather Service (api.weather.gov): free for any
    use, no key. The box shows only once there is real weather to show. */
 (() => {
   const box = document.querySelector('.weather');
   if (!box) return;
-  const SPOT = [37.1648, -81.2229], HALF_HOUR = 18e5, WEEK = 6048e5;
+  const SPOT = [37.1537, -81.1512], HALF_HOUR = 18e5, WEEK = 6048e5;
 
   /* The icons of Shafeeq's two Shutterstock sets (2681786423: sun and moon; 2832782733: all others) */
   const icons = {
@@ -33,7 +33,7 @@
     if (has(/partly|mostly (sunny|clear)/)) return [day ? 'partly-day' : 'partly-night', has(/partly/) ? 'Partly Cloudy' : day ? 'Mostly Sunny' : 'Mostly Clear'];
     if (has(/cloud|overcast/)) return ['cloudy', has(/mostly/) ? 'Mostly Cloudy' : 'Cloudy'];
     if (has(/wind|breez|blust/)) return ['wind', 'Windy'];
-    return day ? ['clear-day', 'Clear Day'] : ['clear-night', 'Clear Night'];
+    return day ? ['clear-day', 'Sunny'] : ['clear-night', 'Clear Night'];
   };
 
   /* Whether the sun is up at the resort. The service calls 6 am to 6 pm "day" all year, which would show a sun in the dark in winter
@@ -48,6 +48,7 @@
 
   let known = {};
   try { known = JSON.parse(localStorage.getItem('weather')) || {}; } catch {}
+  if (known.spot !== String(SPOT)) known = { spot: String(SPOT) }; // the place has changed: forget what was kept for the old one
   const keep = () => { try { localStorage.setItem('weather', JSON.stringify(known)); } catch {} };
 
   const show = () => {
