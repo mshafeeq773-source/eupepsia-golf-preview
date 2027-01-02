@@ -53,7 +53,6 @@
 .words h3 + p:not(.sub) { margin-top: 1.2em; }
 .words p:not(.eyebrow, .sub) { line-height: 1.4; }
 .words p:not(.eyebrow, .sub) + p { margin-top: .95em; }
-.thread { display: none; }
 @media (min-width: 900px) {
   .chapter { min-height: calc(700 * var(--u)); }
   .stack .chapter { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; margin-bottom: var(--hold); }
@@ -65,18 +64,6 @@
   .stack .chapter .pic img { translate: 0 calc((var(--in, 1) - 1) * 62%); scale: calc(1.09 - var(--in, 1) * .06 - var(--on, 0) * .03); }
   .stack .chapter .pic::after { content: ""; position: absolute; inset: 0; background: #14180f; opacity: calc(var(--out, 0) * .45); }
   .stack .words > div { translate: 0 calc((1 - var(--in, 1)) * 8vh - var(--out, 0) * 9vh); opacity: calc(1 - var(--out, 0) * 4); } /* gone before the next text comes up in its place */
-  /* The four names, upright along the right edge of the window, as in Shafeeq's sketch (.named, set in js where there is room). The current one is blue;
-     each has a quarter of the height, which the blue mark on the edge fills as it moves on with the page (--at, 0 to 3). */
-  .chapters { --size: max(15px, calc(16 * var(--u))); }
-  .named .words { padding-right: calc(var(--size) * 3.5 + max(28px, 64 * var(--u))); }
-  .named .thread { display: block; position: absolute; z-index: 3; inset: 0; pointer-events: none; }
-  .thread .pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
-  .x-bar { position: absolute; inset: var(--strip) 0 0 auto; display: grid; grid-template-rows: repeat(4, 1fr); pointer-events: auto; }
-  .x-bar::after { content: ""; position: absolute; right: 0; top: 0; width: 4px; height: 25%; background: var(--blue); translate: 0 calc(var(--at, 0) * 100%); }
-  .mark { display: grid; place-items: center; padding-right: calc(var(--size) * 1.15); color: #8a8784; font-size: var(--size); font-weight: 400; line-height: 1.15; text-align: center; text-decoration: none; transition: color .4s; }
-  .mark span { writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }
-  .mark:hover { color: var(--ink); }
-  .mark[aria-current] { color: var(--blue); }
 }
 
 @media (min-width: 900px) and (max-width: 1199px) {
@@ -154,9 +141,6 @@
   .anim .rise.in > * { animation: rise 1.1s calc(var(--n, 0) * 110ms) var(--soft) both; }
   .anim .glass[data-in]:not(.in) { opacity: 0; }
   .anim .glass { transition: opacity 1.2s; }
-  /* The banner moves away as the one at the top of the page does, by its own place in the window */
-  @supports (animation-timeline: view()) {
-  }
   .anim .expect h2::after { transform-origin: 0 0; transition: scale 1.6s .4s var(--soft); }
   .anim .expect h2:not(.in)::after { scale: 0 1; }
 }
