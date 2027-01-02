@@ -113,14 +113,21 @@
 @media (max-width: 1199px) { .four { grid-template-columns: 1fr 1fr; } .four > li { aspect-ratio: 1; } .four > li:nth-child(n) img { object-position: 50% 40%; } }
 @media (max-width: 599px) { .four { grid-template-columns: 1fr; } }
 
-/* Why we walk: one light card under its button, no text on the picture (Shafeeq, 2027-01-02: all the words, but a neater layout). The story stands
-   beside the picture, in the proportions of the introduction; the three reasons follow in a row, the two practical notes at the foot. */
+/* Why we walk: one light card under its button (Shafeeq, 2027-01-02: all the words, but a neater layout). The picture fills the top over the whole
+   width, with the story on its shaded left half; the three reasons follow in a row, the two practical notes at the foot. */
 .walk { padding-bottom: max(72px, calc(130 * var(--u))); }
 .walk-card { --side: max(28px, calc(58 * var(--u))); display: grid; grid-template-columns: 1fr 1fr; background: #f4f4f4; }
 .walk-head { align-self: center; padding: calc(36 * var(--u)) max(24px, calc(40 * var(--u))) calc(35 * var(--u)) var(--side); line-height: 1.37; }
 .walk h2 { margin: .35em 0 .4em; }
 .walk-head .sub { margin-bottom: .8em; }
 .walk-head p:not(.eyebrow, .sub) + p { margin-top: .9em; }
+@media (min-width: 900px) {
+  .walk-head { grid-area: 1 / 1; z-index: 1; color: #fff; text-shadow: 0 0 14px rgb(0 0 0 / .4); }
+  .walk-head h2 { color: inherit; }
+  .walk-card .pic { grid-area: 1 / 1 / auto / -1; }
+  .walk-card .pic img { object-position: 50% 94%; } /* the footpath and its bridge */
+  .walk-card .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(14 24 12 / .8), rgb(14 24 12 / .72) 30%, rgb(14 24 12 / .5) 46%, rgb(14 24 12 / .2) 62%, rgb(14 24 12 / 0) 78%); }
+}
 .walk-card .pic { position: relative; overflow: hidden; --amp: 3%; }
 .walk-card .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .anim .walk-card .pic[data-drift] img { height: 108%; top: -4%; }
@@ -130,7 +137,7 @@
 .reasons > div + div::before { content: ""; position: absolute; inset: .3em auto .3em calc(var(--gap) * -1); width: 1px; background: #d4d4d4; }
 .reasons h3 { margin-bottom: .4em; color: var(--blue); font-size: var(--t-card); font-weight: 300; line-height: 1.2; }
 .walk-notes { grid-template-columns: 1fr 1fr; margin-inline: var(--side); padding-block: calc(20 * var(--u)) calc(26 * var(--u)); border-top: 1px solid #d4d4d4; color: #555; font-size: max(15px, calc(16 * var(--u))); }
-.walk-notes p:first-child { padding-right: max(24px, calc(40 * var(--u))); } /* so the second starts under the edge of the picture */
+.walk-notes p:first-child { padding-right: max(24px, calc(40 * var(--u))); } /* the second starts in the middle of the card */
 
 @media (max-width: 899px) {
   .begin, .walk { padding-bottom: 64px; }
