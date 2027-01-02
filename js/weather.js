@@ -1,10 +1,11 @@
-/* The weather box in the banner: the weather for the current hour in Bastian, Virginia (37.1537, -81.1512), the town
-   nearest to Shafeeq's pin on Google Maps (Wolf Creek Golf Resort, Bland County, about 5 km away). It comes straight from the US National Weather Service (api.weather.gov): free for any
-   use, no key. The box shows only once there is real weather to show. */
+/* The weather box in the banner: the weather in Bland, Virginia (37.1018, -81.1162), in Fahrenheit and miles per hour, straight from the
+   US National Weather Service (api.weather.gov): free for any use, no key. Temperature, wind and sky are what the nearest weather
+   station last measured, which comes closest to what Google shows for Bland (Shafeeq compares with it); the chance of rain, and
+   anything the station leaves out, is the forecast for the current hour. The box shows only once there is real weather to show. */
 (() => {
   const box = document.querySelector('.weather');
   if (!box) return;
-  const SPOT = [37.1537, -81.1512], HALF_HOUR = 18e5, WEEK = 6048e5;
+  const SPOT = [37.1018, -81.1162], HALF_HOUR = 18e5, WEEK = 6048e5;
 
   /* The icons of Shafeeq's two Shutterstock sets (2681786423: sun and moon; 2832782733: all others) */
   const icons = {
@@ -21,7 +22,7 @@
     'wind': 'M21.7 23.7L39.5 23.7C43.2 23.7 46.1 26.6 46.1 30.3L46.1 30.7C46.1 34.4 43.2 37.3 39.5 37.3C35.9 37.3 32.9 34.4 32.9 30.7L32.9 30.5M1.9 23.7L16.7 23.7M11.8 32.1L21.5 32.1C25.2 32.1 28.1 35 28.1 38.7L28.1 39.1C28.1 42.8 25.2 45.7 21.5 45.7C17.8 45.7 14.9 42.8 14.9 39.1L14.9 38.9M1.9 32.1L6.5 32.1M11.8 15.9L31.4 15.9C35.1 15.9 38 13 38 9.3L38 8.9C38 5.2 35.1 2.3 31.4 2.3C27.7 2.3 24.8 5.2 24.8 8.9L24.8 9.1M1.9 15.9L5.6 15.9',
   };
 
-  /* The service's words ("Slight Chance Light Snow") as an icon and a short label */
+  /* The service's words ("Slight Chance Light Snow") as an icon and a short label; nothing for words that say nothing about the sky */
   const sky = (words, day) => {
     const s = words.toLowerCase(), maybe = /chance|isolated|scattered/.test(s), has = r => r.test(s);
     if (has(/thunder|storms/)) return ['storm', maybe ? 'Storm Risk' : 'Storms'];
@@ -29,11 +30,11 @@
     if (has(/freezing (rain|drizzle)|sleet|wintry|\bice\b/)) return ['sleet', maybe ? 'Chance of Sleet' : 'Sleet'];
     if (has(/snow|flurr|blizzard/)) return ['snow', maybe ? 'Chance of Snow' : has(/light|flurr/) ? 'Light Snow' : 'Snow'];
     if (has(/rain|shower|drizzle/)) return ['rain', maybe ? 'Chance of Rain' : has(/light|drizzle/) ? 'Light Rain' : 'Rain'];
-    if (has(/fog|mist|haze|smoke|dust/)) return ['fog', has(/fog|mist/) ? 'Fog' : 'Haze'];
+    if (has(/fog|mist|haz|smoke|dust/)) return ['fog', has(/fog|mist/) ? 'Fog' : 'Haze'];
     if (has(/partly|mostly (sunny|clear)/)) return [day ? 'partly-day' : 'partly-night', has(/partly/) ? 'Partly Cloudy' : day ? 'Mostly Sunny' : 'Mostly Clear'];
     if (has(/cloud|overcast/)) return ['cloudy', has(/mostly/) ? 'Mostly Cloudy' : 'Cloudy'];
     if (has(/wind|breez|blust/)) return ['wind', 'Windy'];
-    return day ? ['clear-day', 'Sunny'] : ['clear-night', 'Clear Night'];
+    if (has(/clear|sunny|fair/)) return day ? ['clear-day', 'Sunny'] : ['clear-night', 'Clear Night'];
   };
 
   /* Whether the sun is up at the resort. The service calls 6 am to 6 pm "day" all year, which would show a sun in the dark in winter
@@ -48,41 +49,48 @@
 
   let known = {};
   try { known = JSON.parse(localStorage.getItem('weather')) || {}; } catch {}
-  if (known.spot !== String(SPOT)) known = { spot: String(SPOT) }; // the place has changed: forget what was kept for the old one
+  const OF = `${SPOT} measured, F`;
+  if (known.of !== OF) known = { of: OF }; // the place or the way of asking has changed: forget what was kept
   const keep = () => { try { localStorage.setItem('weather', JSON.stringify(known)); } catch {} };
 
   const show = () => {
     const now = Date.now(), hour = known.hours?.find(h => Date.parse(h.from) <= now && now < Date.parse(h.to));
     box.hidden = !hour;
     if (!hour) return;
-    const [icon, label] = sky(hour.words, sunUp(now)), put = (name, text) => { box.querySelector(`[data-weather="${name}"]`).textContent = text; };
+    const seen = known.seen && now - Date.parse(known.seen.time) < 2 * 36e5 ? known.seen : {}, day = sunUp(now);
+    const [icon, label] = sky(seen.words || '', day) || sky(hour.words, day) || ['cloudy', hour.words];
+    const put = (name, text) => { box.querySelector(`[data-weather="${name}"]`).textContent = text; }, temp = seen.temp ?? hour.temp;
     box.querySelector('path').setAttribute('d', icons[icon]);
-    put('temp', `${hour.temp < 0 ? '\u2212' : ''}${Math.abs(hour.temp)}\u00b0C`);
+    put('temp', `${temp < 0 ? '\u2212' : ''}${Math.abs(temp)}\u00b0F`);
     put('sky', label);
-    put('wind', `${hour.wind} km/h`);
+    put('wind', `${seen.wind ?? hour.wind} mph`);
     put('rain', `${hour.rain}%`);
   };
 
-  const get = async url => {
+  const get = async (url, part = all => all.properties) => {
     const answer = await fetch(url);
     if (!answer.ok) throw new Error(answer.status);
-    return (await answer.json()).properties;
+    return part(await answer.json());
   };
+  /* A measured value, or nothing when the station left it out */
+  const measured = (v, turn) => typeof v?.value === 'number' ? Math.round(turn(v.value)) : undefined;
   const load = async () => {
-    /* Which square of the service's map the resort is in: asked once a week, it hardly ever changes. */
+    /* Which square of the service's map Bland is in, and its nearest station: asked once a week, they hardly ever change. */
     if (!known.grid || Date.now() - known.found > WEEK) {
-      known.grid = (await get(`https://api.weather.gov/points/${SPOT}`)).forecastHourly;
+      const spot = await get(`https://api.weather.gov/points/${SPOT}`);
+      known.station = (await get(`${spot.observationStations}?limit=1`, all => all.features[0].properties)).stationIdentifier;
+      known.grid = spot.forecastHourly;
       known.found = Date.now();
     }
-    const { periods } = await get(`${known.grid}?units=si`).catch(e => { delete known.grid; throw e; });
+    const [{ periods }, now] = await Promise.all([
+      get(`${known.grid}?units=us`).catch(e => { delete known.grid; throw e; }),
+      get(`https://api.weather.gov/stations/${known.station}/observations/latest`).catch(() => null),
+    ]);
     known.hours = periods.slice(0, 12).map(p => {
       const wind = Math.max(...(String(p.windSpeed).match(/[\d.]+/g) || [0]).map(Number));
-      return {
-        from: p.startTime, to: p.endTime, words: p.shortForecast || '', rain: p.probabilityOfPrecipitation?.value ?? 0,
-        temp: Math.round(p.temperatureUnit === 'F' ? (p.temperature - 32) / 1.8 : p.temperature),
-        wind: Math.round(/mph/.test(p.windSpeed) ? wind * 1.609 : wind),
-      };
+      return { from: p.startTime, to: p.endTime, words: p.shortForecast || '', rain: p.probabilityOfPrecipitation?.value ?? 0, temp: Math.round(p.temperature), wind: Math.round(wind) };
     });
+    if (now) known.seen = { time: now.timestamp, words: now.textDescription, temp: measured(now.temperature, c => c * 1.8 + 32), wind: measured(now.windSpeed, k => k / 1.609) };
     known.at = Date.now();
     keep();
   };

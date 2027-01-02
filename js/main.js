@@ -114,12 +114,13 @@
   names.addEventListener('focusout', () => point());
   addEventListener('resize', () => point(focused()));
 
-  /* The sections at the far left: which one is on screen, and which dots stand over a picture and so turn white. */
+  /* The sections at the far left: which one is on screen, and which dots stand over a picture and so turn white. The name of the section
+     shows from its start until the next one in the list begins; on the banner and from the folded part on there is none. */
   const places = document.querySelector('.places'), dots = [...places.querySelectorAll('li')];
   const goals = dots.map(li => document.querySelector(li.firstElementChild.hash));
   const spaces = document.querySelector('.spaces.story'), sky = document.querySelector('.sky');
   const dark = [...document.querySelectorAll('.hero, .journey, .fold-head, .chapter .pic, .walk-view, .footer')];
-  const grass = document.querySelector('.life');
+  const grass = document.querySelector('.life'), folded = document.querySelector('.fold');
   let current = -1, waiting = false;
   const place = () => {
     waiting = false;
@@ -130,16 +131,26 @@
       n === now ? li.firstElementChild.setAttribute('aria-current', 'true') : li.firstElementChild.removeAttribute('aria-current');
     });
     current = now;
-    const x = dots[0].offsetWidth * .6;
-    const zones = dark.map(e => e.getBoundingClientRect()).filter(r => r.left < x).map(r => [r.top, r.bottom]);
-    if (sky) { const r = sky.getBoundingClientRect(); zones.push([r.top + innerHeight * .62, r.bottom]); }
-    if (grass) { const r = grass.getBoundingClientRect(); zones.push([r.top, r.top + r.height * .5]); }
-    if (spaces) {
-      const v = getComputedStyle(spaces), r = spaces.firstElementChild.getBoundingClientRect();
-      if (v.getPropertyValue('--fx') * (1 - v.getPropertyValue('--g')) < x) zones.push([r.top, r.bottom]);
-    }
-    dots.map(li => { const r = li.getBoundingClientRect(); return r.top + r.height / 2; })
-      .forEach((y, n) => dots[n].classList.toggle('lit', zones.some(([a, b]) => y >= a && y < b)));
+    const name = dots[now].querySelector('span');
+    places.classList.toggle('away', goals[0].getBoundingClientRect().top >= innerHeight * .5 || folded.getBoundingClientRect().top < Math.max(innerHeight * .5, name.getBoundingClientRect().bottom + 12));
+    /* The dark parts of the page at this distance from the left edge */
+    const zones = x => {
+      const found = dark.map(e => e.getBoundingClientRect()).filter(r => r.left < x).map(r => [r.top, r.bottom]);
+      if (sky) { const r = sky.getBoundingClientRect(); found.push([r.top + innerHeight * .62, r.bottom]); }
+      if (grass) { const r = grass.getBoundingClientRect(); found.push([r.top, r.top + r.height * .58]); }
+      if (spaces) {
+        const v = getComputedStyle(spaces), r = spaces.firstElementChild.getBoundingClientRect();
+        if (v.getPropertyValue('--fx') * (1 - v.getPropertyValue('--g')) < x) found.push([r.top, r.bottom]);
+      }
+      return found;
+    };
+    const light = (all, among) => all.forEach(e => {
+      const r = e.getBoundingClientRect(), y = r.top + r.height / 2;
+      e.classList.toggle('lit', among.some(([a, b]) => y >= a && y < b));
+    });
+    light(dots, zones(dots[0].offsetWidth * .6));
+    const at = name.getBoundingClientRect();
+    light([name], zones(at.left + at.width / 2));
   };
   const placeSoon = () => { if (!waiting) { waiting = true; requestAnimationFrame(place); } };
   addEventListener('scroll', placeSoon, { passive: true });

@@ -116,11 +116,12 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 }
 
 /* The sections of the page at the far left, halfway down the window (Shafeeq's "Menu.ai"): five dots, the one of the section on screen
-   largest, the others smaller and paler the farther they are from it. Pointing at a dot shows its name (Shafeeq: only then).
+   largest and with its name beside it, the others smaller and paler the farther they are from it. Only one name shows at a time: that
+   of the section reached (none yet on the banner, none in the folded part and the footer: .away), or that of a dot pointed at.
    Gray over the white parts, white over pictures (li.lit, js/main.js). --m is one pixel of the design. */
 .places { --m: max(.64px, var(--u)); --row: max(36px, calc(50 * var(--m))); position: fixed; z-index: 4; left: 0; top: 50%; translate: 0 -50%; font-size: max(13px, calc(17.3 * var(--u))); font-weight: 300; line-height: 1.22; }
 .places li { --size: .52; --show: .2; --tone: 155 155 155; }
-.places li[data-far="0"] { --size: 1; --show: 1; }
+.places li[data-far="0"] { --size: 1; --show: 1; --tone: 110 110 110; }
 .places li[data-far="1"] { --size: .815; --show: .6; }
 .places li[data-far="2"] { --size: .58; --show: .44; }
 .places li[data-far="3"] { --show: .3; }
@@ -132,15 +133,25 @@ h2 { font-size: var(--t-head); line-height: 1.13; color: var(--blue); }
 .places a::before { content: ""; flex: none; width: calc(26 * var(--m)); aspect-ratio: 1; margin-left: calc(24 * var(--m)); border-radius: 50%; background: currentColor; scale: var(--size); opacity: var(--show); transition: scale .5s var(--soft), opacity .5s, background-color .4s; }
 .places span { position: absolute; left: 100%; top: 50%; translate: -6px -50%; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity .3s, translate .5s var(--soft), color .4s, visibility 0s .3s; }
 .places .lit span { text-shadow: 0 0 10px rgb(0 0 0 / .45); }
-.places a:is(:hover, :focus-visible) span { opacity: 1; visibility: visible; translate: 0 -50%; transition-delay: 0s; }
+.places a:is(:hover, :focus-visible) span, .places:not(.away) ul:not(:has(a:is(:hover, :focus-visible))) [data-far="0"] span { opacity: 1; visibility: visible; translate: 0 -50%; transition-delay: 0s; }
+/* The name of the section: in once the one before has gone, and gray or white by what lies behind itself */
+.places ul:not(:has(a:is(:hover, :focus-visible))) [data-far="0"] span { --tone: 92 92 92; color: rgb(var(--tone)); text-shadow: none; transition-delay: .3s, .3s, 0s, .3s; }
+.places ul:not(:has(a:is(:hover, :focus-visible))) [data-far="0"] span.lit { --tone: 255 255 255; text-shadow: 0 0 10px rgb(0 0 0 / .45); }
 .places a:is(:hover, :focus-visible)::before { scale: 1; opacity: 1; }
 .places li:not(.lit) a:is(:hover, :focus-visible) { --tone: 110 110 110; }
 .places a:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; border-radius: 8px; }
-/* Narrower windows have no room for a name beside the text of the page: it stands on a small pane */
-@media (max-width: 1439px) {
+/* Less room between the dots and the text of the page: the names break into more lines */
+@media (max-width: 1519px) {
+  .places br { display: none; }
+  .places span { width: max-content; max-width: calc((100vw - max(1100px, 1520 * var(--u))) / 2 - 62 * var(--m) - 8px); white-space: normal; }
+}
+/* No room beside the dots at all: the name of the section stands upright below them, and a dot pointed at shows its name on a small pane */
+@media (max-width: 1359px) {
   .places .lit a, .places li a { --pane: rgb(255 255 255 / .92); }
   .places .lit a { --pane: rgb(26 28 22 / .72); }
-  .places span { padding: 8px 12px; border-radius: 8px; background: var(--pane); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); text-shadow: none; }
+  .places span { max-width: none; white-space: nowrap; padding: 8px 12px; border-radius: 8px; background: var(--pane); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); text-shadow: none; }
+  .places ul:not(:has(a:is(:hover, :focus-visible))) [data-far="0"] a { position: static; }
+  .places ul:not(:has(a:is(:hover, :focus-visible))) [data-far="0"] span { left: calc(37 * var(--m)); top: calc(100% + 4px); translate: -50% 0 !important; rotate: 180deg; writing-mode: vertical-rl; height: max-content; max-height: calc(50vh - 2.5 * var(--row) - 16px); white-space: normal; padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (max-width: 899px) { .places { display: none; } } /* no margin at all: the menu icon has the same five names */
 @media print { .places { display: none; } }
