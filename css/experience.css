@@ -8,7 +8,7 @@
 :root { --cap: max(56px, calc(64 * var(--u))); --near: max(16px, calc(32 * var(--u))); --sill: 0px; }
 .fold { scroll-margin-top: calc(var(--near) + var(--cap)); }
 .fold-body { position: relative; margin-top: calc(var(--sill) * -1); }
-.fold ~ .life { box-shadow: 0 calc(var(--sill) * -1) var(--grass); } /* no white line above it while it slides */
+.fold ~ .life::before { content: ""; position: absolute; inset: calc(var(--sill) * -1) 0 auto; height: calc(var(--sill) + 2px); background: var(--grass); } /* no white line above it while it slides */
 .fold-head { position: relative; z-index: 2; padding-bottom: var(--sill); }
 .life .fold-head, .walk { --sill: 0px; }
 .life .fold-head { margin-top: max(24px, calc(40 * var(--u))); }

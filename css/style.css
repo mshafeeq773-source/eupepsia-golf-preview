@@ -584,6 +584,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .arc path { stroke-width: 1.5; }
   .journey-body { padding: 24px 0 20px; min-height: 0; }
   .journey-head, .journey-lead, .journey .slides { margin-left: 0; }
+  .journey .fold-head { margin-top: 0; }
   .journey-lead { margin-top: 14px; line-height: 1.5; text-shadow: none; }
   .journey .slides { margin-top: calc(var(--scene) * .83 - 24px); }
   .arrows { margin: 8px 0 0; gap: 24px; }
@@ -891,10 +892,13 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .story .track { margin-right: 0; }
   .story .track i { width: 100%; height: 2px; transform: scaleX(var(--p, 0)); }
 }
+@media (max-width: 359px) { .card > div { padding-inline: 18px; } .card ul { column-gap: .5em; } } /* the longest words stay inside the box */
+
 /* Journey told by scrolling (js/main.js adds "tour" when motion is on and the section fits the screen):
    heading, ball path and card stay put while the cards change and the ball flies on.
    --top: how far the section scrolls before it holds; --k: makes the card smaller on short screens;
-   --cta: on phones too short for the button as well, it waits this far below the screen and comes up at the end. */
+   --cta: on phones too short for the button as well, it waits this far below the screen and comes up at the end;
+   --down: on tall phones, how far the picture moves down to show more sky. */
 @media screen {
   .tour { overflow: clip; }
   .tour .arrows { display: none; }
@@ -905,11 +909,11 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
 @media screen and (max-width: 899px) {
   .tour { --m: calc(min(100vw, 66svh) / 390 * .8); } /* a smaller scene, so the golfer stands clear above the box */
   /* The heading and its text scroll by first (--top), then the picture and the box hold. */
-  .tour .scene { top: calc(var(--top, 0) * 1px + var(--strip) + 14px - 100 * var(--m)); }
+  .tour .scene { top: calc(var(--top, 0) * 1px + var(--strip) + 14px - 100 * var(--m) + var(--down, 0px)); }
   .tour .hold { background: linear-gradient(var(--sky) calc(var(--top, 0) * 1px + var(--strip) + 16px), var(--grass) 0); }
-  .tour .journey-body { height: calc(100vh - var(--cap) - var(--sill) + var(--top, 0) * 1px + var(--cta, 0px)); height: calc(100svh - var(--cap) - var(--sill) + var(--top, 0) * 1px + var(--cta, 0px)); display: flex; flex-direction: column; padding: 24px 0 18px; }
+  .tour .journey-body { height: calc(100vh - var(--cap) - var(--sill) + var(--top, 0) * 1px + var(--cta, 0px)); height: calc(100svh - var(--cap) - var(--sill) + var(--top, 0) * 1px + var(--cta, 0px)); display: flex; flex-direction: column; padding: 24px 0; }
   .tour :is(.journey-head, .journey-lead) { flex: none; }
-  .tour :is(.journey-lead, .slides) { margin-bottom: auto; } /* what room is left stands half above and half below the box */
+  .tour .journey-lead { margin-bottom: auto; } /* the box stands close above the blue button; js/main.js gives the room left over to the picture (--m, --down) */
   .tour .slides { margin-top: calc(303 * var(--m) + 20px); }
   .tour .slides { --t-card: calc(20px * var(--k, 1)); font-size: calc(16px * var(--k, 1)); flex: 0 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); }
   .tour .card > div { padding: 18px 20px 16px; }

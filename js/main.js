@@ -490,8 +490,11 @@
       const x = was ?? -section.getBoundingClientRect().top - top, old = held && x > 0 && x < stay * slides.length ? x / stay : null;
       width = innerWidth;
       section.classList.add('tour');
+      section.style.removeProperty('--m');
+      set('--down', '0px');
+      const short = () => Math.max(...slides.map(s => s.firstElementChild.scrollHeight - s.clientHeight)); /* phones: what the longest card lacks */
       const fits = () => small
-        ? slides.every(s => s.firstElementChild.scrollHeight <= s.clientHeight + 1)
+        ? short() <= 1
         : cards.offsetTop + cards.offsetHeight - title.offsetTop <= H - S - 40;
       /* Phones: the heading and its text scroll by, then the picture holds. */
       const above = Math.round(lead.getBoundingClientRect().bottom - root.getBoundingClientRect().top) - S;
@@ -499,11 +502,27 @@
       let k = 1;
       set('--k', k);
       set('--cta', '0px');
-      if (small && !fits()) set('--cta', '76px');
+      if (small && !fits()) {
+        /* A little short: the button goes closer to the edge, and the card gets up to 5% smaller. Much too short: the button waits below the screen. */
+        for (k = 1; k > .94 && !fits(); k -= .025) {
+          set('--k', k);
+          set('--cta', '0px');
+          set('--cta', `${Math.min(10, Math.max(0, short()))}px`);
+        }
+        k = fits() ? k + .025 : 1;
+        set('--k', k);
+        if (!fits()) set('--cta', '76px');
+      }
       const least = small ? .875 : .74;
       while (!fits() && k > least) set('--k', k = Math.max(least, k - .025));
       held = fits();
       top = small && held ? above : 0;
+      if (top) {
+        /* Tall phones: the picture grows to the width of the window; what is still left goes half to the sky, half to the grass below the golfer. */
+        const edge = parseFloat(getComputedStyle(cards).marginTop), m = (edge - 20) / 303, more = Math.min(innerWidth / 390 - m, (cards.offsetTop - lead.offsetTop - lead.offsetHeight - edge) / 303);
+        if (more > .01) set('--m', `${m + more}px`);
+        set('--down', `${Math.min(50 * (m + more), Math.max(0, cards.offsetTop - lead.offsetTop - lead.offsetHeight - parseFloat(getComputedStyle(cards).marginTop)) / 2)}px`);
+      }
       if (!small) {
         /* Too short even so: let the heading go, but never the ball path. */
         const from = root.offsetTop + title.offsetTop, to = root.offsetTop + cards.offsetTop + cards.offsetHeight;
