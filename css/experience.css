@@ -1,27 +1,29 @@
-/* The Golf Experience: a section of the home page, folded behind a blue bar before the footer (Shafeeq's sketch, 2026-12-31). Loaded after
-   style.css, which holds the sizes, colors and buttons. Until that day it was a page of its own. */
+/* The Golf Experience: a section of the home page, folded behind the blue button under the golfer (Shafeeq, 2027-01-02; before that it stood
+   above the footer, and for a day it was a page of its own). Loaded after style.css, which holds the sizes, colors and buttons. */
 
-/* The bar that opens it is one of the site's buttons (.plan in style.css: Poppins Medium, the same corners, filled dark on hover), only blue, a
-   little taller and as wide as the content of the page (Shafeeq, 2027-01-02). Label and arrow stand together in the middle.
-   Closed it has as much white below as above it; opened, the content follows a little closer: --spare is the difference, which js/main.js
-   reads as the lower scroll margin while the section moves. */
-.fold { --gap: max(40px, calc(84 * var(--u))); --spare: max(24px, calc(46 * var(--u))); scroll-margin: max(16px, calc(32 * var(--u))) 0 var(--spare); }
-.footer { margin-top: 0; } /* the last picture touches it */
-.fold-head { padding-bottom: var(--gap); }
-.fold-head:has(+ [hidden]) { padding-bottom: calc(var(--gap) + var(--spare)); }
-.fold-head button { --move: 0; display: flex; align-items: center; justify-content: center; gap: .8em; min-height: max(56px, calc(64 * var(--u))); padding: 0 20px; border-radius: calc(max(48px, 48 * var(--u)) * .16); background: var(--blue); color: #fff; font-size: max(17px, calc(20 * var(--u))); font-weight: 500; line-height: 1.2; white-space: nowrap; transition: background .35s, scale .2s; }
+/* The button is one of the site's (.plan in style.css: Poppins Medium, the same corners, filled dark on hover), only blue, a little taller
+   and as wide as the content. It stands on the grass right under the golfer's feet, label and arrow together in the middle.
+   Closed, "Golf for Life" follows on the same grass. Open, the button is the head of a white card with the introduction: its lower corners
+   become square and the card joins on without a gap. --cap: its height; --near: how far from the top it stops when it opens; --sill: the
+   grass left below it at the foot of a phone's window, which the card covers. */
+:root { --cap: max(56px, calc(64 * var(--u))); --near: max(16px, calc(32 * var(--u))); --sill: 0px; }
+.fold { scroll-margin-top: calc(var(--near) + var(--cap)); }
+.fold-body { position: relative; margin-top: calc(var(--sill) * -1); }
+.fold ~ .life { box-shadow: 0 calc(var(--sill) * -1) var(--grass); } /* no white line above it while it slides */
+.fold-head { position: relative; z-index: 2; padding-bottom: var(--sill); }
+.fold-head button { display: flex; align-items: center; justify-content: center; gap: .8em; min-height: var(--cap); padding: 0 20px; border-radius: calc(max(48px, 48 * var(--u)) * .16); scroll-margin-top: var(--near); background: var(--blue); color: #fff; font-size: max(17px, calc(20 * var(--u))); font-weight: 500; line-height: 1.2; white-space: nowrap; transition: background .35s, scale .2s, border-radius .3s .65s; }
 .fold-head svg { flex: none; width: .95em; height: auto; overflow: visible; stroke-width: 5.4; transition: rotate .7s var(--soft), translate .45s var(--soft); }
-.fold-head button:focus-visible { background: var(--ink); }
+.fold-head button:focus-visible { background: var(--ink); outline-color: #fff; }
 .fold-head button:focus-visible svg { translate: 0 3px; }
 @media (hover: hover) {
   .fold-head button:hover { background: var(--ink); }
   .fold-head button:hover svg { translate: 0 3px; }
 }
+.fold-head [aria-expanded="true"] { border-end-start-radius: 0; border-end-end-radius: 0; transition-delay: 0s; }
 .fold-head [aria-expanded="true"] svg { rotate: 180deg; }
 .fold-head [aria-expanded="true"]:is(:hover, :focus-visible) svg { translate: 0 -3px; }
-.fold-head button:active { scale: .99; }
-.moving-below { position: relative; z-index: 1; } /* the footer slides over the content while it opens and closes */
-@media (max-width: 899px) { .fold { margin-top: 64px; } }
+.fold-head [aria-expanded="false"]:active { scale: .99; }
+@media (max-width: 899px) { :root { --sill: 14px; } }
 @media (max-width: 359px) { .fold-head button { padding: 0 12px; font-size: 16px; } } /* still one line */
 
 /* The weights of Shafeeq's layout for these parts: headings Light, the lines below them and the names of the steps and tiles Regular */
@@ -31,17 +33,29 @@
 .walk .sub { font-size: var(--t-card); }
 .expect p, .included p, .walk p { text-wrap: pretty; }
 
-/* Introduction: the same layout as on the home page */
-@media (min-width: 900px) { .begin { padding-top: 0; grid-template-columns: 565fr 901fr; gap: calc(54 * var(--u)); padding-bottom: 0; } .begin .pic { min-height: calc(546 * var(--u)); } }
-.begin .pic { --amp: 1.5%; }
-.begin .pic img { object-position: 92% 50%; }
-.anim .begin .pic img { height: 104%; top: -2%; } /* a small drift, so the whole club stays in view */
+/* Introduction: a white card under the button, made like the one of Golf for Life that follows the section, on the same fading grass */
+.begin-card { display: grid; grid-template: "text pic" auto "more pic" 1fr / 690fr 830fr; background: #fff; line-height: 1.37; }
+.begin-text { grid-area: text; padding: calc(54 * var(--u)) calc(50 * var(--u)) 0 calc(58 * var(--u)); }
+.begin-more { grid-area: more; padding: 1em calc(50 * var(--u)) calc(54 * var(--u)) calc(58 * var(--u)); }
 .begin h2 { margin: .35em 0 .4em; }
-#begin { scroll-margin-top: calc(40 * var(--u)); }
+.begin-card p { text-wrap: pretty; }
+.begin-card .sub { margin-bottom: 1.1em; }
+.begin-card p:not(.eyebrow, .sub) + p { margin-top: 1em; }
+/* On laptops and tablets the letters are larger beside the picture: the last two paragraphs go under it, so that it keeps its width and shows both people */
+@media (min-width: 900px) and (max-width: 1599px) {
+  .begin-card { grid-template: "text pic" auto "more more" auto / 1fr 1fr; }
+  .begin-text { padding: 36px 32px 8px max(28px, calc(58 * var(--u))); }
+  .begin-more { display: grid; grid-template-columns: 1fr 1fr; padding: 24px 0 36px; }
+  .begin-card .begin-more p:not(.eyebrow, .sub) { margin: 0; padding: 0 32px 0 max(28px, calc(58 * var(--u))); }
+}
+.begin .pic { grid-area: pic; --amp: 1.5%; position: relative; overflow: hidden; }
+.begin .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 92% 50%; }
+.anim .begin .pic img { height: 104%; top: -2%; } /* a small drift, so the whole club stays in view */
+#begin { scroll-margin-top: calc(var(--near) + var(--cap)); }
 
 /* What to expect: four chapters over the full width, picture at the left, text at the right. Where there is room (.stack, set in js) each stands still
    while the next rises over it: --in is how far a chapter has come up (0 to 1), --out how far the next one covers it. */
-.expect { padding-top: calc(150 * var(--u)); scroll-margin-top: calc(-70 * var(--u)); }
+.expect { padding-top: calc(20 * var(--u)); scroll-margin-top: calc(60 * var(--u)); }
 .expect h2 { display: flex; align-items: flex-end; gap: calc(22 * var(--u)); margin-bottom: calc(54 * var(--u)); line-height: 1; text-transform: uppercase; }
 .expect h2::after { content: ""; flex: 1; height: 1px; margin-bottom: .1em; background: var(--blue); }
 .chapters { position: relative; }
@@ -102,8 +116,8 @@
 .walk { scroll-margin-top: calc(-1 * var(--strip)); }
 .walk-view { position: relative; display: grid; min-height: 100vh; min-height: 100svh; color: #fff; background: #26351a; }
 .walk-view > .pic { position: absolute; inset: 0; }
-.walk-view > .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(12 26 30 / .74), rgb(12 26 30 / .56) 36%, rgb(12 26 30 / .12) 68%, rgb(12 26 30 / 0)), linear-gradient(0deg, rgb(12 22 12 / .74), rgb(12 22 12 / .5) 24%, rgb(12 22 12 / 0) 62%); }
-.walk-view > .wrap { position: relative; display: flex; flex-direction: column; gap: calc(34 * var(--u)); padding-block: calc(82 * var(--u)) calc(46 * var(--u)); }
+.walk-view > .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--grass), rgb(65 80 31 / .86) calc(40 * var(--u)), rgb(65 80 31 / .5) calc(100 * var(--u)), rgb(65 80 31 / 0) calc(190 * var(--u))), linear-gradient(90deg, rgb(12 26 30 / .74), rgb(12 26 30 / .56) 36%, rgb(12 26 30 / .12) 68%, rgb(12 26 30 / 0)), linear-gradient(0deg, rgb(12 22 12 / .74), rgb(12 22 12 / .5) 24%, rgb(12 22 12 / 0) 62%); }
+.walk-view > .wrap { position: relative; display: flex; flex-direction: column; gap: calc(34 * var(--u)); padding-block: calc(82 * var(--u)) calc(104 * var(--u)); } /* melts into the grass on which Golf for Life stands */
 .walk-view .glass { margin-top: auto; }
 .walk-head { text-shadow: 0 0 14px rgb(0 0 0 / .45); }
 .walk h2 { margin: .35em 0 .55em; color: inherit; }
@@ -120,9 +134,11 @@
 .walk-notes p { max-width: 37em; }
 
 @media (max-width: 899px) {
-  .begin { padding-block: 0 64px; }
-  .begin .pic { aspect-ratio: 33 / 20; }
-  .expect { padding-top: 40px; scroll-margin-top: 0; }
+  .begin-card { grid-template: "text" "more" "pic" / 1fr; line-height: 1.5; }
+  .begin-text { padding: 32px 24px 0; }
+  .begin-more { padding: 1em 24px 34px; }
+  .begin .pic { aspect-ratio: 33 / 24; }
+  .expect { padding-top: 0; scroll-margin-top: 20px; }
   .expect h2 { margin-bottom: 20px; gap: 14px; }
   .chapter { display: block; overflow: visible; }
   .chapter .pic { position: sticky; top: 0; aspect-ratio: 1; max-height: 80vh; width: 100%; } /* the text slides up over the picture */
@@ -131,8 +147,8 @@
   .words p:not(.eyebrow, .sub) { line-height: 1.5; }
   .included { padding-block: 56px 64px; line-height: 1.5; }
   .included-head { margin-bottom: 32px; }
-  .walk-view > .wrap { gap: 32px; padding-block: 64px 28px; line-height: 1.5; }
-  .walk-view > .pic::after { background: linear-gradient(rgb(12 26 30 / .62), rgb(12 26 30 / .46) 50%, rgb(12 22 12 / .68) 86%); }
+  .walk-view > .wrap { gap: 32px; padding-block: 64px 44px; line-height: 1.5; }
+  .walk-view > .pic::after { background: linear-gradient(0deg, var(--grass), rgb(65 80 31 / 0) 90px), linear-gradient(rgb(12 26 30 / .62), rgb(12 26 30 / .46) 50%, rgb(12 22 12 / .68) 86%); }
   .glass { grid-template-columns: 1fr; }
   .glass > div { padding: 24px 22px; }
   .glass > div + div { border: 0; border-top: 1px solid rgb(255 255 255 / .3); }

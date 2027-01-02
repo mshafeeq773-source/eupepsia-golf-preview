@@ -73,7 +73,7 @@
   const hush = () => { quiet = true; showBar(false); settle(); };
   ['wheel', 'touchmove'].forEach(type => addEventListener(type, () => { quiet = false; }, { passive: true }));
   addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) hush(); });
-  /* Never over the blue bar that opens and closes The Golf Experience: a visitor who scrolls up to it wants to use it. */
+  /* Never over the blue button that opens and closes The Golf Experience: a visitor who scrolls up to it wants to use it. */
   const cap = document.querySelector('.fold-head button');
   const capped = () => { const r = cap.getBoundingClientRect(); return r.top < bar.offsetHeight && r.bottom > 0; };
   addEventListener('scroll', () => {
@@ -115,12 +115,12 @@
   addEventListener('resize', () => point(focused()));
 
   /* The sections at the far left: which one is on screen, and which dots stand over a picture and so turn white. The name of the section
-     shows from its start until the next one in the list begins; on the banner and from the folded part on there is none. */
+     shows from its start until the next one in the list begins; on the banner and on the footer there is none. */
   const places = document.querySelector('.places'), dots = [...places.querySelectorAll('li')];
   const goals = dots.map(li => document.querySelector(li.firstElementChild.hash));
   const spaces = document.querySelector('.spaces.story'), sky = document.querySelector('.sky');
   const dark = [...document.querySelectorAll('.hero, .journey, .fold-head button, .chapter .pic, .walk-view, .footer')];
-  const grass = document.querySelector('.life'), folded = document.querySelector('.fold');
+  const grass = document.querySelectorAll('.life, .begin'), foot = document.querySelector('.footer');
   let current = -1, waiting = false;
   const place = () => {
     waiting = false;
@@ -132,12 +132,12 @@
     });
     current = now;
     const name = dots[now].querySelector('span');
-    places.classList.toggle('away', goals[0].getBoundingClientRect().top >= innerHeight * .5 || folded.getBoundingClientRect().top < Math.max(innerHeight * .5, name.getBoundingClientRect().bottom + 12));
+    places.classList.toggle('away', goals[0].getBoundingClientRect().top >= innerHeight * .5 || foot.getBoundingClientRect().top < Math.max(innerHeight * .5, name.getBoundingClientRect().bottom + 12));
     /* The dark parts of the page at this distance from the left edge */
     const zones = x => {
       const found = dark.map(e => e.getBoundingClientRect()).filter(r => r.left < x).map(r => [r.top, r.bottom]);
       if (sky) { const r = sky.getBoundingClientRect(); found.push([r.top + innerHeight * .62, r.bottom]); }
-      if (grass) { const r = grass.getBoundingClientRect(); found.push([r.top, r.top + r.height * .58]); }
+      grass.forEach(g => { const r = g.getBoundingClientRect(); found.push([r.top, r.top + r.height * .58]); });
       if (spaces) {
         const v = getComputedStyle(spaces), r = spaces.firstElementChild.getBoundingClientRect();
         if (v.getPropertyValue('--fx') * (1 - v.getPropertyValue('--g')) < x) found.push([r.top, r.bottom]);
@@ -158,62 +158,75 @@
   addEventListener('resize', placeSoon);
   place();
 
-  /* The Golf Experience, folded behind its bar. The page gets its full new height at once; what moves is only the part on screen: the
-     content is uncovered from the top while the footer, lying over it, slides down and away, and the bar travels to the top of the window. */
+  /* The Golf Experience, folded behind the blue button under the golfer. The page gets its full new height at once; what moves is only the
+     part on screen: the content is uncovered from the button down while the sections below slide away, and the button travels to the top of
+     the window. Closing runs the same way back, with the button staying where it is. */
   {
-    const fold = document.querySelector('.fold'), body = fold.querySelector('.fold-body'), button = fold.querySelector('.fold-head button');
-    const below = document.querySelector('.footer');
+    const fold = document.querySelector('.fold'), body = fold.querySelector('.fold-body'), button = document.querySelector('.fold-head button');
     /* Have its first picture ready before anyone opens it. */
-    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); body.querySelector('img').loading = 'eager'; } }, { rootMargin: '150% 0px' });
-    near.observe(fold);
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); body.querySelector('img').loading = 'eager'; } }, { rootMargin: '50% 0px' });
+    near.observe(button.closest('.journey'));
     let busy = false;
     const say = on => button.setAttribute('aria-expanded', String(on));
-    const unfold = () => { body.hidden = false; say(true); body.dispatchEvent(new Event('unfold')); };
     const go = y => scrollTo({ top: y, behavior: 'instant' });
-    /* The white below the bar is wider while the section is closed: by how much */
-    const spare = () => parseFloat(getComputedStyle(fold).scrollMarginBottom);
-    /* Shows the first "part" pixels of the content while the page scrolls along. */
+    /* The browser is not to follow the sections below when something opens above them: that is done here. */
+    const loose = on => { root.style.overflowAnchor = on ? 'none' : ''; };
+    const unfold = () => { body.hidden = false; say(true); body.dispatchEvent(new Event('unfold')); };
+    /* Shows the first "part" pixels of the content while the page scrolls along to y. */
     const run = (from, to, y, done) => {
-      const extra = spare();
-      const all = body.offsetHeight, y0 = scrollY, start = performance.now(), ms = 950;
+      const all = body.offsetHeight, lap = -parseFloat(getComputedStyle(body).marginTop), y0 = scrollY, start = performance.now(), ms = 950;
+      /* Of the sections below, those that can come into view */
+      const below = [];
+      for (let e = fold.nextElementSibling, tall = 0; e && tall < innerHeight * 1.5; e = e.nextElementSibling) { below.push(e); tall += e.offsetHeight; }
       let steer = true;
       const release = () => { steer = false; };
       ['wheel', 'touchstart'].forEach(t => addEventListener(t, release, { passive: true }));
       busy = true;
       hush();
-      below.classList.add('moving-below');
       const frame = now => {
-        const t = Math.min(1, Math.max(0, (now - start) / ms)), k = t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2, part = from + (to - from) * k;
+        const t = Math.min(1, Math.max(0, (now - start) / ms)), k = t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2, part = Math.round(from + (to - from) * k);
         body.style.clipPath = `inset(0 0 ${all - part}px)`;
-        below.style.transform = `translateY(${part - all + extra * (to > from ? 1 - k : k)}px)`;
+        below.forEach(e => { e.style.transform = `translateY(${part - all + lap * (to > from ? 1 - k : k)}px)`; });
         if (steer) go(y0 + (y - y0) * k);
         if (t < 1) return requestAnimationFrame(frame);
         ['wheel', 'touchstart'].forEach(t => removeEventListener(t, release));
-        body.style.clipPath = below.style.transform = '';
-        below.classList.remove('moving-below');
+        body.style.clipPath = '';
+        below.forEach(e => { e.style.transform = ''; });
+        below[0].querySelector('[data-dissolve]')?.classList.add('in'); /* already there when the section closes again */
         done?.();
         busy = false;
+        requestAnimationFrame(() => requestAnimationFrame(() => loose(false)));
       };
       frame(start);
     };
-    const close = () => {
-      say(false);
-      const all = body.offsetHeight, top = body.getBoundingClientRect().top, seen = Math.min(all, innerHeight - top);
-      const shut = () => { body.hidden = true; };
-      if (!anim) return shut();
-      run(seen, 0, Math.min(scrollY, root.scrollHeight - all + spare() - innerHeight), shut);
-    };
     button.addEventListener('click', () => {
       if (busy) return;
-      if (!body.hidden) return close();
+      loose(true);
+      if (!body.hidden) {
+        say(false);
+        const shut = () => { body.hidden = true; };
+        if (anim) return run(Math.min(body.offsetHeight, Math.max(0, innerHeight - body.getBoundingClientRect().top)), 0, scrollY, shut);
+        shut();
+        return loose(false);
+      }
+      /* While the journey holds its picture, the button stands still but its place in the page is further down: go there first, unseen. */
+      const ahead = fold.getBoundingClientRect().top - button.parentElement.getBoundingClientRect().bottom;
+      if (ahead > 2) go(scrollY + ahead);
       unfold();
-      if (anim) run(0, Math.min(body.offsetHeight, innerHeight), scrollY + fold.getBoundingClientRect().top - parseFloat(getComputedStyle(fold).scrollMarginTop) - resorts.offsetHeight);
+      if (anim) run(0, Math.min(body.offsetHeight, innerHeight), scrollY + button.getBoundingClientRect().top - parseFloat(getComputedStyle(button).scrollMarginTop) - resorts.offsetHeight);
+      else loose(false);
     });
     /* A link to the section or to anything in it opens it before the page goes there. */
     const inside = hash => { try { return hash.length > 1 && fold.contains(document.querySelector(hash)); } catch { return false; } };
     addEventListener('click', e => {
       const a = e.target.closest('a[href^="#"]');
-      if (a && body.hidden && inside(a.hash)) unfold();
+      if (!a || !body.hidden || !inside(a.hash)) return;
+      /* From further down the page: what the visitor sees stays in place while the section opens above it, then the page goes up to it. */
+      const from = a.getBoundingClientRect().top;
+      loose(true);
+      unfold();
+      go(scrollY + a.getBoundingClientRect().top - from);
+      requestAnimationFrame(() => requestAnimationFrame(() => loose(false)));
     }, true);
     const arrive = () => {
       if (!body.hidden || !inside(location.hash)) return;
@@ -461,7 +474,7 @@
      Returns the function for the arrows, or nothing while the screen is too small to hold it. */
   const tour = (root, slides, show) => {
     const section = root.closest('.journey');
-    const title = root.querySelector('.journey-head'), lead = root.querySelector('.journey-lead'), cards = root.querySelector('.slides'), last = root.querySelector('.plan');
+    const title = root.querySelector('.journey-head'), lead = root.querySelector('.journey-lead'), cards = root.querySelector('.slides'), blue = section.querySelector('.fold-head');
     const set = (k, v) => section.style.setProperty(k, v);
     let top = 0, stay = 1, on = 0, held = false, width = 0, due = false, was = null, aim = null, aimTimer;
 
@@ -474,7 +487,7 @@
       section.classList.add('tour');
       const fits = () => small
         ? slides.every(s => s.firstElementChild.scrollHeight <= s.clientHeight + 1)
-        : last.offsetTop + last.offsetHeight - title.offsetTop <= H - S - 40;
+        : cards.offsetTop + cards.offsetHeight - title.offsetTop <= H - S - 40;
       /* Phones: the heading and its text scroll by, then the picture holds. */
       const above = Math.round(lead.getBoundingClientRect().bottom - root.getBoundingClientRect().top) - S;
       if (small) set('--top', above);
@@ -488,8 +501,11 @@
       top = small && held ? above : 0;
       if (!small) {
         /* Too short even so: let the heading go, but never the ball path. */
-        const from = root.offsetTop + title.offsetTop, to = root.offsetTop + last.offsetTop + last.offsetHeight;
+        const from = root.offsetTop + title.offsetTop, to = root.offsetTop + cards.offsetTop + cards.offsetHeight;
         top = Math.max(0, held ? from - S - (H - S - to + from) / 2 : to - H + 14);
+        /* Where the window is tall enough, the blue button under the golfer is in view all the while. */
+        const foot = root.offsetTop + root.offsetHeight + blue.offsetHeight + 24 - H;
+        if (held && foot > top && from - foot >= S + 20) top = foot;
         held = top < Math.min(innerWidth, 2400) / 1920 * 205;
       }
       section.classList.toggle('tour', held);
@@ -783,7 +799,7 @@
     document.querySelectorAll(selector).forEach(el => seen.observe(el));
   };
   reveal('[data-in]', 14);
-  reveal('[data-dissolve]', 28);
+  reveal('[data-dissolve]', 10);
 
   /* The course picture opens to full width once most of it is on screen.
      Watch the section, not the picture: its clip-path would count as hidden area. */

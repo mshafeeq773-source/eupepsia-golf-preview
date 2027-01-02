@@ -297,15 +297,15 @@ html.anim .menu.is-open li { translate: 0 0; }
 .scene { position: absolute; inset: 0; }
 .scene img { width: 100%; height: auto; margin-top: calc(-28 * var(--u)); }
 .scene::before { content: ""; position: absolute; inset: 0 0 auto; height: calc(391 * var(--u)); background: linear-gradient(var(--sky), rgb(87 148 200 / 0)); }
-.scene::after { content: ""; position: absolute; left: 0; right: 0; top: calc(860 * var(--u)); height: calc(280 * var(--u)); background: linear-gradient(rgb(65 80 31 / 0), var(--grass) 82%); }
+.scene::after { content: ""; position: absolute; left: 0; right: 0; top: calc(866 * var(--u)); height: calc(260 * var(--u)); background: linear-gradient(rgb(65 80 31 / 0), var(--grass) 70%); } /* all grass where the picture ends */
 .arc { position: absolute; z-index: 1; left: 0; top: 0; width: 100%; height: auto; overflow: visible; }
 .arc path { fill: none; stroke-width: 2; }
 .arc .stop { fill: #fff; opacity: .4; }
 .arc .ball { fill: url(#ball); }
 .arc-narrow { display: none; }
-.journey-body { position: relative; z-index: 2; padding: calc(60 * var(--u)) 0 calc(235 * var(--u)); min-height: calc(1129 * var(--u)); }
+.journey-body { position: relative; z-index: 2; padding: calc(60 * var(--u)) 0 max(18px, calc(40 * var(--u))); min-height: calc(988 * var(--u)); } /* ends under the golfer's feet, where the blue button stands */
 .journey h2 { color: #fff; margin-top: .35em; }
-.journey-head, .journey-lead, .journey .plan { margin-left: 36.1%; }
+.journey-head, .journey-lead { margin-left: 36.1%; }
 .journey-lead p + p { margin-top: .8em; }
 .journey-lead { margin-top: calc(272 * var(--u)); text-wrap: pretty; text-shadow: 0 0 12px rgb(20 42 60 / .7); }
 /* Only shown where the cards cannot follow the scrolling (see .tour). */
@@ -333,17 +333,18 @@ html.anim .menu.is-open li { translate: 0 0; }
 /* From laptop size up the card is about 12% narrower than the design. Its right edge and its foot stay where they were. */
 @media (min-width: 1200px) {
   .journey-body { --in: min(30vw - 330px, 120 * var(--u)); padding-top: calc(125 * var(--u)); }
-  .journey .slides, .journey-lead, .journey .plan, .arrows { margin-left: calc(36.1% + var(--in)); }
+  .journey .slides, .journey-lead, .arrows { margin-left: calc(36.1% + var(--in)); }
   .journey-lead { margin-top: calc(143 * var(--u) + 28px); }
   .card > div { padding: calc(34 * var(--u)) calc(26 * var(--u)) calc(30 * var(--u)) calc(40 * var(--u)); }
   .card p { margin: .6em 0 1em; }
 }
 
 /* Golf for life */
-/* The card starts on the grass of the section above, close under the journey card. */
+/* The card stands on the grass of the section above, close under the blue button. */
 /* Green to white in even steps, eased at both ends, so no edge shows where it starts or where it reaches white. */
-.life { display: flow-root; position: relative; margin-top: -1px; background: linear-gradient(var(--grass), rgb(66 81 33), rgb(70 84 37), rgb(75 90 44), rgb(82 97 53), rgb(91 105 63), rgb(102 115 75), rgb(113 126 89), rgb(126 138 103), rgb(140 151 119), rgb(154 164 135), rgb(168 178 152), rgb(182 191 168), rgb(196 203 184), rgb(210 215 200), rgb(222 226 214), rgb(233 236 227), rgb(242 244 238), rgb(249 250 247), rgb(253 254 253), #fff); padding: 0 0 max(72px, calc(130 * var(--u))); }
-.life-card { margin-top: calc(-85 * var(--u)); display: grid; grid-template-columns: 930fr 590fr; background: #fff; }
+.life, .begin { display: flow-root; position: relative; padding-bottom: max(72px, calc(130 * var(--u))); background: linear-gradient(var(--grass), rgb(66 81 33), rgb(70 84 37), rgb(75 90 44), rgb(82 97 53), rgb(91 105 63), rgb(102 115 75), rgb(113 126 89), rgb(126 138 103), rgb(140 151 119), rgb(154 164 135), rgb(168 178 152), rgb(182 191 168), rgb(196 203 184), rgb(210 215 200), rgb(222 226 214), rgb(233 236 227), rgb(242 244 238), rgb(249 250 247), rgb(253 254 253), #fff); }
+.life { margin-top: -1px; }
+.life-card { margin-top: max(40px, calc(72 * var(--u))); display: grid; grid-template-columns: 930fr 590fr; background: #fff; }
 .life-card > .pic { min-height: calc(480 * var(--u)); }
 .life-text { padding: calc(58 * var(--u)) calc(36 * var(--u)) calc(58 * var(--u)) calc(58 * var(--u)); align-self: center; line-height: 1.33; }
 .life-text h2 { margin: .35em 0 .6em; line-height: 1.08; }
@@ -580,8 +581,8 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .arc-wide { display: none; }
   .arc-narrow { display: block; width: calc(390 * var(--m)); }
   .arc path { stroke-width: 1.5; }
-  .journey-body { padding: 24px 0 64px; min-height: 0; }
-  .journey-head, .journey-lead, .journey .plan, .journey .slides { margin-left: 0; }
+  .journey-body { padding: 24px 0 20px; min-height: 0; }
+  .journey-head, .journey-lead, .journey .slides { margin-left: 0; }
   .journey-lead { margin-top: 14px; line-height: 1.5; text-shadow: none; }
   .journey .slides { margin-top: calc(var(--scene) * .83 - 24px); }
   .arrows { margin: 8px 0 0; gap: 24px; }
@@ -589,8 +590,8 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .card > div { padding: 28px 24px 30px; }
   .card h3 { font-size: min(var(--t-card), (100vw - 91px) / 15.6); white-space: nowrap; } /* the longest one fits on one line */
 
-  .life { padding: 0 0 64px; }
-  .life-card { grid-template-columns: 1fr; margin-top: 14px; }
+  .life, .begin { padding-bottom: 64px; }
+  .life-card { grid-template-columns: 1fr; margin-top: 26px; }
   .life-card > .pic { min-height: 0; aspect-ratio: 1 / 1; order: -1; }
   .life-card > .pic img { object-position: 50% 0; }
   .life-text { padding: 32px 24px 36px; }
@@ -688,7 +689,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
 }
 
 /* Where the menu lands: a little air above each heading */
-#life { scroll-margin-top: calc(150 * var(--u)); }
+#life { scroll-margin-top: 0px; }
 #beyond { scroll-margin-top: calc(-40 * var(--u)); }
 #approach { scroll-margin-top: calc(-60 * var(--u)); }
 :is(#stay, #nourishment, #boutique, #plan) { scroll-margin-top: max(48px, calc(90 * var(--u))); }
@@ -904,12 +905,11 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
 @media screen and (max-width: 899px) {
   .tour { --m: calc(min(100vw, 66svh) / 390 * .8); } /* a smaller scene, so the golfer stands clear above the box */
   /* The heading and its text scroll by first (--top), then the picture and the box hold. */
-  .tour .hold { height: calc(100vh + var(--top, 0) * 1px + var(--cta, 0px)); height: calc(100lvh + var(--top, 0) * 1px + var(--cta, 0px)); }
   .tour .scene { top: calc(var(--top, 0) * 1px + var(--strip) + 14px - 100 * var(--m)); }
   .tour .hold { background: linear-gradient(var(--sky) calc(var(--top, 0) * 1px + var(--strip) + 16px), var(--grass) 0); }
-  .tour .journey-body { height: calc(100vh + var(--top, 0) * 1px + var(--cta, 0px)); height: calc(100svh + var(--top, 0) * 1px + var(--cta, 0px)); display: flex; flex-direction: column; padding: 24px 0 14px; }
+  .tour .journey-body { height: calc(100vh - var(--cap) - var(--sill) + var(--top, 0) * 1px + var(--cta, 0px)); height: calc(100svh - var(--cap) - var(--sill) + var(--top, 0) * 1px + var(--cta, 0px)); display: flex; flex-direction: column; padding: 24px 0 18px; }
   .tour :is(.journey-head, .journey-lead) { flex: none; }
-  .tour .plan { flex: none; align-self: flex-start; margin-top: calc(18px + var(--cta, 0px) * .2); }
+  .tour :is(.journey-lead, .slides) { margin-bottom: auto; } /* what room is left stands half above and half below the box */
   .tour .slides { margin-top: calc(303 * var(--m) + 20px); }
   .tour .slides { --t-card: calc(20px * var(--k, 1)); font-size: calc(16px * var(--k, 1)); flex: 0 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); }
   .tour .card > div { padding: 18px 20px 16px; }
