@@ -1,11 +1,11 @@
-/* The weather box in the banner: the weather in Bland, Virginia (37.1018, -81.1162), in Fahrenheit and miles per hour, straight from the
-   US National Weather Service (api.weather.gov): free for any use, no key. Temperature, wind and sky are what the nearest weather
-   station last measured, which comes closest to what Google shows for Bland (Shafeeq compares with it); the chance of rain, and
-   anything the station leaves out, is the forecast for the current hour. The box shows only once there is real weather to show. */
+/* The weather box in the banner: it reads "Bland, Virginia", but the weather is that of Bastian (37.1537, -81.1512), the town closest to the
+   resort (Shafeeq, 2027-01-02). In Fahrenheit and miles per hour, straight from the US National Weather Service (api.weather.gov): free for
+   any use, no key. Temperature, wind and sky are what the weather station nearest to Bastian last measured, which comes closest to what
+   Google shows; the chance of rain, and anything the station leaves out, is the forecast for Bastian for the current hour. The box shows only once there is real weather to show. */
 (() => {
   const box = document.querySelector('.weather');
   if (!box) return;
-  const SPOT = [37.1018, -81.1162], HALF_HOUR = 18e5, WEEK = 6048e5;
+  const SPOT = [37.1537, -81.1512], HALF_HOUR = 18e5, WEEK = 6048e5;
 
   /* The icons of Shafeeq's two Shutterstock sets (2681786423: sun and moon; 2832782733: all others) */
   const icons = {
@@ -75,7 +75,7 @@
   /* A measured value, or nothing when the station left it out */
   const measured = (v, turn) => typeof v?.value === 'number' ? Math.round(turn(v.value)) : undefined;
   const load = async () => {
-    /* Which square of the service's map Bland is in, and its nearest station: asked once a week, they hardly ever change. */
+    /* Which square of the service's map Bastian is in, and its nearest station: asked once a week, they hardly ever change. */
     if (!known.grid || Date.now() - known.found > WEEK) {
       const spot = await get(`https://api.weather.gov/points/${SPOT}`);
       known.station = (await get(`${spot.observationStations}?limit=1`, all => all.features[0].properties)).stationIdentifier;
