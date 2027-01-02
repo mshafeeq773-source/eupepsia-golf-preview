@@ -510,7 +510,8 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
 .footer address + ul { margin-top: .5em; }
 .footer-logo { align-self: start; justify-self: start; }
 .footer-logo img { width: max(190px, calc(250 * var(--u))); height: auto; }
-.explore ul { columns: 2; column-gap: calc(24 * var(--u)); }
+.explore { min-width: max-content; }
+.explore ul { display: grid; grid: repeat(5, auto) / auto-flow max-content; column-gap: max(22px, calc(36 * var(--u))); } /* as wide as the names need, so that they never touch */
 .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; margin-top: calc(90 * var(--u)); padding-top: max(18px, calc(26 * var(--u))); border-top: 1px solid rgb(255 255 255 / .22); font-size: max(14px, calc(15 * var(--u))); }
 .legal a::after { content: attr(data-text); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 500; } /* keeps the width of the bold word, so its neighbors stay still */
 .legal ul { display: flex; flex-wrap: wrap; gap: 4px max(24px, calc(36 * var(--u))); }
@@ -639,6 +640,7 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .explore ~ div:not(.legal) { grid-column: span 3; }
   .explore + div:not(.legal) { grid-column: 1 / -1; }
 }
+@media (max-width: 359px) { .explore ~ div:not(.legal) { grid-column: 1 / -1; } }
 @media (min-width: 600px) and (max-width: 899px) {
   .half.is-full > picture img { object-position: 55% 50%; }
   .rooms-text { max-width: 24em; }

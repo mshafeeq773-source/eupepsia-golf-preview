@@ -1,25 +1,28 @@
 /* The Golf Experience: a section of the home page, folded behind a blue bar before the footer (Shafeeq's sketch, 2026-12-31). Loaded after
    style.css, which holds the sizes, colors and buttons. Until that day it was a page of its own. */
 
-/* The bar is as wide as the content of the page (Shafeeq, 2027-01-02). Closed it has as much white below as above it; opened, the
-   content follows a little closer: --spare is the difference, which js/main.js reads as the lower scroll margin while the section moves. */
-.fold { --cap: max(68px, calc(88 * var(--u))); --gap: max(40px, calc(84 * var(--u))); --spare: max(24px, calc(46 * var(--u))); scroll-margin: max(16px, calc(32 * var(--u))) 0 var(--spare); }
+/* The bar that opens it is one of the site's buttons (.plan in style.css: Poppins Medium, the same corners, filled dark on hover), only blue, a
+   little taller and as wide as the content of the page (Shafeeq, 2027-01-02). Label and arrow stand together in the middle.
+   Closed it has as much white below as above it; opened, the content follows a little closer: --spare is the difference, which js/main.js
+   reads as the lower scroll margin while the section moves. */
+.fold { --gap: max(40px, calc(84 * var(--u))); --spare: max(24px, calc(46 * var(--u))); scroll-margin: max(16px, calc(32 * var(--u))) 0 var(--spare); }
 .footer { margin-top: 0; } /* the last picture touches it */
-.fold-head { padding-bottom: var(--gap); font-weight: 300; }
+.fold-head { padding-bottom: var(--gap); }
 .fold-head:has(+ [hidden]) { padding-bottom: calc(var(--gap) + var(--spare)); }
-.fold-head button { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: var(--cap); padding: 0 max(20px, calc(48 * var(--u))); background: var(--blue); color: #fff; text-align: left; transition: background-color .4s; }
-.fold-head svg { flex: none; width: max(30px, calc(47 * var(--u))); height: auto; overflow: visible; stroke-width: 3.6; stroke-linecap: butt; stroke-linejoin: miter; transition: rotate .7s var(--soft), translate .5s var(--soft); }
-.fold-head button:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
-.fold-head button:hover { background: #2c9fd2; }
-.fold-head button:hover svg { translate: 0 4px; }
-.fold-head [aria-expanded="true"] svg { rotate: 180deg; }
-.fold-head [aria-expanded="true"]:hover svg { translate: 0 -4px; }
-.moving-below { position: relative; z-index: 1; } /* the footer slides over the content while it opens and closes */
-@media (max-width: 899px) {
-  .fold { margin-top: 64px; }
-  .fold-head button { font-size: min(24px, 4.7vw); }
+.fold-head button { --move: 0; display: flex; align-items: center; justify-content: center; gap: .8em; min-height: max(56px, calc(64 * var(--u))); padding: 0 20px; border-radius: calc(max(48px, 48 * var(--u)) * .16); background: var(--blue); color: #fff; font-size: max(17px, calc(20 * var(--u))); font-weight: 500; line-height: 1.2; white-space: nowrap; transition: background .35s, scale .2s; }
+.fold-head svg { flex: none; width: .95em; height: auto; overflow: visible; stroke-width: 5.4; transition: rotate .7s var(--soft), translate .45s var(--soft); }
+.fold-head button:focus-visible { background: var(--ink); }
+.fold-head button:focus-visible svg { translate: 0 3px; }
+@media (hover: hover) {
+  .fold-head button:hover { background: var(--ink); }
+  .fold-head button:hover svg { translate: 0 3px; }
 }
-@media (max-width: 379px) { .fold-head button { gap: 12px; padding: 0 16px; font-size: 4.4vw; } } /* still one line */
+.fold-head [aria-expanded="true"] svg { rotate: 180deg; }
+.fold-head [aria-expanded="true"]:is(:hover, :focus-visible) svg { translate: 0 -3px; }
+.fold-head button:active { scale: .99; }
+.moving-below { position: relative; z-index: 1; } /* the footer slides over the content while it opens and closes */
+@media (max-width: 899px) { .fold { margin-top: 64px; } }
+@media (max-width: 359px) { .fold-head button { padding: 0 12px; font-size: 16px; } } /* still one line */
 
 /* The weights of Shafeeq's layout for these parts: headings Light, the lines below them and the names of the steps and tiles Regular */
 .fold-body h2 { font-weight: 300; }
