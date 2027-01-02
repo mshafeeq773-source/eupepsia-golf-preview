@@ -73,9 +73,9 @@
   const hush = () => { quiet = true; showBar(false); settle(); };
   ['wheel', 'touchmove'].forEach(type => addEventListener(type, () => { quiet = false; }, { passive: true }));
   addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) hush(); });
-  /* The Golf Experience has its own blue bar and banner with logo, number and button: no second header over them. */
-  const cap = document.querySelector('.fold-head'), second = document.querySelector('.still');
-  const capped = () => cap.getBoundingClientRect().top < bar.offsetHeight && Math.max(cap.getBoundingClientRect().bottom, second.getBoundingClientRect().bottom) > innerHeight * .3;
+  /* Never over the blue bar that opens and closes The Golf Experience: a visitor who scrolls up to it wants to use it. */
+  const cap = document.querySelector('.fold-head button');
+  const capped = () => { const r = cap.getBoundingClientRect(); return r.top < bar.offsetHeight && r.bottom > 0; };
   addEventListener('scroll', () => {
     const y = Math.min(Math.max(scrollY, 0), root.scrollHeight - innerHeight), by = y - was; /* a phone's bounce at the ends does not count */
     was = y;
@@ -119,7 +119,7 @@
   const places = document.querySelector('.places'), dots = [...places.querySelectorAll('li')];
   const goals = dots.map(li => document.querySelector(li.firstElementChild.hash));
   const spaces = document.querySelector('.spaces.story'), sky = document.querySelector('.sky');
-  const dark = [...document.querySelectorAll('.hero, .journey, .fold-head, .chapter .pic, .walk-view, .footer')];
+  const dark = [...document.querySelectorAll('.hero, .journey, .fold-head button, .chapter .pic, .walk-view, .footer')];
   const grass = document.querySelector('.life'), folded = document.querySelector('.fold');
   let current = -1, waiting = false;
   const place = () => {
@@ -163,15 +163,18 @@
   {
     const fold = document.querySelector('.fold'), body = fold.querySelector('.fold-body'), button = fold.querySelector('.fold-head button');
     const below = document.querySelector('.footer');
-    /* Have its banner ready before anyone opens it. */
-    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); body.querySelector('.hero-media').loading = 'eager'; } }, { rootMargin: '150% 0px' });
+    /* Have its first picture ready before anyone opens it. */
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); body.querySelector('img').loading = 'eager'; } }, { rootMargin: '150% 0px' });
     near.observe(fold);
     let busy = false;
     const say = on => button.setAttribute('aria-expanded', String(on));
     const unfold = () => { body.hidden = false; say(true); body.dispatchEvent(new Event('unfold')); };
     const go = y => scrollTo({ top: y, behavior: 'instant' });
+    /* The white below the bar is wider while the section is closed: by how much */
+    const spare = () => parseFloat(getComputedStyle(fold).scrollMarginBottom);
     /* Shows the first "part" pixels of the content while the page scrolls along. */
     const run = (from, to, y, done) => {
+      const extra = spare();
       const all = body.offsetHeight, y0 = scrollY, start = performance.now(), ms = 950;
       let steer = true;
       const release = () => { steer = false; };
@@ -182,7 +185,7 @@
       const frame = now => {
         const t = Math.min(1, Math.max(0, (now - start) / ms)), k = t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2, part = from + (to - from) * k;
         body.style.clipPath = `inset(0 0 ${all - part}px)`;
-        below.style.transform = `translateY(${part - all}px)`;
+        below.style.transform = `translateY(${part - all + extra * (to > from ? 1 - k : k)}px)`;
         if (steer) go(y0 + (y - y0) * k);
         if (t < 1) return requestAnimationFrame(frame);
         ['wheel', 'touchstart'].forEach(t => removeEventListener(t, release));
@@ -198,7 +201,7 @@
       const all = body.offsetHeight, top = body.getBoundingClientRect().top, seen = Math.min(all, innerHeight - top);
       const shut = () => { body.hidden = true; };
       if (!anim) return shut();
-      run(seen, 0, Math.min(scrollY, root.scrollHeight - all - innerHeight), shut);
+      run(seen, 0, Math.min(scrollY, root.scrollHeight - all + spare() - innerHeight), shut);
     };
     button.addEventListener('click', () => {
       if (busy) return;
