@@ -15,6 +15,7 @@
   --green: #2f9b4e;
   --sky: #5794c8;
   --grass: #41501f;
+  --melt: var(--grass), rgb(66 81 33), rgb(70 84 37), rgb(75 90 44), rgb(82 97 53), rgb(91 105 63), rgb(102 115 75), rgb(113 126 89), rgb(126 138 103), rgb(140 151 119), rgb(154 164 135), rgb(168 178 152), rgb(182 191 168), rgb(196 203 184), rgb(210 215 200), rgb(222 226 214), rgb(233 236 227), rgb(242 244 238), rgb(249 250 247), rgb(253 254 253), #fff; /* from the grass to the white of the page, in even steps */
   --mist: #f6f6f5;
   --glide: cubic-bezier(.7, 0, .2, 1);
   color-scheme: light;
@@ -340,9 +341,9 @@ html.anim .menu.is-open li { translate: 0 0; }
 }
 
 /* Golf for life */
-/* The card stands on the grass of the section above, close under the blue button. */
+/* The card stands on the grass of the section above, close under the blue button; the second button follows it. */
 /* Green to white in even steps, eased at both ends, so no edge shows where it starts or where it reaches white. */
-.life, .begin { display: flow-root; position: relative; padding-bottom: max(72px, calc(130 * var(--u))); background: linear-gradient(var(--grass), rgb(66 81 33), rgb(70 84 37), rgb(75 90 44), rgb(82 97 53), rgb(91 105 63), rgb(102 115 75), rgb(113 126 89), rgb(126 138 103), rgb(140 151 119), rgb(154 164 135), rgb(168 178 152), rgb(182 191 168), rgb(196 203 184), rgb(210 215 200), rgb(222 226 214), rgb(233 236 227), rgb(242 244 238), rgb(249 250 247), rgb(253 254 253), #fff); }
+.life, .begin { display: flow-root; position: relative; background: linear-gradient(var(--melt)); }
 .life { margin-top: -1px; }
 .life-card { margin-top: max(40px, calc(72 * var(--u))); display: grid; grid-template-columns: 930fr 590fr; background: #fff; }
 .life-card > .pic { min-height: calc(480 * var(--u)); }
@@ -590,7 +591,6 @@ html:not(.by-pointer) .worlds li:has(button:focus-visible) { outline: 2px solid 
   .card > div { padding: 28px 24px 30px; }
   .card h3 { font-size: min(var(--t-card), (100vw - 91px) / 15.6); white-space: nowrap; } /* the longest one fits on one line */
 
-  .life, .begin { padding-bottom: 64px; }
   .life-card { grid-template-columns: 1fr; margin-top: 26px; }
   .life-card > .pic { min-height: 0; aspect-ratio: 1 / 1; order: -1; }
   .life-card > .pic img { object-position: 50% 0; }

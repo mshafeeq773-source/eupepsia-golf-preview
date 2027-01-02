@@ -73,9 +73,9 @@
   const hush = () => { quiet = true; showBar(false); settle(); };
   ['wheel', 'touchmove'].forEach(type => addEventListener(type, () => { quiet = false; }, { passive: true }));
   addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) hush(); });
-  /* Never over the blue button that opens and closes The Golf Experience: a visitor who scrolls up to it wants to use it. */
-  const cap = document.querySelector('.fold-head button');
-  const capped = () => { const r = cap.getBoundingClientRect(); return r.top < bar.offsetHeight && r.bottom > 0; };
+  /* Never over a blue button that opens and closes a section: a visitor who scrolls up to it wants to use it. */
+  const caps = [...document.querySelectorAll('.fold-head button')];
+  const capped = () => caps.some(cap => { const r = cap.getBoundingClientRect(); return r.top < bar.offsetHeight && r.bottom > 0; });
   addEventListener('scroll', () => {
     const y = Math.min(Math.max(scrollY, 0), root.scrollHeight - innerHeight), by = y - was; /* a phone's bounce at the ends does not count */
     was = y;
@@ -119,8 +119,8 @@
   const places = document.querySelector('.places'), dots = [...places.querySelectorAll('li')];
   const goals = dots.map(li => document.querySelector(li.firstElementChild.hash));
   const spaces = document.querySelector('.spaces.story'), sky = document.querySelector('.sky');
-  const dark = [...document.querySelectorAll('.hero, .journey, .fold-head button, .chapter .pic, .walk-view, .footer')];
-  const grass = document.querySelectorAll('.life, .begin'), foot = document.querySelector('.footer');
+  const dark = [...document.querySelectorAll('.hero, .journey, .fold-head button, .chapter .pic, .walk-card, .footer')];
+  const grass = document.querySelectorAll('.life, .begin'), back = document.querySelector('.included'), foot = document.querySelector('.footer');
   let current = -1, waiting = false;
   const place = () => {
     waiting = false;
@@ -138,6 +138,7 @@
       const found = dark.map(e => e.getBoundingClientRect()).filter(r => r.left < x).map(r => [r.top, r.bottom]);
       if (sky) { const r = sky.getBoundingClientRect(); found.push([r.top + innerHeight * .62, r.bottom]); }
       grass.forEach(g => { const r = g.getBoundingClientRect(); found.push([r.top, r.top + r.height * .58]); });
+      { const r = back.getBoundingClientRect(); found.push([r.bottom - r.height * .55 * .58, r.bottom]); }
       if (spaces) {
         const v = getComputedStyle(spaces), r = spaces.firstElementChild.getBoundingClientRect();
         if (v.getPropertyValue('--fx') * (1 - v.getPropertyValue('--g')) < x) found.push([r.top, r.bottom]);
@@ -158,14 +159,14 @@
   addEventListener('resize', placeSoon);
   place();
 
-  /* The Golf Experience, folded behind the blue button under the golfer. The page gets its full new height at once; what moves is only the
-     part on screen: the content is uncovered from the button down while the sections below slide away, and the button travels to the top of
-     the window. Closing runs the same way back, with the button staying where it is. */
-  {
-    const fold = document.querySelector('.fold'), body = fold.querySelector('.fold-body'), button = document.querySelector('.fold-head button');
+  /* The sections folded behind a blue button: The Golf Experience under the golfer, Why We Walk under Golf for Life. The page gets its full
+     new height at once; what moves is only the part on screen: the content is uncovered from the button down while the sections below slide
+     away, and the button travels to the top of the window. Closing runs the same way back, with the button staying where it is. */
+  document.querySelectorAll('.fold').forEach(fold => {
+    const body = fold.querySelector('.fold-body'), button = document.querySelector(`[aria-controls="${body.id}"]`);
     /* Have its first picture ready before anyone opens it. */
     const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); body.querySelector('img').loading = 'eager'; } }, { rootMargin: '50% 0px' });
-    near.observe(button.closest('.journey'));
+    near.observe(button.closest('section'));
     let busy = false;
     const say = on => button.setAttribute('aria-expanded', String(on));
     const go = y => scrollTo({ top: y, behavior: 'instant' });
@@ -178,6 +179,11 @@
       /* Of the sections below, those that can come into view */
       const below = [];
       for (let e = fold.nextElementSibling, tall = 0; e && tall < innerHeight * 1.5; e = e.nextElementSibling) { below.push(e); tall += e.offsetHeight; }
+      /* What slides up into view when the section closes is simply there, without its entrance. */
+      if (to < from) below.forEach(part => [part, ...part.querySelectorAll('[data-in], [data-dissolve]')].filter(e => e.matches('[data-in], [data-dissolve]') && !e.classList.contains('in')).forEach(e => {
+        e.classList.add('in');
+        e.getAnimations({ subtree: true }).forEach(a => { if (a.timeline === document.timeline) a.finish(); });
+      }));
       let steer = true;
       const release = () => { steer = false; };
       ['wheel', 'touchstart'].forEach(t => addEventListener(t, release, { passive: true }));
@@ -192,7 +198,6 @@
         ['wheel', 'touchstart'].forEach(t => removeEventListener(t, release));
         body.style.clipPath = '';
         below.forEach(e => { e.style.transform = ''; });
-        below[0].querySelector('[data-dissolve]')?.classList.add('in'); /* already there when the section closes again */
         done?.();
         busy = false;
         requestAnimationFrame(() => requestAnimationFrame(() => loose(false)));
@@ -242,7 +247,7 @@
       ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, leave, { passive: true, once: true }));
       addEventListener('load', () => setTimeout(leave, 1500), { once: true });
     }
-  }
+  });
 
   /* Cookie notice: shown until the visitor answers it, and remembered on this device. */
   const cookies = document.querySelector('.cookies');
