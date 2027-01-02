@@ -119,7 +119,7 @@
   const places = document.querySelector('.places'), dots = [...places.querySelectorAll('li')];
   const goals = dots.map(li => document.querySelector(li.firstElementChild.hash));
   const spaces = document.querySelector('.spaces.story'), sky = document.querySelector('.sky');
-  const dark = [...document.querySelectorAll('.hero, .journey, .fold-head button, .chapter .pic, .walk-card, .footer')];
+  const dark = [...document.querySelectorAll('.hero, .journey, .fold-head button, .chapter .pic, .footer')];
   const grass = document.querySelectorAll('.life, .begin'), back = document.querySelector('.included'), foot = document.querySelector('.footer');
   let current = -1, waiting = false;
   const place = () => {

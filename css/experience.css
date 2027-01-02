@@ -31,7 +31,6 @@
 .fold-body h2 { font-weight: 300; }
 .sub { font-size: max(18px, calc(25 * var(--u))); line-height: 1.25; }
 .fold-body p.sub { font-weight: 400; }
-.walk .sub { font-size: var(--t-card); }
 .expect p, .included p, .walk p { text-wrap: pretty; }
 
 /* Introduction: a white card under the button, made like the one of Golf for Life that follows the section, on the same fading grass */
@@ -114,25 +113,24 @@
 @media (max-width: 1199px) { .four { grid-template-columns: 1fr 1fr; } .four > li { aspect-ratio: 1; } .four > li:nth-child(n) img { object-position: 50% 40%; } }
 @media (max-width: 599px) { .four { grid-template-columns: 1fr; } }
 
-/* Why we walk: a card as wide as the button above it, filled by the valley, with the three reasons on one pane of the site's clear glass */
+/* Why we walk: one light card under its button, no text on the picture (Shafeeq, 2027-01-02: all the words, but a neater layout). The story stands
+   beside the picture, in the proportions of the introduction; the three reasons follow in a row, the two practical notes at the foot. */
 .walk { padding-bottom: max(72px, calc(130 * var(--u))); }
-.walk-card { position: relative; display: flex; flex-direction: column; gap: calc(25 * var(--u)); overflow: hidden; padding: calc(50 * var(--u)) max(36px, calc(58 * var(--u))) calc(42 * var(--u)); background: #26351a; color: #fff; }
-.walk-card > .pic { position: absolute; inset: 0; --amp: 4%; }
-.anim .walk-card > .pic[data-drift] img { height: 110%; top: -5%; }
-.walk-card > .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(12 26 30 / .74), rgb(12 26 30 / .56) 36%, rgb(12 26 30 / .12) 68%, rgb(12 26 30 / 0)), linear-gradient(0deg, rgb(12 22 12 / .74), rgb(12 22 12 / .5) 24%, rgb(12 22 12 / 0) 62%); }
-.walk-head { position: relative; text-shadow: 0 0 14px rgb(0 0 0 / .45); }
-.walk-card h2 { margin: .35em 0 .45em; color: inherit; }
-@media (min-width: 900px) { .walk-card h2 span { display: inline; } } /* one line, so that the whole card fits into the window below its button */
-.walk-card .sub { margin-bottom: .7em; }
-.walk-head p:not(.eyebrow, .sub) { max-width: 40em; }
+.walk-card { --side: max(28px, calc(58 * var(--u))); display: grid; grid-template-columns: 1fr 1fr; background: #f4f4f4; }
+.walk-head { align-self: center; padding: calc(36 * var(--u)) max(24px, calc(40 * var(--u))) calc(35 * var(--u)) var(--side); line-height: 1.37; }
+.walk h2 { margin: .35em 0 .4em; }
+.walk-head .sub { margin-bottom: .8em; }
 .walk-head p:not(.eyebrow, .sub) + p { margin-top: .9em; }
-.glass { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid rgb(255 255 255 / .55); border-radius: 20px;
-  background: linear-gradient(125deg, rgb(255 255 255 / .2), rgb(255 255 255 / .05) 34%, rgb(255 255 255 / .02) 66%, rgb(255 255 255 / .12)), rgb(14 30 26 / .42);
-  -webkit-backdrop-filter: blur(7px) saturate(1.3); backdrop-filter: blur(7px) saturate(1.3); box-shadow: 0 18px 50px rgb(8 22 28 / .24), inset 0 0 28px rgb(255 255 255 / .1); }
-.glass > div { padding: calc(26 * var(--u)) calc(38 * var(--u)) calc(28 * var(--u)); text-shadow: 0 0 14px rgb(0 0 0 / .4); }
-.glass > div + div { border-left: 1px solid rgb(255 255 255 / .3); }
-.glass h3 { margin-bottom: .5em; font-size: var(--t-card); line-height: 1.2; }
-.walk-notes { position: relative; display: grid; grid-template-columns: 12fr 13fr; gap: calc(36 * var(--u)); text-shadow: 0 0 14px rgb(0 0 0 / .5); } /* on the picture, level with the left edge of the glass (Shafeeq) */
+.walk-card .pic { position: relative; overflow: hidden; --amp: 3%; }
+.walk-card .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.anim .walk-card .pic[data-drift] img { height: 108%; top: -4%; }
+.reasons, .walk-notes { grid-column: 1 / -1; display: grid; }
+.reasons { --gap: calc(32 * var(--u)); grid-template-columns: 10fr 10fr 11fr; gap: calc(var(--gap) * 2); padding: calc(32 * var(--u)) var(--side) calc(28 * var(--u)); }
+.reasons > div + div { position: relative; }
+.reasons > div + div::before { content: ""; position: absolute; inset: .3em auto .3em calc(var(--gap) * -1); width: 1px; background: #d4d4d4; }
+.reasons h3 { margin-bottom: .4em; color: var(--blue); font-size: var(--t-card); font-weight: 300; line-height: 1.2; }
+.walk-notes { grid-template-columns: 1fr 1fr; margin-inline: var(--side); padding-block: calc(20 * var(--u)) calc(26 * var(--u)); border-top: 1px solid #d4d4d4; color: #555; font-size: max(15px, calc(16 * var(--u))); }
+.walk-notes p:first-child { padding-right: max(24px, calc(40 * var(--u))); } /* so the second starts under the edge of the picture */
 
 @media (max-width: 899px) {
   .begin, .walk { padding-bottom: 64px; }
@@ -149,12 +147,14 @@
   .words p:not(.eyebrow, .sub) { line-height: 1.5; }
   .included { padding-block: 56px 48px; background-size: 100% 420px; line-height: 1.5; }
   .included-head { margin-bottom: 32px; }
-  .walk-card { gap: 28px; padding: 34px 24px 32px; line-height: 1.5; }
-  .walk-card > .pic::after { background: linear-gradient(rgb(12 26 30 / .62), rgb(12 26 30 / .46) 50%, rgb(12 22 12 / .68) 86%); }
-  .glass { grid-template-columns: 1fr; }
-  .glass > div { padding: 24px 22px; }
-  .glass > div + div { border: 0; border-top: 1px solid rgb(255 255 255 / .3); }
-  .walk-notes { grid-template-columns: 1fr; gap: 1.2em; }
+  .walk-card { --side: 24px; grid-template-columns: 1fr; line-height: 1.5; }
+  .walk-card .pic { order: -1; aspect-ratio: 16 / 10; }
+  .walk-head { padding-block: 30px 32px; line-height: 1.5; }
+  .reasons { grid-template-columns: 1fr; gap: 0; padding-block: 0 8px; }
+  .reasons > div { padding: 22px 0; border-top: 1px solid #d4d4d4; }
+  .reasons > div + div::before { display: none; }
+  .walk-notes { grid-template-columns: 1fr; gap: 1em; padding-block: 24px 28px; }
+  .walk-notes p:first-child { padding: 0; }
 }
 
 /* Motion */
